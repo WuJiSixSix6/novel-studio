@@ -1,166 +1,523 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'">
-<title>连载工作台 · 长篇小说开发</title>
+<title>连载工作台 · 高质量爆款长篇小说开发</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px/1.65 "Microsoft YaHei",sans-serif;color:#213e39;background:#f3f2ed;overflow-wrap:anywhere}header{background:#153e38;color:#fffdf3;padding:24px max(4vw,16px)}.bar,.row,.actions,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.bar{justify-content:space-between;max-width:1320px;margin:auto}h1,h2,h3{font-family:"Noto Serif SC","SimSun",serif;line-height:1.4;margin:0}h1{font-size:26px}h2{font-size:23px}h3{font-size:18px}header small{color:#eed0a8;letter-spacing:.15em}main{max-width:1380px;padding:20px 30px 70px;margin:auto}button,input,select,textarea{font:inherit;border:1px solid #b6c7bf;border-radius:5px;background:white;padding:8px 11px;color:#173b34;max-width:100%}button{cursor:pointer;font-size:14px;font-weight:600}button:hover{border-color:#246458;background:#e6f0ea}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bc784a;outline-offset:2px}button.primary,nav button.selected{background:#1b554a;color:white;border-color:#1b554a}header button{background:#244f49;color:#fffdf3;border:1px solid #57756c}header button:hover{background:#32665d;color:#fff}header button.primary{background:#f7dfb6;color:#23463f}#status{font-size:13px;color:#5e6a61}.project{padding:12px 0 20px}nav{gap:6px;border-bottom:1px solid #c6d4cd;padding-bottom:12px;margin-bottom:20px}nav button{background:transparent;border-color:transparent}section,article,details,.box{border:1px solid #d9ddd4;border-radius:8px;padding:20px;background:#fffefa;margin-bottom:16px;min-width:0}article,details{padding:14px 18px}details{background:#f8f8f2}summary{cursor:pointer;font-weight:600}p,ul{margin:8px 0}ul{padding-left:1.55em}small,.hint{font-size:13px;color:#546d66}.help{color:#475f57;margin-bottom:14px}label{display:block;font-weight:600;min-width:0;font-size:14px}label span{display:block}input,textarea,select{width:100%;font-weight:400;font-size:15px}textarea{resize:vertical;line-height:1.65}.grid,.pair,.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}.pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}.stats{grid-template-columns:repeat(4,1fr)}.full{grid-column:1/-1}.twin{display:grid;grid-template-columns:minmax(310px,0.9fr) minmax(0,1.55fr);gap:24px;align-items:start}.list{max-height:72vh;overflow:auto;padding-right:6px}.stats div{background:#e6eee8;border-radius:6px;padding:14px;color:#315e54}.stats b{display:block;font:600 28px/1.5 Georgia,serif}.notice{padding:12px 16px;border-radius:4px;background:#f9ecd8;color:#7b431d;margin:10px 0;font-size:14px}.notice li{margin-bottom:6px}.warn{color:#993d27}.tag{border-radius:3px;padding:3px 7px;font-size:12px;background:#e2ece6;color:#235449}.tag.hot{background:#f4dfc7;color:#8d461d}a{color:#1d5d52;text-underline-offset:4px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#254e46;color:white;padding:11px 22px;border-radius:5px;z-index:3;box-shadow:0 2px 15px #213e3926}#toast:empty{display:none}.packet{min-height:430px;background:#fcfcf8;font-family:inherit}.end{margin-top:16px}article .row,.split{justify-content:space-between}article p{white-space:pre-line}.mini{padding:4px 10px}.meter{margin:8px 0;background:#e7ece6;height:6px;border-radius:4px;overflow:hidden}.meter div{height:100%;background:#c1743f}#match{width:min(380px,100%)}.bar .actions{gap:6px}
-@media(max-width:860px){main{padding:12px}.twin,.pair{grid-template-columns:1fr;gap:4px}.stats,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:15px}.list{max-height:none}.packet{min-height:290px}header{padding:16px}.project{gap:5px}.stats div{padding:10px}.stats b{font-size:23px}nav button{padding:7px}.bar .actions button{padding:6px 9px}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 "Microsoft YaHei",sans-serif;color:#213e39;background:#f3f2ed;overflow-wrap:anywhere}header{background:#153e38;color:#fffdf3;padding:22px max(4vw,16px)}.bar,.row,.actions,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.bar{justify-content:space-between;max-width:1360px;margin:auto}h1,h2,h3{font-family:"Noto Serif SC","SimSun",serif;line-height:1.4;margin:0}h1{font-size:26px}h2{font-size:23px}h3{font-size:18px}header small{color:#eed0a8;letter-spacing:.15em}main{max-width:1400px;padding:20px 30px 70px;margin:auto}button,input,select,textarea{font:inherit;border:1px solid #b6c7bf;border-radius:5px;background:white;padding:8px 11px;color:#173b34;max-width:100%}button{cursor:pointer;font-size:14px;font-weight:600}button:hover{border-color:#246458;background:#e6f0ea}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bc784a;outline-offset:2px}button.primary,nav button.selected{background:#1b554a;color:white;border-color:#1b554a}header button{background:#244f49;color:#fffdf3;border:1px solid #57756c}header button:hover{background:#32665d;color:#fff}header button.primary{background:#f7dfb6;color:#23463f}header button.accent{background:#af5937;color:#fffdf3;border-color:#c87856}header button.accent:hover{background:#944628}#status{font-size:13px;color:#5e6a61}.project{padding:12px 0 20px}nav{gap:6px;border-bottom:1px solid #c6d4cd;padding-bottom:12px;margin-bottom:20px}nav button{background:transparent;border-color:transparent}section,article,details,.box{border:1px solid #d9ddd4;border-radius:8px;padding:20px;background:#fffefa;margin-bottom:16px;min-width:0}article,details{padding:14px 18px}details{background:#f8f8f2}summary{cursor:pointer;font-weight:600}p,ul{margin:8px 0}ul{padding-left:1.55em}small,.hint{font-size:13px;color:#546d66}.help{color:#475f57;margin-bottom:14px}label{display:block;font-weight:600;min-width:0;font-size:14px}label span{display:block}input,textarea,select{width:100%;font-weight:400;font-size:15px}textarea{resize:vertical;line-height:1.65}.grid,.pair,.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}.pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}.stats{grid-template-columns:repeat(4,1fr)}.full{grid-column:1/-1}.twin{display:grid;grid-template-columns:minmax(310px,0.9fr) minmax(0,1.55fr);gap:24px;align-items:start}.list{max-height:72vh;overflow:auto;padding-right:6px}.stats div{background:#e6eee8;border-radius:6px;padding:14px;color:#315e54;min-width:0}.stats b{display:block;font:600 26px/1.45 Georgia,serif}.notice{padding:12px 16px;border-radius:4px;background:#f9ecd8;color:#7b431d;margin:10px 0;font-size:14px}.notice li{margin-bottom:6px}.okbox{padding:12px 16px;border-radius:4px;background:#e6f2ec;color:#1b5247;margin:10px 0;font-size:14px}.warn{color:#993d27}.tag{border-radius:3px;padding:3px 7px;font-size:12px;background:#e2ece6;color:#235449;white-space:nowrap}.tag.hot{background:#f4dfc7;color:#8d461d}.tag.bad{background:#f7dcd6;color:#8c2a1b}.tag.good{background:#d7eee2;color:#145646}a{color:#1d5d52;text-underline-offset:4px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#254e46;color:white;padding:11px 22px;border-radius:5px;z-index:3;box-shadow:0 2px 15px #213e3926}#toast:empty{display:none}.packet{min-height:390px;background:#fcfcf8;font-family:inherit}.end{margin-top:16px}article .row,.split{justify-content:space-between}article p{white-space:pre-line}.mini{padding:4px 10px;margin:3px}.meter{margin:8px 0;background:#e7ece6;height:6px;border-radius:4px;overflow:hidden}.meter div{height:100%;background:#c1743f}#match{width:min(380px,100%)}.bar .actions{gap:6px}
+.grid .box{margin:0;padding:12px}#genres article{padding:12px}#genres details{margin:6px 0;padding:8px}@media(min-width:861px){.pair #edit .grid,.twin #edit .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.checks{width:100%;border-collapse:collapse;min-width:510px;text-align:left}.checks th,.checks td{padding:8px 12px;border-bottom:1px solid #d6e2dc}.checks th{background:#ecf2ed}.checks td:not(:last-child){white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.pills button{background:#f2f5f1;border-color:#c6d5ce;color:#1b4b42;font-size:13px;padding:7px 12px}.pills button.selected{background:#1b554a;color:#fff;border-color:#1b554a}
+.chart{background:#fbfbf6;border:1px solid #dce2da;border-radius:6px;padding:10px 12px;margin:10px 0;overflow-x:auto}.chart svg{display:block;width:100%;min-width:460px;height:155px}
+.milestones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.ms-item{border:1px solid #d9e2dc;border-radius:6px;padding:10px 12px;background:#fafbf8}.ms-item.done{background:#eaf4ee;border-color:#9ec5b3}.ms-item.next{background:#fdf4e6;border-color:#d89c6a}
+.slice{background:#faf8f2;border-left:3px solid #c1743f;padding:10px 14px;border-radius:4px;white-space:pre-wrap;font-size:14px;line-height:1.75;max-height:220px;overflow:auto}
+.op-row{display:flex;gap:10px;align-items:flex-start;border:1px solid #dde3dc;border-radius:6px;padding:10px 12px;margin:8px 0;background:#fff}.op-row.err{border-color:#e4b3a8;background:#fff7f5}.op-row input[type=checkbox]{width:auto;margin-top:4px;transform:scale(1.15)}
+.inline-check{display:inline-flex;align-items:center;gap:8px;font-weight:500;cursor:pointer}.inline-check input{width:auto}
+@media(max-width:860px){main{padding:12px}.twin,.pair,.milestones{grid-template-columns:1fr;gap:8px}.stats,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:15px}.list{max-height:none}.packet{min-height:270px}header{padding:16px}.project{gap:5px}.stats div{padding:10px}.stats b{font-size:22px}nav button{padding:7px}.bar .actions button{padding:6px 9px}}
 @media(max-width:460px){.grid{grid-template-columns:1fr}}
-.grid .box{margin:0;padding:12px}.mini{margin:3px}#genres article{padding:12px}#genres details{margin:6px 0;padding:8px}.stats div{min-width:0}@media(min-width:861px){.pair #edit .grid,.twin #edit .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.checks{width:100%;border-collapse:collapse;min-width:510px;text-align:left}.checks th,.checks td{padding:8px 12px;border-bottom:1px solid #d6e2dc}.checks th{background:#ecf2ed}.checks td:not(:last-child){white-space:nowrap}</style></head><body>
-<header><div class="bar"><div><small>创作与编辑　/　长篇连载　　02</small><h1>连载工作台</h1></div><div class="actions"><button data-action="fresh">新建空白项目</button><button data-action="sample">54 万字示例</button><button data-action="race">108 万字示例</button><button data-action="load">导入项目</button><button class="primary" data-action="save">导出项目 JSON</button><input id="upload" type="file" accept=".json,application/json" hidden></div></div></header>
+</style></head><body>
+<header><div class="bar"><div><small>创作与编辑　/　高质量爆款长篇连载　　02</small><h1>连载工作台</h1></div><div class="actions"><button data-action="fresh">新建空白项目</button><button class="accent" data-action="hit">爆款示例</button><button data-action="sample">54 万字示例</button><button data-action="race">108 万字示例</button><button data-action="load">导入项目</button><button class="primary" data-action="save">导出项目 JSON</button><input id="upload" type="file" accept=".json,application/json" hidden></div></div></header>
 <main><div class="row project split"><h2 id="title"></h2><span id="status" role="status"></span></div><nav id="nav"></nav><div id="view"></div>
 <details><summary>操作说明与数据安全</summary>
-<p>首次打开是《下雨要两个人》第 174 章的模拟档案。点“生成资料”看视角筛选和回收提醒。另可载入《最后一棒选路》第 354 章。请先导出当前项目。正式使用请先新建，填好项目再保存。填写表单后点“保存”才写入本页项目。</p>
-<p>每部书单独导出 JSON，保留几个有日期的版本。网页尝试在本浏览器临时保留最近一个项目，换浏览器、改文件路径、隐私模式或清理缓存可能导致记录丢失。切换或导入会替换当前项目。点击导出后请确认文件已下载，可在重新打开页面后导入。项目是明文，含作者秘密，请妥善保管。</p>
-<p>页面离线运行。它不会上传、扫描书稿、检查法律问题或自动判断情节是否合理。只检查已登记的章号、范围、证据与回收进度。不会自动核验人物成长或更新题材热度。</p>
-<p>以待写章开头为界，例如写第 5 章时只纳入第 4 章及以前生效的记录。旧状态用“最后有效章”截止，新状态另建记录。章内变化用场次或原文位置标明，当章只取结束时版本。读者知道的事单独标“读者”。只有填写明确视角名或“全员”的事实、章摘和当前成长证据会进入写作资料。不要把真相和误信放同一行。</p>
-<p>题材提示、人物未来检验、卷末交接只在作者区。人物按同名、同方向、同问题查待写章前最近一条。新记录须保留仍有效的代价。若某视角只知道旧状况，请将其误判单独登记在事实页。按章追加变化，无需覆盖历史。旧版项目可导入，新版 JSON 需使用新版工作台读取。</p><p>所有伏笔、未披露真相和未筛选的历史记录仅供作者。只把“写作资料”交给正文助手。多视角按场景切换项目中的视角并重新生成。按词筛选会省略不匹配的资料，核稿时清空关键词再查一遍。</p>
-</details><a href="01-长篇小说开发手册.html">阅读配套手册 ↗</a></main><div id="toast" role="status"></div>
+<p>首次打开为《下雨要两个人》第 174 章模拟档案；顶栏另有「爆款示例」（《赊账典当行》第 11 章，含十章情绪波形、期待账本与 AI 味病稿示范）和「108 万字示例」（《最后一棒选路》第 354 章）。点「AI 协作与资料」一键组装六步爆款 Prompt，或点「正文体检」离线扫描 AI 腔与手机端可读性。</p>
+<p>每部书单独导出 JSON，保留几个有日期的版本。网页仅尝试在本浏览器临时保留最近一个项目，换浏览器、改文件路径、隐私模式或清理缓存可能导致记录丢失。切换或导入会替换当前项目。项目为明文，含作者秘密，请妥善保管。</p>
+<p>页面完全离线运行，不上传书稿、不联网调用大模型。防剧透隔离规则：写作资料及「爆款节拍 / 限知执笔 / 去 AI 味精修」指令只纳入当前视角可见记录、规则、成长证据与写作红线，绝不泄露作者备忘、未公开伏笔和他人私密事实。</p>
+<p>章后增量回填：使用「5 · 章后 JSON 档案抽取」让 AI 输出严格 JSON，粘贴至工作台逐条勾选校验后批量入库，绝不跳过作者审核。旧版 CN-NOVEL-1 / 2 / 3 项目均可直接无损导入，并按新版 CN-NOVEL-4 格式导出。</p>
+</details><a href="01-长篇小说开发手册.html">阅读配套手册（34 节 · 含爆款引擎与去 AI 味） ↗</a></main><div id="toast" role="status"></div>
 <script>'use strict';
-const genres=[{"name":"玄幻成长","id":"1_1_257","tag":"玄幻脑洞","num":"26.4","goal":"弱者看懂一种强者忽略的代价，把旧本领用到意外处","hook":"铸师只能给兵器减重。第一场试炼，他从对手的盾上卸下三斤，脚下的擂台却沉了三斤。他先救下塌陷一角，再查重量去了哪里","skill":"减重 → 找到承重点 → 同伴分段接力","emotion":"从独占秘技到敢让搭档决定何时停手","loss":"赢了擂台却压坏出行的桥，下一卷得绕行偿债","end":"搬桥时主动限制减重量，队友靠早已练过的分段法接住剩余重量","check":"总量、承载上限、谁付代价，拒绝临战新增例外"},{"name":"东方仙侠","id":"1_1_1140","tag":"东方仙侠","num":"15.5","goal":"自定修行原则，在更诱人的捷径面前守住它","hook":"山门的剑都飞走了，只有修补匠的断剑肯载人。他靠断口辨出归路，第一次把困在半山的师兄送回去","skill":"辨剑痕 → 修补器物 → 教徒弟自行判断何时弃剑","emotion":"从求师门认可到容纳徒弟另择一途","loss":"一心修复名剑，错过和徒弟约好的出师日，徒弟另投工坊","end":"在比试中承认徒弟的新法更稳，还给他自行署名的权利","check":"功法边界、师承、誓约。保持幻想设定，避开现实宗教争议"},{"name":"都市异能","id":"1_2_262","tag":"都市脑洞","num":"103.2","goal":"一条反常规则反复解决生活难题，也不断制造麻烦","hook":"修伞人一碰失物就听见它最后一次被道谢。他凭一声谢谢找回丢失的样伞，却把伞交给了借用者","skill":"读线索 → 查实物凭证 → 无能力时独立验证","emotion":"从靠被需要获得自信到接受别人不愿说明的过去","loss":"他公开了本该私下核实的细节，搭档撤回转介的订单","end":"下一次只交还物件，把解释的机会留给当事人","check":"能感知什么、不能推断什么、谁同意披露"},{"name":"都市职场与日常","id":"1_1_261","tag":"都市日常","num":"29.1","goal":"看行家拆难题，亲手争取更好的生活","hook":"独奏桌底的拟音师想坐到灯下。她用两只旧碗奏出两户人家的雨，买家仍只愿给独奏保底","skill":"演好自己 → 带替演 → 设计两套可独立收尾的演法","emotion":"从害怕被替代到允许别人拒绝模仿","loss":"满场还亏钱，返场挤掉了装车时间，下一站必须重算报价","end":"拒绝高价模仿段，照付排练工钱","check":"账期、署名、排班、技艺可验证性"},{"name":"轻悬疑推理","id":"1_1_539","tag":"悬疑脑洞","num":"22.1","goal":"读者能用已给的证据抢先猜，揭晓后仍惦记关系","hook":"旧影厅有一张已售出却从未装过的座位。检票员把历年座位图叠起来，先证明编号曾沿过道移动","skill":"发现异常 → 主动找反证 → 公开修正自己的推断","emotion":"从害怕认错到肯把证据交给被自己误解的人核查","loss":"把补票当成冒领，唯一愿意帮忙的老放映员收回借出的日志","end":"凭先前公开过的票根改正结论，再为错误判断付出补救时间","check":"线索首见章、信息来源、误判与真相分栏，避免猎奇伤害"},{"name":"科幻生存","id":"1_1_8","tag":"科幻末世","num":"24.8","goal":"每次资源取舍都能算清，今天的胜利改变明天的生存条件","hook":"一艘移民船每天只亮一间舱室。主角调亮种植舱，第一次收成时才发现导航校准也需要同一时段","skill":"照看一舱 → 统筹周期 → 带队在缺失读数时做决定","emotion":"从独揽配给到公开自己算错的部分","loss":"保住收成却错过靠港期，伙伴放弃了原有归程","end":"下一次靠港窗口由各舱共同选择，主角让出自己的优先位","check":"虚构技术前提、库存、消耗、航程与不可逆窗口"},{"name":"游戏竞技","id":"1_2_746","tag":"游戏体育","num":"37.9","goal":"读者看得懂输赢，能预判战术又被配合惊喜","hook":"接力联赛最后一名可以挑下一棒路线。队长故意落后抢得近路，下一棒却不擅长窄道","skill":"个人速度 → 读对手 → 让队友按位置分工指挥","emotion":"从把指挥权当安全感到肯听替补的临场判断","loss":"近路失分，队友取消默认跟随，下一轮要重新分配话语权","end":"决赛照替补的判断走远路，队长承担最慢的一棒","check":"赛制、积分、对手学习、主角离场后也能赢一场"},{"name":"现代甜恋","id":"0_1_749","tag":"青春甜宠","num":"16.2","goal":"两个成年人在反复相处里逐渐把对方写进自己的计划","hook":"两家相邻花店接了同一场婚礼。碰面第一天，他们就得把各自最得意的一半花墙拆掉，给新人留一条路","skill":"能独立接单 → 共同协商 → 意见不同时保持各自选择","emotion":"从总用好意代替询问到敢说出自己的需要，也能接受拒绝","loss":"擅自替对方推迟开店，被撤回合作钥匙，订单仍须完成","end":"对方再次远行时先问要不要托管花店，等到一句明确答复","check":"双向主动、成年边界、每次亲近后改变哪项日常安排"},{"name":"现言奇想","id":"0_1_267","tag":"现言脑洞","num":"17.5","goal":"特殊设定让关系里的隐性付出变得可见","hook":"两人每互相客气一次，明天就少一小时共同时间。第一次直说想吃哪家面，钟表终于停住了","skill":"识别规则 → 表达偏好 → 无提示时仍能谈分歧","emotion":"从追求体面到愿意让对方看见失望","loss":"把真诚变成换时间的任务，约会表排满了，两人却无话可说","end":"时钟失效后第一次主动取消约会，认真谈两人的工作去向","check":"时间扣减、规则验证、超常机制不能替人物作情感决定"},{"name":"种田经营","id":"0_1_23","tag":"种田","num":"15.6","goal":"把一件事从无做到有，丰收和关系都能看见变化","hook":"新接手的小院只有一块见光的地，三户人家都来认领。主角先画出逐时日照图，换来共用一季的机会","skill":"种好一畦 → 分季经营 → 教会别人独立安排收成","emotion":"从凡事亲算到信任合伙人能守住共同约定","loss":"第一季全种畅销品，丰收时卖不完，缺了留种的钱","end":"下一季让出最好地块育种，接受短期账面落后","check":"季节、生长周期、劳动时间、库存和分成"},{"name":"年代生活","id":"0_2_79","tag":"年代","num":"29.8","goal":"从有限工具与生活细节里看见一家人怎样改命","hook":"旧照相馆的胶片只剩最后一张，排队的却有两家人。姐妹先用同一张长凳拍成一幅左右相接的合照","skill":"修底片 → 组织预约 → 在新媒介出现时重新选择手艺","emotion":"从觉得离家才算长大到能与家人谈去留和报酬","loss":"守住老馆却把妹妹的工作算成帮忙，妹妹接下别处的有薪职位","end":"谈妥工钱和署名后合作一次，离开或留下仍由妹妹决定","check":"核对物价、交通、通信与器物年代，只取生活史，避开现实政治"},{"name":"快穿单元","id":"0_1_24","tag":"快穿","num":"29.3","goal":"换世界有新鲜感，主角带着旧世界的选择继续往前","hook":"每到一个世界她都负责替即将散伙的搭档完成最后一单。第一单交付成功，两人还是选择分开","skill":"照搬经验 → 识别不同愿望 → 允许委托人更改目标","emotion":"从执着团圆到接受有些关系值得好好结束","loss":"为保住完美记录替人续约，下一站搭档拒绝交给她签字权","end":"末站有能力重聚旧队，最终先分别询问每个人的去向","check":"跨世界保留什么、清除什么、未清的承诺和人物记忆"},{"name":"架空古言","id":"0_2_246","tag":"宫斗宅斗","num":"49.6","goal":"在礼俗、家业和个人心意之间争取能自己做主的关系","hook":"合办染坊的两位成年东家即将成亲，却各带来一份散伙文书。核完第一笔账，发现两人都想给对方留退路","skill":"能管染缸 → 看懂账契 → 谈清家业与婚约各自的边界","emotion":"从替对方牺牲到坦白自己也有舍不得的东西","loss":"两人都退让，学徒反而不知谁对误期负责，老客转单","end":"先各自承担一次误期损失，再决定是否继续合伙和成亲","check":"架空礼俗、时间与财物归属，避开权政影射和强迫关系美化"},{"name":"无限流与规则闯关","id":"1_2_539","tag":"悬疑脑洞","num":"348.5","goal":"每关规则可解，上一关结出的信任会影响下一关","hook":"迷宫只记录队伍中最后一个人的脚印。队长折返去找落单者，发现那人一直在给全队画出口","skill":"独自破解 → 试出规则边界 → 多人分头验证","emotion":"从认定掉队就是拖累到愿意走在队尾看别人领路","loss":"抢先出门抹掉同伴的路线，下一关只能靠队友残缺的手绘图","end":"最后一关让最慢的队员决定出发顺序，自己留下画返程图","check":"每关已知条件、可复现证据、跨关成本与终局真相，少用恐怖刺激"}];
-const openingPlan=new Map([["玄幻成长",["先看清三斤去了哪里","换一个承重点，救下擂台边的人","桥还坏着，谁来赔"]],["东方仙侠",["断剑送回一个本来回不来的人","看见新旧剑痕指向两个方向","要不要修掉唯一能指路的裂口"]],["都市异能",["先让伞发出只有借用者听过的感谢","用实物证据纠正交错的伞","怎样征得当事人同意再查下一件"]],["都市职场与日常",["两只碗的尾声有长短","让观众听出两家屋檐","谁愿意付第二份工钱"]],["轻悬疑推理",["一张票找不到对应的椅子","新旧图叠合排除座椅被偷","是谁还在买这个座号"]],["科幻生存",["把仅有的灯调去种植舱","让作物过关，也错过校准时间","下一次用电由谁决定"]],["游戏竞技",["故意落后换取优先权","按同一人分段算清十一秒损失","闻溪还听不听队长的"]],["现代甜恋",["两人合拆各自最贵的花墙","给新人让出通道，各出一半损耗","谁先找到散场后再见一面的理由"]],["现言奇想",["第一次客气之后日程短一小时","两人试着各说一次真话，确认扣时条件","哪句真心话说了反而想收回"]],["种田经营",["同一块地被三家认领","画日照图，谈妥怎么共用一季","大家都要种最赚钱的那一种怎么办"]],["年代生活",["只够拍一张，两家人同时进门","两家人坐上一条长凳，各得一张裁切后的相片","负责冲洗的妹妹为什么没在合照里"]],["快穿单元",["接一份散伙前的最后订单","交货成功，两个人还是选择散伙","下个委托还该用团圆衡量吗"]],["架空古言",["两份散伙文书同时摆上婚书旁的桌","查清彼此都给对方留下退路","谁来对耽误的订单负责"]],["无限流与规则闯关",["最后一个人的脚印能留下","换队尾试验，找到回去的第一条路","谁肯留下来给下一队画图"]]]);
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const platforms=[
+  {name:'通用连载',note:'以 3 章、10 章、3 万字、10 万字与 30 万字为主要节奏节点',marks:[
+    {id:'g3',label:'黄金三章',chs:3,words:9000,goal:'确立核心钩子、主角鲜明行动与首轮完整回报，抛出下阶段期待'},
+    {id:'c10',label:'十章初验',chs:10,words:30000,goal:'完成第一轮完整小高潮闭环，校验开读→第10章追读留存'},
+    {id:'k80',label:'第一卷大爆点',chs:30,words:90000,goal:'兑现第一卷总承诺，人物关系或局势发生不可逆升级'},
+    {id:'k300',label:'长线稳推',chs:100,words:300000,goal:'换地图或换解法，避免重复同套路，验证中盘耐写度'}
+  ]},
+  {name:'番茄小说（验证与首秀流）',note:'重前 3 章抓人、3 万字验证、8–10 万字首秀与日更情绪节奏',marks:[
+    {id:'g3',label:'黄金三章',chs:3,words:6500,goal:'首屏 300 字见异样/利益冲突，第 3 章必须给到明确爽点或强情绪兑现'},
+    {id:'v1',label:'3 万字首轮验证',chs:14,words:30000,goal:'至少完成两次小高潮，绝不出现连续两章纯设定铺垫或无意义水章'},
+    {id:'v2',label:'8–10 万字首秀/二轮',chs:40,words:90000,goal:'第一卷大高潮爆发 + 格局抬升，稳住完读率与催更互动'},
+    {id:'v3',label:'30 万字长尾稳推',chs:120,words:300000,goal:'核心爽感循环升级换代，群像立住，避免后继乏力'}
+  ]},
+  {name:'起点中文网（追读与上架流）',note:'重黄金三章、追读爬榜、20–30 万字上架首订与长线口碑',marks:[
+    {id:'g3',label:'黄金三章',chs:3,words:9000,goal:'世界观靠动作带出，立住金手指/本领边界与主角鲜明性格'},
+    {id:'sign',label:'3 万字签约与初评',chs:10,words:30000,goal:'完成首个小副本/小冲突闭环，建立高期待感与评论区讨论点'},
+    {id:'rec',label:'10 万字试水/智能推',chs:33,words:100000,goal:'保持周二追读峰值，章尾钩子锋利，把情绪债推向高潮'},
+    {id:'vip',label:'20–25 万字上架首订',chs:75,words:220000,goal:'上架前十章密集蓄力，在 VIP 首章精准引爆全书最大前置期待'}
+  ]},
+  {name:'晋江文学城（夹子与榜单流）',note:'重人设张力、情感拉扯、入 V 前强转折与高收藏转换',marks:[
+    {id:'g3',label:'前三章定调',chs:3,words:9000,goal:'男女主/核心关系张力落地，让读者一眼记住人设反差与情感钩子'},
+    {id:'c10',label:'前十章养肥与拉扯',chs:10,words:30000,goal:'双向拉扯推进日常改变，兼顾事业/剧情线爽感不空转'},
+    {id:'v',label:'7–9 万字入 V / 夹子',chs:25,words:75000,goal:'情感关系与核心秘密双重推进，在入 V 节点给出高张力转折或掉马'},
+    {id:'mid',label:'20 万字中盘深化',chs:65,words:200000,goal:'避开“在一起就平淡”，转向共同破局与深层羁绊兑现'}
+  ]},
+  {name:'七猫/免费长尾流',note:'重直白高概念、快节奏爽点密度与清晰人物立场',marks:[
+    {id:'g3',label:'前三章快切',chs:3,words:6500,goal:'开篇即入核心矛盾，矛盾清脆、立场分明、首轮反击干脆利落'},
+    {id:'c15',label:'3–5 万字留存检验',chs:18,words:40000,goal:'高频小兑现串联中线目标，杜绝憋屈超过两章'},
+    {id:'c40',label:'10 万字中段爆发',chs:40,words:100000,goal:'完成首次身份/实力大阶跃，建立长线追更习惯'},
+    {id:'c120',label:'30 万字稳态连载',chs:120,words:300000,goal:'扩展势力地图与强记忆点配角，维持清晰目标与低阅读门槛'}
+  ]}
+];
+const platformNames=platforms.map(x=>x.name);
+
+const moodLevels=['未标记','蓄力压抑','稳步推进','小爽兑现','大爆高光','悬念拉满','余韵换气'];
+const moodScore={'未标记':null,'蓄力压抑':1,'余韵换气':2,'稳步推进':3,'悬念拉满':4,'小爽兑现':5,'大爆高光':6};
+const hookTypes=['未标记','悬念钩','情绪钩','倒计时钩','反转钩','期待钩','余韵收束','无明显钩子'];
+const clueKinds=['伏笔线索','情绪期待','悬念谜团','关系承诺','规则限制'];
+
+const genres=[
+  {
+    name:'玄幻成长',id:'1_1_257',tag:'玄幻脑洞',num:'26.4',
+    goal:'弱者看懂一种强者忽略的代价，把旧本领用到意外处',
+    coreLoop:'被轻视的奇特规则/旧术 → 发现强者盲区反杀破局 → 见证者震撼与体系升级 → 新代价引出更高层级对手',
+    gold3:'第1章：开局生死/资格试炼，用“减重转移”险招救场并埋下重量去向异样；第2章：对手质疑作弊与反压，主角摸清承重规律；第3章：当众巧借对手重器反杀翻盘，赢下资格却暴露压塌石桥的巨额赔偿债。',
+    poison:'临战凭空编造新规则/血脉开挂；升级只剩数值膨胀换地图清零；主角一路无脑嘲讽拉仇恨导致配角全员降智。',
+    hook:'铸师只能给兵器减重。第一场试炼，他从对手的盾上卸下三斤，脚下的擂台却沉了三斤。他先救下塌陷一角，再查重量去了哪里',
+    skill:'减重 → 找到承重点 → 同伴分段接力',
+    emotion:'从独占秘技到敢让搭档决定何时停手',
+    loss:'赢了擂台却压坏出行的桥，下一卷得绕行偿债',
+    end:'搬桥时主动限制减重量，队友靠早已练过的分段法接住剩余重量',
+    check:'总量、承载上限、谁付代价，拒绝临战新增例外'
+  },
+  {
+    name:'东方仙侠',id:'1_1_1140',tag:'东方仙侠',num:'15.5',
+    goal:'自定修行原则，在更诱人的捷径面前守住它',
+    coreLoop:'看似低微的旧艺/残器藏大道 → 识破名门捷径的暗伤 → 以笨功夫破奇局立威 → 师徒与道统的理念交锋',
+    gold3:'第1章：飞剑叛离危局，唯一肯载人的断剑救回师兄，立住手艺与心性；第2章：山门轻视残器欲强收毁剑，主角凭剑痕查出飞剑异动真相；第3章：当众修补关键暗伤令名剑俯首，却发现补全裂口会抹去唯一归途标记。',
+    poison:'满篇空洞修仙术语堆砌不落地；前期苦修后期全靠奇遇丹药躺赢；把冷血无情当成“仙气”导致毫无人物温度。',
+    hook:'山门的剑都飞走了，只有修补匠的断剑肯载人。他靠断口辨出归路，第一次把困在半山的师兄送回去',
+    skill:'辨剑痕 → 修补器物 → 教徒弟自行判断何时弃剑',
+    emotion:'从求师门认可到容纳徒弟另择一途',
+    loss:'一心修复名剑，错过和徒弟约好的出师日，徒弟另投工坊',
+    end:'在比试中承认徒弟的新法更稳，还给他自行署名的权利',
+    check:'功法边界、师承、誓约。保持幻想设定，避开现实宗教争议'
+  },
+  {
+    name:'都市异能',id:'1_2_262',tag:'都市脑洞',num:'103.2',
+    goal:'一条反常规则反复解决生活难题，也不断制造麻烦',
+    coreLoop:'生活化奇特异能/规则 → 借信息差打脸破局或兑现公道 → 规则反噬/隐私边界冲突 → 牵出更大都市隐秘网络',
+    gold3:'第1章：一碰失物即听见最后一声道谢，当场拆穿冒领者的谎言；第2章：顺藤摸瓜查实物凭证，发现失物牵扯更深旧案；第3章：用异能+现实证据双重绝杀收单，却因越界披露引发搭档翻脸与新悬案。',
+    poison:'异能无上限变成万能许愿机；生活实感缺失像在拍低配科幻片；反复靠无脑富二代/势利眼送脸给主角打。',
+    hook:'修伞人一碰失物就听见它最后一次被道谢。他凭一声谢谢找回丢失的样伞，却把伞交给了借用者',
+    skill:'读线索 → 查实物凭证 → 无能力时独立验证',
+    emotion:'从靠被需要获得自信到接受别人不愿说明的过去',
+    loss:'他公开了本该私下核实的细节，搭档撤回转介的订单',
+    end:'下一次只交还物件，把解释的机会留给当事人',
+    check:'能感知什么、不能推断什么、谁同意披露'
+  },
+  {
+    name:'都市职场与日常',id:'1_1_261',tag:'都市日常',num:'29.1',
+    goal:'看行家拆难题，亲手争取更好的生活',
+    coreLoop:'行家硬实力被埋没/压价 → 关键现场惊艳出手赢得尊重 → 现实成本与人情拉扯 → 用更专业规则赢回主动权',
+    gold3:'第1章：开场前七分钟亮出硬手艺与关系僵局，让读者立刻站队；第2章：拿到极短试演窗口却遇合奏失控，紧张感拉满；第3章：临场巧改节拍惊艳全场，赢得掌声却直面现实报价博弈。',
+    poison:'把职场写成宫斗互撕毫无真专业；满嘴行业黑话不翻译成普通读者看得懂的胜负；主角受委屈十章都不反击。',
+    hook:'独奏桌底的拟音师想坐到灯下。她用两只旧碗奏出两户人家的雨，买家仍只愿给独奏保底',
+    skill:'演好自己 → 带替演 → 设计两套可独立收尾的演法',
+    emotion:'从害怕被替代到允许别人拒绝模仿',
+    loss:'满场还亏钱，返场挤掉了装车时间，下一站必须重算报价',
+    end:'拒绝高价模仿段，照付排练工钱',
+    check:'账期、署名、排班、技艺可验证性'
+  },
+  {
+    name:'轻悬疑推理',id:'1_1_539',tag:'悬疑脑洞',num:'22.1',
+    goal:'读者能用已给的证据抢先猜，揭晓后仍惦记关系',
+    coreLoop:'日常里的清晰反常 → 抛出可推理硬线索与合理误导 → 推翻假说+反转揭晓 → 真相背后的人情余震引出新谜',
+    gold3:'第1章：抛出极简强记忆点异象（售出却从未安装过的座位），立刻动手查证；第2章：叠合旧图排除盗窃，指向隐藏操作人；第3章：首轮小真相落地带来“细思极恐/恍然大悟”，并发现今晚仍有人买下这个座号。',
+    poison:'藏关键线索到最后靠侦探嘴炮揭晓（破坏公平性）；只顾挖坑三十章不填一个；用血腥惊悚替代严密逻辑。',
+    hook:'旧影厅有一张已售出却从未装过的座位。检票员把历年座位图叠起来，先证明编号曾沿过道移动',
+    skill:'发现异常 → 主动找反证 → 公开修正自己的推断',
+    emotion:'从害怕认错到肯把证据交给被自己误解的人核查',
+    loss:'把补票当成冒领，唯一愿意帮忙的老放映员收回借出的日志',
+    end:'凭先前公开过的票根改正结论，再为错误判断付出补救时间',
+    check:'线索首见章、信息来源、误判与真相分栏，避免猎奇伤害'
+  },
+  {
+    name:'科幻生存',id:'1_1_8',tag:'科幻末世',num:'24.8',
+    goal:'每次资源取舍都能算清，今天的胜利改变明天的生存条件',
+    coreLoop:'极端稀缺与硬倒计时 → 精算破局抢出一线生机 → 连锁副产品触发新危机 → 群体信任重组与技术迭代',
+    gold3:'第1章：亮明极限规则（一天只亮一舱），立刻逼出关乎生死的调光抉择；第2章：保住粮食却撞上导航窗口，质疑与压力爆发；第3章：极限操作保住收成换来喘息，却错过靠港期迫使全船重选归途。',
+    poison:'前期精算后期突然“捡到黑科技”破坏稀缺感；科普大段设定卡死前三章节奏；末世全员只剩互相背刺毫无希望感。',
+    hook:'一艘移民船每天只亮一间舱室。主角调亮种植舱，第一次收成时才发现导航校准也需要同一时段',
+    skill:'照看一舱 → 统筹周期 → 带队在缺失读数时做决定',
+    emotion:'从独揽配给到公开自己算错的部分',
+    loss:'保住收成却错过靠港期，伙伴放弃了原有归程',
+    end:'下一次靠港窗口由各舱共同选择，主角让出自己的优先位',
+    check:'虚构技术前提、库存、消耗、航程与不可逆窗口'
+  },
+  {
+    name:'游戏竞技',id:'1_2_746',tag:'游戏体育',num:'37.9',
+    goal:'读者看得懂输赢，能预判战术又被配合惊喜',
+    coreLoop:'赛制博弈与战术预判 → 逆风操作/信息差反制 → 队友配合引爆全场高光 → 对手针对学习逼出下一套解法',
+    gold3:'第1章：一分钟看懂独特赛制，首幕直接打响反常战术（故意减速抢选路）；第2章：战术反噬现场失分，队内信任瞬间拉紧；第3章：用硬数据复盘揪出胜负手，种下夺回主动权与反杀强敌的强烈期待。',
+    poison:'赛制太复杂读者算不明白输赢；主角一人 C 全场队友全当啦啦队；每场逆转全靠“突然爆发手速/意志力”。',
+    hook:'接力联赛最后一名可以挑下一棒路线。队长故意落后抢得近路，下一棒却不擅长窄道',
+    skill:'个人速度 → 读对手 → 让队友按位置分工指挥',
+    emotion:'从把指挥权当安全感到肯听替补的临场判断',
+    loss:'近路失分，队友取消默认跟随，下一轮要重新分配话语权',
+    end:'决赛照替补的判断走远路，队长承担最慢的一棒',
+    check:'赛制、积分、对手学习、主角离场后也能赢一场'
+  },
+  {
+    name:'现代甜恋',id:'0_1_749',tag:'青春甜宠',num:'16.2',
+    goal:'两个成年人在反复相处里逐渐把对方写进自己的计划',
+    coreLoop:'趣味碰撞/立场对立 → 默契破冰与心动拉扯 → 真实生活分歧考验边界 → 双向奔赴并改变彼此日常安排',
+    gold3:'第1章：高画面感初遇名场面（合拆花墙+借胳膊量过道），立住双强默契；第2章：清点损耗既有小算计又有暗戳戳偏爱，情绪拉扯升温；第3章：携手救下棘手婚礼单，收获第一份共同秘密与再见面理由。',
+    poison:'为了虐而制造低级不张嘴误会；工业糖精强行壁咚失去成年人尊重；女主/男主一方彻底沦为恋爱脑背景板。',
+    hook:'两家相邻花店接了同一场婚礼。碰面第一天，他们就得把各自最得意的一半花墙拆掉，给新人留一条路',
+    skill:'能独立接单 → 共同协商 → 意见不同时保持各自选择',
+    emotion:'从总用好意代替询问到敢说出自己的需要，也能接受拒绝',
+    loss:'擅自替对方推迟开店，被撤回合作钥匙，订单仍须完成',
+    end:'对方再次远行时先问要不要托管花店，等到一句明确答复',
+    check:'双向主动、成年边界、每次亲近后改变哪项日常安排'
+  },
+  {
+    name:'现言奇想',id:'0_1_267',tag:'现言脑洞',num:'17.5',
+    goal:'特殊设定让关系里的隐性付出变得可见',
+    coreLoop:'反常情感规则降临 → 迫使克制的两人直面真心/尴尬名场面 → 借规则反杀现实刁难 → 脱离规则仍坚定选对方',
+    gold3:'第1章：客气一句就少一小时共同时间，强趣味反常立刻抓人；第2章：两人试探说真话止损，爆笑与心动齐飞；第3章：借助规则逼出憋了许久的真心诉求，爽感与甜度同爆，却埋下“真心话是否会伤人”的新悬念。',
+    poison:'超常设定写到中段就忘了用；全靠系统/规则按头恋爱，人物本身没有主动心动轨迹。',
+    hook:'两人每互相客气一次，明天就少一小时共同时间。第一次直说想吃哪家面，钟表终于停住了',
+    skill:'识别规则 → 表达偏好 → 无提示时仍能谈分歧',
+    emotion:'从追求体面到愿意让对方看见失望',
+    loss:'把真诚变成换时间的任务，约会表排满了，两人却无话可说',
+    end:'时钟失效后第一次主动取消约会，认真谈两人的工作去向',
+    check:'时间扣减、规则验证、超常机制不能替人物作情感决定'
+  },
+  {
+    name:'种田经营',id:'0_1_23',tag:'种田',num:'15.6',
+    goal:'把一件事从无做到有，丰收和关系都能看见变化',
+    coreLoop:'破局盘活稀缺资源 → 扎实细节做出第一桶金/第一季丰收 → 邻里与市场口碑发酵 → 扩大版图遇新季节/产能挑战',
+    gold3:'第1章：三家抢一块向阳地，主角凭实操本事（画逐时日照图）一招镇场；第2章：巧定分成与套种方案，拿下第一块落脚地；第3章：首批稀缺产出惊艳变现，让质疑者服气并引来下一季更大订单。',
+    poison:'只记流水账算账没有冲突与人物温度；金手指直接印钞破坏“从无到有”的踏实成就感；无限极品亲戚吵架水字数。',
+    hook:'新接手的小院只有一块见光的地，三户人家都来认领。主角先画出逐时日照图，换来共用一季的机会',
+    skill:'种好一畦 → 分季经营 → 教会别人独立安排收成',
+    emotion:'从凡事亲算到信任合伙人能守住共同约定',
+    loss:'第一季全种畅销品，丰收时卖不完，缺了留种的钱',
+    end:'下一季让出最好地块育种，接受短期账面落后',
+    check:'季节、生长周期、劳动时间、库存和分成'
+  },
+  {
+    name:'年代生活',id:'0_2_79',tag:'年代',num:'29.8',
+    goal:'从有限工具与生活细节里看见一家人怎样改命',
+    coreLoop:'年代稀缺痛点 + 扎实巧思 → 靠手艺与眼界赢得体面与收入 → 家庭观念与时代风口碰撞 → 带亲友共同跃迁',
+    gold3:'第1章：最后一张胶片撞上两家人，巧用长凳拼拍立住机灵与人情味；第2章：修片交付赢得口口相传与第一笔活钱；第3章：看清老馆分账不公与时代新机，在亲情拉扯中立下改命目标。',
+    poison:'时代细节严重穿帮（物价/器物错乱）；把年代文写成纯苦情受气包；全家吸血主角还一味忍让圣母。',
+    hook:'旧照相馆的胶片只剩最后一张，排队的却有两家人。姐妹先用同一张长凳拍成一幅左右相接的合照',
+    skill:'修底片 → 组织预约 → 在新媒介出现时重新选择手艺',
+    emotion:'从觉得离家才算长大到能与家人谈去留和报酬',
+    loss:'守住老馆却把妹妹的工作算成帮忙，妹妹接下别处的有薪职位',
+    end:'谈妥工钱和署名后合作一次，离开或留下仍由妹妹决定',
+    check:'核对物价、交通、通信与器物年代，只取生活史，避开现实政治'
+  },
+  {
+    name:'快穿单元',id:'0_1_24',tag:'快穿',num:'29.3',
+    goal:'换世界有新鲜感，主角带着旧世界的选择继续往前',
+    coreLoop:'新世界极限开局与清晰任务 → 精准拆招爽快翻盘 → 打破刻板结局留下情感余味 → 主线谜团推进切换下一世界',
+    gold3:'第1章：极速切入首个世界危局，亮明“替散伙搭档完成最后一单”的独特规则；第2章：识破原局痛点给出反套路解法；第3章：高光交付第一单却选择体面分开，反差感拉满并亮出主线悬念。',
+    poison:'每个世界套路一模一样换皮不换魂；首个世界铺垫太慢五章还没破局；世界之间毫无主线牵连导致读者切图就弃书。',
+    hook:'每到一个世界她都负责替即将散伙的搭档完成最后一单。第一单交付成功，两人还是选择分开',
+    skill:'照搬经验 → 识别不同愿望 → 允许委托人更改目标',
+    emotion:'从执着团圆到接受有些关系值得好好结束',
+    loss:'为保住完美记录替人续约，下一站搭档拒绝交给她签字权',
+    end:'末站有能力重聚旧队，最终先分别询问每个人的去向',
+    check:'跨世界保留什么、清除什么、未清的承诺和人物记忆'
+  },
+  {
+    name:'架空古言',id:'0_2_246',tag:'宫斗宅斗',num:'49.6',
+    goal:'在礼俗、家业和个人心意之间争取能自己做主的关系',
+    coreLoop:'礼法/家业双重压迫 → 借智谋、账契与手艺反客为主 → 强强试探与隐秘护短 → 破除旧俗赢得家业与真情双主权',
+    gold3:'第1章：婚书旁同时摆出两份散伙文书，强反差名场面直击眼球；第2章：对账过招试探底牌，发现彼此都在暗中留退路；第3章：联手反杀试图趁机吞单的外敌，爽点与拉扯同步爆发。',
+    poison:'古言写出浓重现代网络梗违和感；宅斗全靠下毒栽赃低幼手段；男主强迫控制却被包装成深情。',
+    hook:'合办染坊的两位成年东家即将成亲，却各带来一份散伙文书。核完第一笔账，发现两人都想给对方留退路',
+    skill:'能管染缸 → 看懂账契 → 谈清家业与婚约各自的边界',
+    emotion:'从替对方牺牲到坦白自己也有舍不得的东西',
+    loss:'两人都退让，学徒反而不知谁对误期负责，老客转单',
+    end:'先各自承担一次误期损失，再决定是否继续合伙和成亲',
+    check:'架空礼俗、时间与财物归属，避开权政影射和强迫关系美化'
+  },
+  {
+    name:'无限流与规则闯关',id:'1_2_539',tag:'悬疑脑洞',num:'348.5',
+    goal:'每关规则可解，上一关结出的信任会影响下一关',
+    coreLoop:'清晰诡异的关卡规则 → 试错验证发现隐藏生门/规则漏洞 → 高能智斗绝境反杀 → 跨关道具与队友信任升级，逼近终局真相',
+    gold3:'第1章：一分钟抛清致命且反直觉的核心规则（只留队尾脚印），生死计时启动；第2章：强行试错验证规则边界，揭穿落单者的真正身份与画图行动；第3章：逆向利用规则漏洞绝境破关，留住跨关伏笔与下关倒计时。',
+    poison:'规则自相矛盾或靠作者临时打补丁过关；队友只会尖叫送人头衬托主角；副本之间缺乏主线成长沦为无尽刷怪。',
+    hook:'迷宫只记录队伍中最后一个人的脚印。队长折返去找落单者，发现那人一直在给全队画出口',
+    skill:'独自破解 → 试出规则边界 → 多人分头验证',
+    emotion:'从认定掉队就是拖累到愿意走在队尾看别人领路',
+    loss:'抢先出门抹掉同伴的路线，下一关只能靠队友残缺的手绘图',
+    end:'最后一关让最慢的队员决定出发顺序，自己留下画返程图',
+    check:'每关已知条件、可复现证据、跨关成本与终局真相，少用恐怖刺激'
+  }
+];
+
+const openingPlan=new Map([
+  ['玄幻成长',['先看清三斤去了哪里','换一个承重点，救下擂台边的人','桥还坏着，谁来赔']],
+  ['东方仙侠',['断剑送回一个本来回不来的人','看见新旧剑痕指向两个方向','要不要修掉唯一能指路的裂口']],
+  ['都市异能',['先让伞发出只有借用者听过的感谢','用实物证据纠正交错的伞','怎样征得当事人同意再查下一件']],
+  ['都市职场与日常',['两只碗的尾声有长短','让观众听出两家屋檐','谁愿意付第二份工钱']],
+  ['轻悬疑推理',['一张票找不到对应的椅子','新旧图叠合排除座椅被偷','是谁还在买这个座号']],
+  ['科幻生存',['把仅有的灯调去种植舱','让作物过关，也错过校准时间','下一次用电由谁决定']],
+  ['游戏竞技',['故意落后换取优先权','按同一人分段算清十一秒损失','闻溪还听不听队长的']],
+  ['现代甜恋',['两人合拆各自最贵的花墙','给新人让出通道，各出一半损耗','谁先找到散场后再见一面的理由']],
+  ['现言奇想',['第一次客气之后日程短一小时','两人试着各说一次真话，确认扣时条件','哪句真心话说了反而想收回']],
+  ['种田经营',['同一块地被三家认领','画日照图，谈妥怎么共用一季','大家都要种最赚钱的那一种怎么办']],
+  ['年代生活',['只够拍一张，两家人同时进门','两家人坐上一条长凳，各得一张裁切后的相片','负责冲洗的妹妹为什么没在合照里']],
+  ['快穿单元',['接一份散伙前的最后订单','交货成功，两个人还是选择散伙','下个委托还该用团圆衡量吗']],
+  ['架空古言',['两份散伙文书同时摆上婚书旁的桌','查清彼此都给对方留下退路','谁来对耽误的订单负责']],
+  ['无限流与规则闯关',['最后一个人的脚印能留下','换队尾试验，找到回去的第一条路','谁肯留下来给下一队画图']]
+]);
+
 const names=genres.map(g=>g.name);
+
 const schema={
-trials:[["name","这轮试读的名称与版本","text",1],["change","本轮唯一变量",["书名","简介","首屏","章节场景","其他"]],["prediction","预测、反例和不愿牺牲的部分","area"],["front","共用前文，会导出","area"],["first","A 稿，会导出","area"],["second","B 稿，会导出","area"],["tail","共用后文，会导出","area"],["source","来源、分组方式、可读章数与时长","area"],["basis","统计口径",["分别记录","已确认两组可比"]],["aseen","A · 入口人数"],["astart","A · 开读人数"],["athree","A · 到第 3 章"],["aten","A · 到第 10 章"],["bseen","B · 入口人数"],["bstart","B · 开读人数"],["bthree","B · 到第 3 章"],["bten","B · 到第 10 章"],["facts","跳读句、隔天复述和反例，匿名摘要","area"],["verdict","处理结果",["待验证","保留原稿","采用改稿","继续取样","暂不比较"]],["next","依据、回退版本与下一步","area"]],
-meta:[['name','书名','text',1],['next','待写章号','num',1],['pov','当前视角名','text',1],['goal','计划总字数','num',1],['target','本章目标字数','num',1],['keys','筛选词，空格分隔，匹配任一项'],['main','主类型',['待定',...names,'自定义']],['sub','副类型',['不搭配',...names,'自定义']],['genreNote','题材约定与本书独有规则，仅作者可见','area'],['style','已公开的写作限制与人物声音','area'],['task','本章任务与允许写到的边界','area'],['secret','作者备忘，只进入作者区','area']],
-growth:[['role','人物或团队','text',1],['axis','成长方向',['能力','情感','挫折','团队']],['topic','追踪问题','text',1],['ch','发生章','num',1],['step','阶段',['起点','尝试','受挫','反复','突破','换场验证','兑现']],['action','当时怎么做，和以前有什么区别','area',1],['result','可见变化、能力边界或仍在的代价','area',1],['src','证据章场，勿含未来信息','text',1],['who','可用视角，留空仅作者'],['future','下次怎么检验，仅作者可见','area'],['due','检验章号','num']],
-volumes:[['name','卷名','text',1],['ch','结束章','num',1],['tags','检索词'],['closed','已经兑现的结果','area',1],['pending','还欠的承诺、未消失的挫折','area',1],['src','重点回读的原文章场','area',1],['future','下卷任务与计划，仅作者可见','area']],
-facts:[['from','生效章','num',1],['to','最后有效章','num'],['kind','类别',['状态','知情','误信','怀疑','规则','位置','资金','关系','声音']],['key','对象和字段，如 旧碗·持有者','text',1],['who','可用视角，空白仅作者可见'],['value','当前内容，一条只写一件事','area',1],['src','来源章场或获知路径，勿含秘密','area',1],['note','作者注，其他真相放这里','area']],
-logs:[['ch','已完成章号','num',1],['words','本章字数','num'],['who','可用视角，留空仅作者'],['time','故事日及地点'],['summary','选择、代价、结束动作，按视角归纳','area',1],['note','私密变化、待核项、版本','area'],['actor','作关键决定的人'],['gain','本章回报',['未标记','本领兑现','局部胜利','发现线索','解开问题','付出代价','关系变化','主动选择','休整余韵']],['used','用过的伏笔编号，空格分隔'],['consequence','选择带来的后果，仅作者可见','area']],
-clues:[['code','唯一编号','text',1],['name','线索或承诺','text',1],['plant','首埋章','num',1],['lo','回收窗口开始','num',1],['hi','窗口结束','num',1],['remind','下次提醒章','num'],['visible','首埋证据与读者所见','area',1],['use','预计由谁用，改变什么','area',1],['history','依赖、变奏及改期记录','area'],['paid','实际回收章','num'],['proof','回收正文定位和具体动作','area'],['effect','回收后的真实后果','area']]
+  trials:[
+    ['name','这轮试读的名称与版本','text',1],
+    ['change','本轮唯一变量',['书名','简介','首屏','章节场景','其他']],
+    ['prediction','预测、反例和不愿牺牲的部分','area'],
+    ['front','共用前文，会导出','area'],
+    ['first','A 稿，会导出','area'],
+    ['second','B 稿，会导出','area'],
+    ['tail','共用后文，会导出','area'],
+    ['source','来源、分组方式、可读章数与时长','area'],
+    ['basis','统计口径',['分别记录','已确认两组可比']],
+    ['aseen','A · 入口人数'],['astart','A · 开读人数'],['athree','A · 到第 3 章'],['aten','A · 到第 10 章'],
+    ['bseen','B · 入口人数'],['bstart','B · 开读人数'],['bthree','B · 到第 3 章'],['bten','B · 到第 10 章'],
+    ['facts','跳读句、隔天复述和反例，匿名摘要','area'],
+    ['verdict','处理结果',['待验证','保留原稿','采用改稿','继续取样','暂不比较']],
+    ['next','依据、回退版本与下一步','area']
+  ],
+  meta:[
+    ['name','书名','text',1],
+    ['next','待写章号','num',1],
+    ['pov','当前视角名','text',1],
+    ['goal','计划总字数','num',1],
+    ['target','本章目标字数','num',1],
+    ['keys','筛选词，空格分隔，匹配任一项'],
+    ['main','主类型',['待定',...names,'自定义']],
+    ['sub','副类型',['不搭配',...names,'自定义']],
+    ['genreNote','题材约定与本书独有规则，仅作者可见','area'],
+    ['style','已公开的写作限制与人物声音','area'],
+    ['task','本章任务与允许写到的边界','area'],
+    ['secret','作者备忘，只进入作者区','area'],
+    ['platform','目标平台与卡点预设',platformNames],
+    ['pitch','一句话爆款卖点与核心钩子，仅作者可见','area'],
+    ['payoff','核心爽感循环与情绪价值，仅作者可见','area'],
+    ['taboo','毒点红线与去 AI 味写作禁令（进正文指令）','area']
+  ],
+  growth:[
+    ['role','人物或团队','text',1],
+    ['axis','成长方向',['能力','情感','挫折','团队']],
+    ['topic','追踪问题','text',1],
+    ['ch','发生章','num',1],
+    ['step','阶段',['起点','尝试','受挫','反复','突破','换场验证','兑现']],
+    ['action','当时怎么做，和以前有什么区别','area',1],
+    ['result','可见变化、能力边界或仍在的代价','area',1],
+    ['src','证据章场，勿含未来信息','text',1],
+    ['who','可用视角，留空仅作者'],
+    ['future','下次怎么检验，仅作者可见','area'],
+    ['due','检验章号','num']
+  ],
+  volumes:[
+    ['name','卷名','text',1],
+    ['ch','结束章','num',1],
+    ['tags','检索词'],
+    ['closed','已经兑现的结果','area',1],
+    ['pending','还欠的承诺、未消失的挫折','area',1],
+    ['src','重点回读的原文章场','area',1],
+    ['future','下卷任务与计划，仅作者可见','area']
+  ],
+  facts:[
+    ['from','生效章','num',1],
+    ['to','最后有效章','num'],
+    ['kind','类别',['状态','知情','误信','怀疑','规则','位置','资金','关系','声音']],
+    ['key','对象和字段，如 旧碗·持有者','text',1],
+    ['who','可用视角，空白仅作者可见'],
+    ['value','当前内容，一条只写一件事','area',1],
+    ['src','来源章场或获知路径，勿含秘密','area',1],
+    ['note','作者注，其他真相放这里','area']
+  ],
+  logs:[
+    ['ch','已完成章号','num',1],
+    ['words','本章字数','num'],
+    ['who','可用视角，留空仅作者'],
+    ['time','故事日及地点'],
+    ['summary','选择、代价、结束动作，按视角归纳','area',1],
+    ['note','私密变化、待核项、版本','area'],
+    ['actor','作关键决定的人'],
+    ['gain','本章回报',['未标记','本领兑现','局部胜利','发现线索','解开问题','付出代价','关系变化','主动选择','休整余韵']],
+    ['used','用过的伏笔/期待编号，空格分隔'],
+    ['consequence','选择带来的后果，仅作者可见','area'],
+    ['mood','情绪张力位',moodLevels],
+    ['hook','章尾钩子类型',hookTypes]
+  ],
+  clues:[
+    ['code','唯一编号','text',1],
+    ['name','线索或期待项','text',1],
+    ['plant','首埋章','num',1],
+    ['lo','回收窗口开始','num',1],
+    ['hi','窗口结束','num',1],
+    ['remind','下次提醒章','num'],
+    ['visible','首埋证据与读者所见','area',1],
+    ['use','预计由谁用，改变什么','area',1],
+    ['history','依赖、变奏及改期记录','area'],
+    ['paid','实际回收章','num'],
+    ['proof','回收正文定位和具体动作','area'],
+    ['effect','回收后的真实后果','area'],
+    ['kind','类型',clueKinds]
+  ]
 };
-const menus={meta:'本书与进度',facts:'事实与知情',logs:'章节记录',growth:'人物成长',volumes:'卷末交接',clues:'伏笔与承诺',packet:'生成资料',trials:'试读与复盘'};
-const blank=()=>({format:'CN-NOVEL-3',meta:{name:'未命名长篇',next:'1',pov:'主角',goal:'1080000',target:'3000',main:'待定',sub:'不搭配',genreNote:'',keys:'',style:'',task:'',secret:''},trials:[],growth:[],volumes:[],facts:[],logs:[],clues:[]});
+
+const menus={
+  meta:'本书与进度',
+  facts:'事实与知情',
+  logs:'章节记录',
+  growth:'人物成长',
+  volumes:'卷末交接',
+  clues:'伏笔与期待',
+  packet:'AI 协作与资料',
+  draft:'正文体检',
+  trials:'试读与复盘'
+};
+
+function defaultVal(type,k){
+  if(type==='logs'&&(k==='gain'||k==='mood'||k==='hook'))return '未标记';
+  if(type==='clues'&&k==='kind')return '伏笔线索';
+  if(type==='meta'&&k==='platform')return '通用连载';
+  return '';
+}
+
+function make(type,row){
+  return Object.fromEntries(schema[type].map(([k],i)=>[k,String(row[i]??defaultVal(type,k))]));
+}
+
+const blank=()=>({
+  format:'CN-NOVEL-4',
+  meta:{
+    name:'未命名长篇',next:'1',pov:'主角',goal:'1080000',target:'3000',
+    main:'待定',sub:'不搭配',genreNote:'',keys:'',style:'',task:'',secret:'',
+    platform:'通用连载',pitch:'',payoff:'',taboo:''
+  },
+  trials:[],growth:[],volumes:[],facts:[],logs:[],clues:[]
+});
+
 function demo(){
-const p=blank();Object.assign(p.meta,{name:'下雨要两个人 · 示例',next:'174',pov:'许禾',style:'许禾第一人称。先看手边物件，再想到价钱。别人没说过的事不能断定。',task:'演示排练刚停。询问邵麦愿不愿意接可选的双人加演。收到三下拒接后不替她补响，扣碗并让陶简按正场核算。停在演出前，钱还未付。',secret:'示例只选取部分记录，模拟已写到第 173 章。第 180 章姐姐会以观众身份回来，暂不透露。'});
-p.facts=[
-['2','','规则','桌沿·交接','许禾、许晴','问两下。回一下表示接，回三下表示拒接。','第 2 章，侧幕约定。','邵麦入组后另学。'],
-['10','','知情','邵麦·敲桌','邵麦、许禾','邵麦已参加交接排练，知道如何拒接。','第 10 章，演示停顿。',''],
-['4','4','怀疑','许禾·灯费','许禾、读者','只看到一笔双灯试排费，还不知道谁取消。','第 4 章，账页。','第 5 章见排期单。'],
-['5','','知情','许禾·灯费','许禾、许晴、读者','许晴曾订双灯，又因不敢再问而取消。','第 5 章，姐姐回答。',''],
-['150','','状态','短版·完成度','许禾、陶简、邵麦','按短版独立收尾已排成，邵麦在正场另有自己的段落。','第 150 章，短版验收。',''],
-['165','','规则','加演·条件','许禾、陶简、邵麦','今晚要答复是否另演双人模仿段，双方各自同意才接。普通晚场已另约。','第 165 章，买方报价。',''],
-['173','','资金','排练费·支付','许禾、陶简','两天排练费应付，尚未结清。','第 173 章，工时单。','第 179 章再核实支付。'],
-['173','','知情','邵麦·打算','邵麦','演完今晚想自己编下一场。','示例备忘，邵麦独处。','不要在许禾视角里泄露。']
-].map(row=>make('facts',row));
-p.logs=[['171','','许禾','末站，下午，剧场','我答应让邵麦排完再决定。',''],['172','','陶简','末站，傍晚，售票处','我把正场和加演的价分成两栏。','仅经理的视角。'],['173','','许禾、邵麦','末站，晚间，排练桌边','试排结束。陶简在等答复，笔还悬在加演单上。','确认后再回复买方。']].map(row=>make('logs',row));
-p.clues=[
-['F01','旧碗','1','3','3','','第 1 章试碗，尾音不同。','错开尾音分出两家人。','第 2 章重叠成为噪声。','3','第 3 章返场，旧碗晚响一滴。','观众听懂第二家，姐妹同台谢幕。'],
-['F02','双灯试排费','4','5','6','','第 4 章查工钱见双灯费用。','许禾追问，改变谁能决定灯位。','','5','第 5 章旧排期单。姐姐承认替她决定。','许禾决定自己参加下一次报价。'],
-['F03','三下拒接','2','172','175','172','第 2 章敲桌信号。','邵麦拒绝模仿。许禾扣碗，放弃加演收入。','第 11 章抢补，12 章重试。第 75、90 章再次选择。第 150 章短版排妥。','','',''],
-['F04','排练薪水','45','178','179','176','第 45 章工时表。','把尊重落实在实付工钱上。','第 135 章查出遗漏，第 150 章补预算。','','','']
-].map(row=>make('clues',row));return extraDemo(p)}
-function growthID(r){return JSON.stringify([r.role,r.axis,r.topic])}
-function rowID(t,r){
-if(t==='growth')return JSON.stringify([growthID(r),r.ch]);
-if(t==='logs'||t==='volumes')return r.ch;
-if(t==='clues')return r.code;
-return ''}
-function growthAt(p,n){
-const map=new Map();
-for(const g of p.growth){if(+g.ch>=n)continue;
-const id=growthID(g),old=map.get(id);if(!old||+g.ch>+old.ch)map.set(id,g)}
-return [...map.values()].sort((x,y)=>+y.ch-+x.ch)}
-const arcTitle=g=>g.role+' · '+g.axis+' · '+g.topic;
-const arcText=g=>'第 '+g.ch+' 章　'+arcTitle(g)+'〔'+g.step+'〕'+g.action+'　'+g.result+'（'+g.src+'）';
-function arcDue(g,n){return !!g.due&&+g.due<=n}
-function dueList(a){return a.lines.filter(g=>arcDue(g,a.n)).map(g=>arcTitle(g)+' · '+(+g.due===a.n?'本章检验':'第 '+g.due+' 章复查未更新')+'　'+g.future)}
-function archiveInfo(p,m,n){
-const vols=p.volumes.filter(v=>+v.ch<n).sort((a,b)=>+b.ch-+a.ch),keys=tokens(m.keys);
-const chosen=vols.filter((v,i)=>i===0||keys.some(k=>Object.values(v).some(x=>x.includes(k)))).slice(0,5);
-return ['【卷末交接 · 仅作者】','可回查 '+vols.length+' 卷，列最近一卷及关键词命中的旧卷，最多五卷。其余在卷末交接页查找。',...chosen.map(v=>v.name+'　截至第 '+v.ch+' 章　'+v.tags+'\n已兑现　'+v.closed+'\n未结与后果　'+v.pending+'\n原文　'+v.src+'\n下一步　'+v.future)]}
-function compact(lines,limit,info){return lines.length<=limit?lines:[...lines.slice(0,limit),'另有 '+(lines.length-limit)+' 条未列。'+info]}
-function genreCard(m,secondary=false){
-const name=secondary?m.sub:m.main;if(!name||name==='不搭配'||name==='待定')return '';
-const g=genres.find(v=>v.name===name),heading=(secondary?'副类型':'主类型')+' · '+name;
-if(!g)return heading+'　请在题材备注填写读者期待和交付方式。';
-return [heading+'　'+g.goal,'能力　'+g.skill,'情感　'+g.emotion,'需核实　'+g.check,secondary?'副线任务　具体改变哪一次选择或代价？':'主线任务　让读者看见一次本类型的具体回报。试排参考（不作本书事实）'+openingPlan.get(name).join(' → ')].join('\n')}
-function genrePlan(m){return [genreCard(m),genreCard(m,true),m.genreNote?'本书题材约定　'+m.genreNote:''].filter(Boolean)}
-function genrePreview(){
-const f=$('genres');if(!f)return;
-let x=$('f_main')?.value||p.meta.main,y=$('f_sub')?.value||p.meta.sub;
-const list=[x,y].map(name=>genres.find(g=>g.name===name));
-f.innerHTML=(x===y&&list[0]?'<p class="notice">主、副类型重复，请换一个或不搭配。</p>':'')+
-list.map((g,i)=>!g?'':'<article><h3>'+(i?'副类':'主类')+' · '+esc(g.name)+'</h3><p>'+esc(g.goal)+'</p><p><b>能力</b>　'+esc(g.skill)+'</p><p><b>情感</b>　'+esc(g.emotion)+'</p><details><summary>从首屏到第三章，再追什么</summary><p>'+openingPlan.get(g.name).map((v,n)=>['首屏　','回报　','再追　'][n]+esc(v)).join('<br>')+'</p></details><details><summary>展开试写示例与回查项</summary><p>'+esc(g.hook)+'。</p><p>'+esc(g.loss)+'。'+esc(g.end)+'。</p><p>回查　'+esc(g.check)+'</p></details></article>').join('')+
-'<p class="hint">可选单类型，也可让副类型改变主角获胜要付的代价。示例只供试写。保存后类型提示仅进入作者核稿区。自定义时请在备注写清主副类与本书独有规则。</p>'}
-function paceData(p,a){
-const goal=+p.meta.goal,size=+p.meta.target,plan=Math.ceil(goal/size),recorded=a.logs.filter(l=>+l.words>0).length,avg=recorded?a.words/recorded:0;
-return {plan,recorded,avg,projected:Math.round(avg*plan),need:avg?Math.ceil(goal/avg):plan,complete:recorded===a.n-1}}
-function paceBox(p,a){
-const d=paceData(p,a),fmt=x=>x.toLocaleString('zh-CN');
-let t='按每章 '+fmt(+p.meta.target)+' 字，约需 '+fmt(d.plan)+' 章。若每卷 30 章，每三卷一个阶段，约 '+fmt(Math.ceil(d.plan/30))+' 卷、'+fmt(Math.ceil(d.plan/90))+' 个阶段。';
-let s='已登记字数的章节 '+fmt(d.recorded)+' / '+fmt(a.n-1)+'。';
-if(d.avg){s+='样本章均 '+fmt(Math.round(d.avg))+' 字。按这个均值写满计划章数，约 '+fmt(d.projected)+' 字。';if(d.projected<+p.meta.goal&&a.words<+p.meta.goal)s+='预计少 '+fmt(+p.meta.goal-d.projected)+' 字，维持章均需约 '+fmt(d.need)+' 章。';}
-if(!d.complete)s+='早期章节有缺项，估算仅供参考。';else if(d.recorded)s+=a.words>=+p.meta.goal?'已达到目标字数。':'按当前均值还需约 '+fmt(Math.max(0,d.need-d.recorded))+' 章。';
-return '<section><h3>篇幅估算</h3><p>'+t+'</p><p class="'+(d.avg&&d.projected<+p.meta.goal?'notice':'hint')+'">'+s+'</p><button data-tab="volumes">卷末交接</button></section>'}
-function growthBoard(a){
-const people=new Map();
-for(const g of a.lines){if(!people.has(g.role))people.set(g.role,[]);people.get(g.role).push(g)}
-return '<section><div class="row split"><h3>第 '+a.n+' 章之前 · 人物近况</h3><span class="tag">'+people.size+' 人或团队 · '+a.lines.length+' 条变化线</span></div><div class="grid">'+[...people].map(([role,rows])=>'<div class="box"><strong>'+esc(role)+'</strong>'+rows.map(g=>'<p class="hint">'+esc(g.axis+' · '+g.topic+' ｜ '+g.ch+' 章 · '+g.step)+'</p><p>'+esc(g.result)+'</p>'+(arcDue(g,a.n)?'<span class="tag hot">该检验了</span>':'')).join('')+'<button data-character="'+esc(role)+'">查看此人历程</button></div>').join('')+'</div><small>这里展示各条线的最新记录。下方可查历史、追加变化。示例中的原文位置指示范章纲。</small></section>'}
-function growthRow(r,currentLines){
-const n=+p.meta.next,latest=currentLines.has(r);
-const hot=latest&&arcDue(r,n);
-return {heading:arcTitle(r),tag:'第 '+r.ch+' 章 · '+r.step+' · '+(+r.ch>=n?'尚未到达':latest?hot?'需检验':'当前':'历史'),hot,txt:r.action+'\n→ '+r.result,more:r.src+' · 可用 '+(r.who||'仅作者')+(r.future?' · 作者计划 '+r.future:'')+(r.due?' · 第 '+r.due+' 章检验':'')}}
+  const p=blank();
+  Object.assign(p.meta,{
+    name:'下雨要两个人 · 示例',next:'174',pov:'许禾',
+    style:'许禾第一人称。先看手边物件，再想到价钱。别人没说过的事不能断定。',
+    task:'演示排练刚停。询问邵麦愿不愿意接可选的双人加演。收到三下拒接后不替她补响，扣碗并让陶简按正场核算。停在演出前，钱还未付。',
+    secret:'示例只选取部分记录，模拟已写到第 173 章。第 180 章姐姐会以观众身份回来，暂不透露。',
+    platform:'通用连载',
+    pitch:'藏在姐姐独奏桌底七年的拟音师决定坐到灯下，但更好听的合奏要多付一份钱，也逼她学会允许同伴说不。',
+    payoff:'行家现场拆难题 → 真实成本与关系博弈 → 关键选择不降智反转 → 用动作和物件兑现情感余韵。',
+    taboo:'禁每章末尾强行总结升华；禁把姐姐写成扁平恶毒反派；禁跳过排练与账目过程直接凭情绪奇迹过关。'
+  });
+  p.facts=[
+    ['2','','规则','桌沿·交接','许禾、许晴','问两下。回一下表示接，回三下表示拒接。','第 2 章，侧幕约定。','邵麦入组后另学。'],
+    ['10','','知情','邵麦·敲桌','邵麦、许禾','邵麦已参加交接排练，知道如何拒接。','第 10 章，演示停顿。',''],
+    ['4','4','怀疑','许禾·灯费','许禾、读者','只看到一笔双灯试排费，还不知道谁取消。','第 4 章，账页。','第 5 章见排期单。'],
+    ['5','','知情','许禾·灯费','许禾、许晴、读者','许晴曾订双灯，又因不敢再问而取消。','第 5 章，姐姐回答。',''],
+    ['150','','状态','短版·完成度','许禾、陶简、邵麦','按短版独立收尾已排成，邵麦在正场另有自己的段落。','第 150 章，短版验收。',''],
+    ['165','','规则','加演·条件','许禾、陶简、邵麦','今晚要答复是否另演双人模仿段，双方各自同意才接。普通晚场已另约。','第 165 章，买方报价。',''],
+    ['173','','资金','排练费·支付','许禾、陶简','两天排练费应付，尚未结清。','第 173 章，工时单。','第 179 章再核实支付。'],
+    ['173','','知情','邵麦·打算','邵麦','演完今晚想自己编下一场。','示例备忘，邵麦独处。','不要在许禾视角里泄露。']
+  ].map(row=>make('facts',row));
+  p.logs=[
+    ['171','','许禾','末站，下午，剧场','我答应让邵麦排完再决定。',''],
+    ['172','','陶简','末站，傍晚，售票处','我把正场和加演的价分成两栏。','仅经理的视角。'],
+    ['173','','许禾、邵麦','末站，晚间，排练桌边','试排结束。陶简在等答复，笔还悬在加演单上。','确认后再回复买方。']
+  ].map(row=>make('logs',row));
+  p.clues=[
+    ['F01','旧碗','1','3','3','','第 1 章试碗，尾音不同。','错开尾音分出两家人。','第 2 章重叠成为噪声。','3','第 3 章返场，旧碗晚响一滴。','观众听懂第二家，姐妹同台谢幕。','伏笔线索'],
+    ['F02','双灯试排费','4','5','6','','第 4 章查工钱见双灯费用。','许禾追问，改变谁能决定灯位。','','5','第 5 章旧排期单。姐姐承认替她决定。','许禾决定自己参加下一次报价。','悬念谜团'],
+    ['F03','三下拒接','2','172','175','172','第 2 章敲桌信号。','邵麦拒绝模仿。许禾扣碗，放弃加演收入。','第 11 章抢补，12 章重试。第 75、90 章再次选择。第 150 章短版排妥。','','','','关系承诺'],
+    ['F04','排练薪水','45','178','179','176','第 45 章工时表。','把尊重落实在实付工钱上。','第 135 章查出遗漏，第 150 章补预算。','','','','情绪期待']
+  ].map(row=>make('clues',row));
+  return extraDemo(p);
+}
+
 function extraDemo(p){
-Object.assign(p.meta,{goal:'540000',main:'都市职场与日常',sub:'不搭配',genreNote:'职业难题与姐妹关系交替推进。'});
-p.growth=[
-['许禾','情感','尊重拒绝','11','受挫','听见三下仍替邵麦补响。','观众听错谁离开，邵麦要求再试。','第 11 章，试演','许禾、邵麦','让她在重试时忍住。','12'],
-['许禾','情感','尊重拒绝','12','尝试','这次没有替邵麦补声。','能在试演时放手，换到真订单上还有顾虑。','第 12 章，邵麦收尾','许禾、邵麦','两份订单同时压来时，会不会再替她决定？','75'],
-['许禾','情感','尊重拒绝','75','反复','为保订单又把邵麦的凳子挪回桌后。','过去受到的委屈，如今由她带给别人。','第 75 章，换位','许禾','看她能否允许另一种尾声。','90'],
-['许禾','情感','尊重拒绝','90','突破','同意让邵麦用自己的尾声。','能允许不同演法，还没为别人的拒绝丢掉过高价订单。','第 90 章，第二组','许禾、邵麦','买方愿意加钱时，她能否依然把拒绝权留给邵麦？','174'],
-['许禾','能力','独立收尾','150','换场验证','为短版安排带薪排练。','少了两人模仿段也能收尾，代价是失去压轴时段。','第 150 章，短版排练','许禾、陶简','现场能否接受少一滴雨？','178'],
-['邵麦','情感','自己的选择','90','突破','放弃模仿，演了自己写的尾声。','她争得独立演出的机会。','第 90 章，第二组','许禾、邵麦','面对加价，是否仍会拒绝只靠模仿拿钱？','174'],
-['许晴','能力','独奏','105','突破','一双手做出更寂寞的短雨。','不靠妹妹也能单独演完。','第 105 章，独奏','许晴、许禾','再见时先询问妹妹的时间。','180'],
-['陶简','挫折','工时成本','45','受挫','满座依然亏钱，装车多花了时间。','返场不能只按台上的几分钟报价。','第 45 章，工时表','陶简、许禾','能否将隐藏成本落实到结薪？','60'],
-['陶简','挫折','工时成本','60','突破','结清了第一轮工钱。','临时开支有了记录，排练时间仍须单算。','第 60 章，结薪','陶简、许禾','再查末站的两天排练费。','179'],
-['巡演组','团队','版本决定权','120','突破','各版本分别约定署名，合演按次确认。','个人演出不再捆绑。','第 120 章，分约','许禾、许晴、陶简','到末站按新约处理加演。','174']
-].map(r=>make('growth',r));
-p.volumes=[
-['一 · 露脸','30','旧碗 双灯 三下','姐妹共同谢幕，拒绝保底后得到短约。','自行负担车费。','第 2 章敲桌、第 11–12 章试演、第 30 章签约。','核对返场成本。'],
-['二 · 算账','60','工时 结薪','小场版本售出，结清工钱。','两单撞期。','第 45 章工时表、第 60 章结账。','拆成两组。'],
-['三 · 替身','90','拒绝 邵麦','替演找到自己的尾声。','两家都要原班名字。','第 75 章换位、第 90 章试演。','各自确定演法。'],
-['四 · 分家','120','原版 署名','姐妹各自独立，合演按次确认。','放弃老招牌保障。','第 105 章独奏、第 120 章分约。','复查谁有权拒绝。'],
-['五 · 缺席','150','短版 拒绝 排练','排成了独立收场的短版。','失去压轴时段，仍要按约付薪。','第 135 章预算、第 150 章短版验收。','确认末站有选择余地。']
-].map(r=>make('volumes',r));return p}
+  Object.assign(p.meta,{goal:'540000',main:'都市职场与日常',sub:'不搭配',genreNote:'职业难题与姐妹关系交替推进。'});
+  p.growth=[
+    ['许禾','情感','尊重拒绝','11','受挫','听见三下仍替邵麦补响。','观众听错谁离开，邵麦要求再试。','第 11 章，试演','许禾、邵麦','让她在重试时忍住。','12'],
+    ['许禾','情感','尊重拒绝','12','尝试','这次没有替邵麦补声。','能在试演时放手，换到真订单上还有顾虑。','第 12 章，邵麦收尾','许禾、邵麦','两份订单同时压来时，会不会再替她决定？','75'],
+    ['许禾','情感','尊重拒绝','75','反复','为保订单又把邵麦的凳子挪回桌后。','过去受到的委屈，如今由她带给别人。','第 75 章，换位','许禾','看她能否允许另一种尾声。','90'],
+    ['许禾','情感','尊重拒绝','90','突破','同意让邵麦用自己的尾声。','能允许不同演法，还没为别人的拒绝丢掉过高价订单。','第 90 章，第二组','许禾、邵麦','买方愿意加钱时，她能否依然把拒绝权留给邵麦？','174'],
+    ['许禾','能力','独立收尾','150','换场验证','为短版安排带薪排练。','少了两人模仿段也能收尾，代价是失去压轴时段。','第 150 章，短版排练','许禾、陶简','现场能否接受少一滴雨？','178'],
+    ['邵麦','情感','自己的选择','90','突破','放弃模仿，演了自己写的尾声。','她争得独立演出的机会。','第 90 章，第二组','许禾、邵麦','面对加价，是否仍会拒绝只靠模仿拿钱？','174'],
+    ['许晴','能力','独奏','105','突破','一双手做出更寂寞的短雨。','不靠妹妹也能单独演完。','第 105 章，独奏','许晴、许禾','再见时先询问妹妹的时间。','180'],
+    ['陶简','挫折','工时成本','45','受挫','满座依然亏钱，装车多花了时间。','返场不能只按台上的几分钟报价。','第 45 章，工时表','陶简、许禾','能否将隐藏成本落实到结薪？','60'],
+    ['陶简','挫折','工时成本','60','突破','结清了第一轮工钱。','临时开支有了记录，排练时间仍须单算。','第 60 章，结薪','陶简、许禾','再查末站的两天排练费。','179'],
+    ['巡演组','团队','版本决定权','120','突破','各版本分别约定署名，合演按次确认。','个人演出不再捆绑。','第 120 章，分约','许禾、许晴、陶简','到末站按新约处理加演。','174']
+  ].map(r=>make('growth',r));
+  p.volumes=[
+    ['一 · 露脸','30','旧碗 双灯 三下','姐妹共同谢幕，拒绝保底后得到短约。','自行负担车费。','第 2 章敲桌、第 11–12 章试演、第 30 章签约。','核对返场成本。'],
+    ['二 · 算账','60','工时 结薪','小场版本售出，结清工钱。','两单撞期。','第 45 章工时表、第 60 章结账。','拆成两组。'],
+    ['三 · 替身','90','拒绝 邵麦','替演找到自己的尾声。','两家都要原班名字。','第 75 章换位、第 90 章试演。','各自确定演法。'],
+    ['四 · 分家','120','原版 署名','姐妹各自独立，合演按次确认。','放弃老招牌保障。','第 105 章独奏、第 120 章分约。','复查谁有权拒绝。'],
+    ['五 · 缺席','150','短版 拒绝 排练','排成了独立收场的短版。','失去压轴时段，仍要按约付薪。','第 135 章预算、第 150 章短版验收。','确认末站有选择余地。']
+  ].map(r=>make('volumes',r));
+  return p;
+}
+
 function race(){
-const p=blank();Object.assign(p.meta,{name:'最后一棒选路 · 百万字示例',pov:'闻溪',next:'354',main:'游戏竞技',sub:'轻悬疑推理',keys:'选路 差值 胶布 窄道',style:'闻溪限知第三人称。她会先观察路面，再听报时。别人没有讲出来的打算只能推测。',task:'交接区，闻溪最后一棒。她把空白胶布交给陆岑，主动问差几秒。陆岑只报四秒。闻溪独立选宽道，写到她离开交接区为止。',secret:'本项目是章纲模拟。第 357 章闻溪 67.8 秒、对手 72 秒，团队以 281.8 对 282 秒夺冠，第 360 章新路线图留白。仅摘录近期章摘，未虚填全书字数。',genreNote:'主线每段至少有一次可复盘的跑法选择。旧录像已在第 270 章解释，决赛使用练过的办法。'});
-p.facts=[
-['0','','规则','选路·赛制','全员','按上一棒单段由慢到快选路。十秒选路时间不计成绩，下一棒同时出发。每棒窄道限一队使用，每支队全场至多用一次窄道。宽道不限。全队累计耗时最少者获胜。','赛前规程；第 1 章交接展示。',''],
-['3','','知情','首场·失分','陆岑、闻溪','首场陆岑放慢两秒，闻溪走窄道又多耗九秒，合计损失十一秒。','第 3 章两人看回放。',''],
-['270','','知情','旧录像·选路','闻溪、陆岑、季遥、方砚','老选手绕远是为了观察入口并把窄道机会留给末棒。旧场地后来改过，选路要看今天的条件。','第 270 章旧计时单与交接手势。','谜底完整揭晓。'],
-['330','','规则','选路·指挥权','全员','交接者只报差值，接棒者自己决定。','第 330 章演练后的约定。',''],
-['352','','状态','末棒·宽道','闻溪、季遥','本场热身宽路 68 秒，窄路 73 秒。对方本周公开练习窄路 72 秒。按平时用时只能追回四秒。','第 352 章，热身记时。',''],
-['353','','位置','选路·末棒','全员','前两棒分别累计 140 秒，第三棒本队 74 秒、对方 70 秒。本队 214 秒对 210 秒，第三棒慢，有优先权。本队此前没有走过窄道，两条路均可选。','第 353 章，交接区计时牌。','选后另建新状态。'],
-['353','','状态','胶布·持有者','闻溪','她手中有一截还没写字的胶布。','第 353 章，手套边。','回照第 4 章。']
-].map(r=>make('facts',r));
-p.growth=[
-['闻溪','情感','接受信息','4','受挫','把写着指定路线的胶布贴回陆岑手背。','她拒绝再听安排，连报时也不想听。','第 4 章，赛后','闻溪、陆岑','试着只要信息。','12'],
-['闻溪','情感','接受信息','12','尝试','练习时只要差值，由自己选。','低压力下可以分开建议和命令。','第 12 章，分段练习','闻溪、陆岑','在全队都等她决定时还愿意问吗？','354'],
-['闻溪','能力','选路','29','突破','自己选宽道，追回六秒。','能按自身特长选路，过去的十一秒没能全部追回。','第 29 章，赛后回看','闻溪、陆岑','换到新赛道再检验。','240'],
-['闻溪','能力','选路','240','换场验证','复跑旧场，画出宽弯视线。','路线长短之外，能判断不同跑法让队友看到什么。','第 240 章，重画地图','闻溪、季遥、陆岑','决赛用当场数据，别抄旧录像。','354'],
-['陆岑','团队','交出指挥权','137','反复','又替队员决定怎么跑。','单棒很快，下一棒却没有合适的路。','第 137 章，晋级场','全员','没有指挥权时能做什么？','180'],
-['陆岑','团队','交出指挥权','330','突破','主动问同伴希望他负责什么。','答应只报差值。','第 330 章复盘','陆岑、闻溪','检查他能否在最紧张的场合停住。','354'],
-['季遥','挫折','筛选误差','210','突破','恢复那条被自己过滤的慢成绩。','公开了自己筛选数据的错误，队友开始逐条核对底表。','第 210 章找回分段','全员','新训练表要保留原始分段。','358'],
-['方砚','团队','个人纪录','300','突破','为全队换棒次。','失去挑战单圈纪录的机会，接力顺序确定。','第 300 章决赛名单','全员','给没破纪录留一场独立反应。','358']
-].map(r=>make('growth',r));
-p.volumes=[
-['一 · 胶布','30','胶布 差值','闻溪开始自己选路。','失去直通资格。','第 3 章十一秒、第 4 章还胶布、第 29 章追回六秒。','重组四棒。'],
-['二 · 旧带','60','旧录像 手势','方砚入队，确认短道优势因人而异。','旧带里最快的人为何选远路？','第 60 章旧录像与手势。','竞争唯一窄道机会。'],
-['三 · 入场','90','资格','晋级成功。','替补要求正式位置。','第 90 章成绩公告。','尝试换棒。'],
-['四 · 旁观','120','方砚','方砚独立带队赢下一轮。','陆岑原有位置动摇。','第 120 章替补席。','检验个人纪录。'],
-['五 · 一个人的最快','150','窄道 团队','队员争取到轮流指挥。','个人成绩换不回整队失分。','第 137 章战术错误、第 150 章公开复盘。','重做训练表。'],
-['六 · 交接','180','计时单','保住席位。','找到旧表缺行。','第 180 章计时单。','核对慢成绩。'],
-['七 · 慢成绩','210','旧表 筛选','找到被过滤的慢成绩。','为什么放慢仍未知。','第 210 章数据复核。','实地验证。'],
-['八 · 宽弯','240','入口 视线','宽弯能看见下一棒的入口。','谁得到了信息？','第 240 章实地复跑。','核对手势。'],
-['九 · 留路','270','选路 窄道','揭晓观察改线和让出窄道的原因。','场地变化后照搬旧法会输。','第 270 章计时单与手势。','决定谁观察。'],
-['十 · 换棒','300','方砚','新阵容进决赛。','方砚放弃个人纪录机会。','第 300 章新棒次。','闻溪负责末棒。'],
-['十一 · 无人发令','330','差值 指挥','无队长演练成功。','实战能守约吗？','第 330 章，约定只报差值。','等待决赛。']
-].map(r=>make('volumes',r));
-p.logs=[['351','','季遥','决赛日 · 赛前','核对本场路线表。',''],['352','','闻溪','决赛日 · 热身','在宽弯比走窄道快。',''],['353','','闻溪','决赛日 · 交接区','闻溪摸到手套边的空白胶布，看见计时牌和队友。','']].map(r=>make('logs',r));
-p.clues=[
-['F01','空白胶布','4','354','355','350','第 4 章胶布被还回去。','闻溪再递胶布，只请写差值。','第 12 章只报秒数，第 330 章全队约定。','','',''],
-['F02','旧录像的远路','60','241','270','241','第 60 章旧录像的手势。','解释故意绕行，改变观察分工。','第 84 章计时，第 112 章误读取胜，第 137 章失利，第 164 章重算，第 180 章缺行，第 210 章恢复，第 240 章测宽弯，第 258 章改线附页。','270','第 270 章，计时单对上手势。','开始按观察能力而非个人速度重新分棒。'],
-['F03','没破的纪录','300','358','360','358','方砚换棒。','承认团队胜利没有替他补上个人遗憾。','给他一次独处的选择。','','','']
-].map(r=>make('clues',r));return attachRaceHistory(p)}
+  const p=blank();
+  Object.assign(p.meta,{
+    name:'最后一棒选路 · 百万字示例',pov:'闻溪',next:'354',main:'游戏竞技',sub:'轻悬疑推理',keys:'选路 差值 胶布 窄道',
+    style:'闻溪限知第三人称。她会先观察路面，再听报时。别人没有讲出来的打算只能推测。',
+    task:'交接区，闻溪最后一棒。她把空白胶布交给陆岑，主动问差几秒。陆岑只报四秒。闻溪独立选宽道，写到她离开交接区为止。',
+    secret:'本项目是章纲模拟。第 357 章闻溪 67.8 秒、对手 72 秒，团队以 281.8 对 282 秒夺冠，第 360 章新路线图留白。仅摘录近期章摘，未虚填全书字数。',
+    genreNote:'主线每段至少有一次可复盘的跑法选择。旧录像已在第 270 章解释，决赛使用练过的办法。',
+    platform:'起点中文网（追读与上架流）',
+    pitch:'接力赛倒数第一才能抢近路，队长用两秒换来窄道却害队友惨败；九卷旧带迷局解开后，决赛末棒由她自己握住路线牌。',
+    payoff:'清晰可验算赛制 → 战术信息差与逆风破局 → 群像各自独立高光 → 旧线索在终局精准引爆。',
+    taboo:'禁赛场靠热血爆种改写已公开分段成绩；禁队友降智当捧哏；禁查线索连水三章不打比赛。'
+  });
+  p.facts=[
+    ['0','','规则','选路·赛制','全员','按上一棒单段由慢到快选路。十秒选路时间不计成绩，下一棒同时出发。每棒窄道限一队使用，每支队全场至多用一次窄道。宽道不限。全队累计耗时最少者获胜。','赛前规程；第 1 章交接展示。',''],
+    ['3','','知情','首场·失分','陆岑、闻溪','首场陆岑放慢两秒，闻溪走窄道又多耗九秒，合计损失十一秒。','第 3 章两人看回放。',''],
+    ['270','','知情','旧录像·选路','闻溪、陆岑、季遥、方砚','老选手绕远是为了观察入口并把窄道机会留给末棒。旧场地后来改过，选路要看今天的条件。','第 270 章旧计时单与交接手势。','谜底完整揭晓。'],
+    ['330','','规则','选路·指挥权','全员','交接者只报差值，接棒者自己决定。','第 330 章演练后的约定。',''],
+    ['352','','状态','末棒·宽道','闻溪、季遥','本场热身宽路 68 秒，窄路 73 秒。对方本周公开练习窄路 72 秒。按平时用时只能追回四秒。','第 352 章，热身记时。',''],
+    ['353','','位置','选路·末棒','全员','前两棒分别累计 140 秒，第三棒本队 74 秒、对方 70 秒。本队 214 秒对 210 秒，第三棒慢，有优先权。本队此前没有走过窄道，两条路均可选。','第 353 章，交接区计时牌。','选后另建新状态。'],
+    ['353','','状态','胶布·持有者','闻溪','她手中有一截还没写字的胶布。','第 353 章，手套边。','回照第 4 章。']
+  ].map(r=>make('facts',r));
+  p.growth=[
+    ['闻溪','情感','接受信息','4','受挫','把写着指定路线的胶布贴回陆岑手背。','她拒绝再听安排，连报时也不想听。','第 4 章，赛后','闻溪、陆岑','试着只要信息。','12'],
+    ['闻溪','情感','接受信息','12','尝试','练习时只要差值，由自己选。','低压力下可以分开建议和命令。','第 12 章，分段练习','闻溪、陆岑','在全队都等她决定时还愿意问吗？','354'],
+    ['闻溪','能力','选路','29','突破','自己选宽道，追回六秒。','能按自身特长选路，过去的十一秒没能全部追回。','第 29 章，赛后回看','闻溪、陆岑','换到新赛道再检验。','240'],
+    ['闻溪','能力','选路','240','换场验证','复跑旧场，画出宽弯视线。','路线长短之外，能判断不同跑法让队友看到什么。','第 240 章，重画地图','闻溪、季遥、陆岑','决赛用当场数据，别抄旧录像。','354'],
+    ['陆岑','团队','交出指挥权','137','反复','又替队员决定怎么跑。','单棒很快，下一棒却没有合适的路。','第 137 章，晋级场','全员','没有指挥权时能做什么？','180'],
+    ['陆岑','团队','交出指挥权','330','突破','主动问同伴希望他负责什么。','答应只报差值。','第 330 章复盘','陆岑、闻溪','检查他能否在最紧张的场合停住。','354'],
+    ['季遥','挫折','筛选误差','210','突破','恢复那条被自己过滤的慢成绩。','公开了自己筛选数据的错误，队友开始逐条核对底表。','第 210 章找回分段','全员','新训练表要保留原始分段。','358'],
+    ['方砚','团队','个人纪录','300','突破','为全队换棒次。','失去挑战单圈纪录的机会，接力顺序确定。','第 300 章决赛名单','全员','给没破纪录留一场独立反应。','358']
+  ].map(r=>make('growth',r));
+  p.volumes=[
+    ['一 · 胶布','30','胶布 差值','闻溪开始自己选路。','失去直通资格。','第 3 章十一秒、第 4 章还胶布、第 29 章追回六秒。','重组四棒。'],
+    ['二 · 旧带','60','旧录像 手势','方砚入队，确认短道优势因人而异。','旧带里最快的人为何选远路？','第 60 章旧录像与手势。','竞争唯一窄道机会。'],
+    ['三 · 入场','90','资格','晋级成功。','替补要求正式位置。','第 90 章成绩公告。','尝试换棒。'],
+    ['四 · 旁观','120','方砚','方砚独立带队赢下一轮。','陆岑原有位置动摇。','第 120 章替补席。','检验个人纪录。'],
+    ['五 · 一个人的最快','150','窄道 团队','队员争取到轮流指挥。','个人成绩换不回整队失分。','第 137 章战术错误、第 150 章公开复盘。','重做训练表。'],
+    ['六 · 交接','180','计时单','保住席位。','找到旧表缺行。','第 180 章计时单。','核对慢成绩。'],
+    ['七 · 慢成绩','210','旧表 筛选','找到被过滤的慢成绩。','为什么放慢仍未知。','第 210 章数据复核。','实地验证。'],
+    ['八 · 宽弯','240','入口 视线','宽弯能看见下一棒的入口。','谁得到了信息？','第 240 章实地复跑。','核对手势。'],
+    ['九 · 留路','270','选路 窄道','揭晓观察改线和让出窄道的原因。','场地变化后照搬旧法会输。','第 270 章计时单与手势。','决定谁观察。'],
+    ['十 · 换棒','300','方砚','新阵容进决赛。','方砚放弃个人纪录机会。','第 300 章新棒次。','闻溪负责末棒。'],
+    ['十一 · 无人发令','330','差值 指挥','无队长演练成功。','实战能守约吗？','第 330 章，约定只报差值。','等待决赛。']
+  ].map(r=>make('volumes',r));
+  p.logs=[
+    ['351','','季遥','决赛日 · 赛前','核对本场路线表。',''],
+    ['352','','闻溪','决赛日 · 热身','在宽弯比走窄道快。',''],
+    ['353','','闻溪','决赛日 · 交接区','闻溪摸到手套边的空白胶布，看见计时牌和队友。','']
+  ].map(r=>make('logs',r));
+  p.clues=[
+    ['F01','空白胶布','4','354','355','350','第 4 章胶布被还回去。','闻溪再递胶布，只请写差值。','第 12 章只报秒数，第 330 章全队约定。','','','','情绪期待'],
+    ['F02','旧录像的远路','60','241','270','241','第 60 章旧录像的手势。','解释故意绕行，改变观察分工。','第 84 章计时，第 112 章误读取胜，第 137 章失利，第 164 章重算，第 180 章缺行，第 210 章恢复，第 240 章测宽弯，第 258 章改线附页。','270','第 270 章，计时单对上手势。','开始按观察能力而非个人速度重新分棒。','悬念谜团'],
+    ['F03','没破的纪录','300','358','360','358','方砚换棒。','承认团队胜利没有替他补上个人遗憾。','给他一次独处的选择。','','','','关系承诺']
+  ].map(r=>make('clues',r));
+  return attachRaceHistory(p);
+}
+
 function attachRaceHistory(p){
   const history=[
     [60,'闻溪','发现线索','旧录像里快手走远路，交接时两指横移。','保留旧带，要求加测宽弯。','F02'],
@@ -188,11 +545,147 @@ function attachRaceHistory(p){
   }
   return p;
 }
-// 只对已登记并处在当前时间点之前的条目作描述性检查。
-// A、B 各用同一批次内的去重人数，零有意义，空白代表缺失。
+
+function blockbuster(){
+  const p=blank();
+  Object.assign(p.meta,{
+    name:'赊账典当行 · 爆款示例',
+    next:'11',
+    pov:'陈砚',
+    goal:'1080000',
+    target:'2800',
+    keys:'赊账 怀表 暗记 周明远 验表 反噬',
+    main:'都市异能',
+    sub:'轻悬疑推理',
+    platform:'番茄小说（验证与首秀流）',
+    pitch:'旧街典当行不收金银，专收被拖欠的公道与光阴；每替人追回一笔旧账，老板陈砚就能继承对方当年被抢走的一样真本事，但判错一次，代价双倍反噬自身。',
+    payoff:'强规则信息差 → 恶人自以为稳赢的傲慢铺垫 → 规则+现实证据双重绝杀 → 当事人/围观者阶梯反应链 → 新账本引出更深主线悬念。',
+    taboo:'禁憋屈超过两章；禁反派无脑自曝犯罪事实；禁跳过现实核证直接靠异能碾压；禁段超 160 字与章尾说教升华。',
+    genreNote:'每次清账必须同时满足“当票规则触发”与“现实可核实证据”两条线；陈砚刚获得的旧技能都有明确时限或使用代价。',
+    style:'陈砚限知第三人称。短句凌厉、克制带冷幽默，看人先看手指茧子和腕表真假。说话留三分余地，绝不主动替读者解释情绪。',
+    task:'第 11 章（十章首测大高潮）。拍卖行公开验表现场，周明远当众质疑老钟表匠的孤品怀表是赝品并亮出伪造的当年转手契约。陈砚不靠吵架，借刚兑现的“听音辨齿”旧本领与第 8 章查到的老修表暗记，引导公证员与全场买主当众核验机芯暗刻，迫使周明远亲手签下“赊账确认单”。停在周明远签字后钟声响起、黑账本翻出下一页写着陈砚父亲名字的一瞬。',
+    secret:'第 11 章末引出陈父旧账（H03），为第一卷 15–30 章做大升级铺垫。林知夏其实早已在暗中查同一份旧失踪案，暂不对陈砚摊牌。'
+  });
+  p.facts=[
+    ['0','','规则','赊账当铺·规则','全员','当铺只收当事人自愿押上的“未清旧账”与一件信物。清账必须当面让欠债人承认或留下无可辩驳的事实凭证；每清一笔，掌柜可获得原主全盛期的一项手艺（仅在同类场景生效），判错或越权则双倍反噬掌柜三日五感。','开篇设定；第 1–2 章首单验证。','绝不可临战增加免责条款。'],
+    ['2','','状态','陈砚·已获手艺','陈砚、林知夏','已清第一单，获得老裁缝的“寸目测形”能力：一眼识破织物暗补与衣料年份，连续使用超过十分钟会引发偏头痛。','第 2 章首单清账后兑现。',''],
+    ['5','','状态','陈砚·旧怀表信物','陈砚、老沈','老钟表匠沈伯押下一枚缺了秒针的铜壳怀表，诉求是拿回十五年前被周明远侵占的“听松阁”孤品署名与修表铺契约。','第 5 章夜间登门押当。',''],
+    ['6','','误信','周明远·自恃','周明远、读者','周明远以为沈伯早年摔伤耳膜已无法辨音，且当年修表底账已毁，拍卖会上没人能拆穿他调包机芯。','第 6 章林知夏带回的拍卖预览消息。','陈砚在第 8 章才知道对方真调了机芯。'],
+    ['8','','知情','孤品怀表·暗记','陈砚、老沈','真正由沈伯亲手装配的机芯在游丝夹板内侧刻有极细的“沈七”二字，且满弦走时每第七拍会轻顿半瞬——这是当年刻意留给防伪用的暗齿。','第 8 章旧学徒日记与试听老表确认。','周明远不知晓此暗齿。'],
+    ['9','','状态','陈砚·赊账账本','陈砚','黑皮账本第九页已写上沈伯一案，截止时刻为今晚拍卖落槌前。超时未清，信物作废且沈伯老铺明日过户。','第 9 章账本倒计时显现。',''],
+    ['10','','位置','拍卖厅·验表台','全员','林知夏以文物核价顾问身份帮陈砚拿到了公开验表席位，全场三十余位藏家与两位公证员均在场。周明远刚把假契约投影到大屏。','第 10 章结尾入场对峙。',''],
+    ['10','','知情','林知夏·私密动机','林知夏','她帮陈砚进拍卖厅，是因为周明远手里那份旧资产清单里夹着五年前失踪案的线索。','作者备忘，林知夏独处。','严禁在陈砚视角提前泄露。']
+  ].map(r=>make('facts',r));
+  p.growth=[
+    ['陈砚','能力','规则与实证并行','3','突破','首单没有靠异能硬逼，而是先用“寸目测形”找出改码衣角，再让执法人员现场比对批次号。','证明异能是放大器而非万能钥匙，偏头痛代价仍在。','第 3 章，旧衣厂清账','陈砚、林知夏','在众目睽睽的高压拍卖厅里，能否不暴露当铺秘密完成绝杀？','11'],
+    ['陈砚','情感','接过他人的执念','5','尝试','起初只想按规矩收酬劳，见到沈伯颤抖着擦表壳仍决定押上自己三日听觉接单。','开始愿意为陌生手艺人的尊严担风险，仍不愿让林知夏卷入反噬。','第 5 章，当铺夜雨','陈砚','当查到父亲旧账时，他还能守住不越权判案的底线吗？','15'],
+    ['林知夏','团队','各自守界与互信','10','尝试','没有追问当铺秘密，只以顾问身份把合法验表流程和公证员请到现场。','两人形成“奇案破局 + 现实兜底”的默契，双方仍各有保留。','第 10 章，拍卖厅侧门','陈砚、林知夏','翻出陈父旧账后，她会不会交出自己的调查线索？','14']
+  ].map(r=>make('growth',r));
+  p.volumes=[];
+  p.logs=[
+    ['1','2650','陈砚','秋夜 · 旧街典当行','暴雨夜老裁缝捧残衣押当，陈砚验明当铺规则并亮出“收旧账”奇异条款，当场识破冒充债主上门闹事的混混衣料造假。','首屏300字直入规则与冲突。','陈砚','本领兑现','H01','混混撤退，老裁缝正式签下第一张当票。','小爽兑现','悬念钩'],
+    ['2','2780','陈砚','次日午 · 服装档口','陈砚赴约谈判遭店主反咬污蔑，被迫签下二十四小时对赌；凭规则预借“寸目测形”锁死假货暗补位置。','压抑蓄力+亮底牌。','陈砚','发现线索','H01','拿到暗补铁证，约好次日市场公证处当面验货。','蓄力压抑','倒计时钩'],
+    ['3','2920','陈砚、林知夏','次日傍晚 · 市场公证处','公开验货现场，店主嚣张押注十倍赔偿；陈砚精准报出三处暗补针脚，引发围观商户连锁倒戈，店主被迫当众结清拖欠工钱与名声。','黄金三章首轮爽爆+阶梯反应链。','陈砚','本领兑现','H01','首单清账，陈砚永久获得“寸目测形”，却因超用十分钟首次承受偏头痛反噬。','大爆高光','反转钩'],
+    ['4','2640','陈砚、林知夏','第三日 · 典当行','文物顾问林知夏上门查一件流出的旧契约，试探陈砚底细；两人互相递招，达成短期情报互换。','高光后换气+立住女主/搭档双强张力。','林知夏','关系变化','','林知夏留下联络方式，并预告周末拍卖行将现身一件有争议的孤品怀表。','余韵换气','期待钩'],
+    ['5','2710','陈砚','第四日夜 · 典当行','老钟表匠沈伯冒雨上门押下缺针铜表，控诉周明远侵占十五年心血与老铺；账本亮起高危反噬警告，陈砚仍拍板接单。','拉起第一轮十章大期待与情绪债。','陈砚','主动选择','H02','接下沈伯旧账，若判错将反噬三日听觉。','悬念拉满','情绪钩'],
+    ['6','2690','陈砚、林知夏','第五日 · 拍卖预展','预展厅内周明远当众羞辱沈伯老糊涂，出示看似天衣无缝的旧转手协议；陈砚借“寸目测形”发现协议纸张修补痕迹，却无法仅凭纸张推翻机芯归属。','压抑升级+反派智商在线。','周明远','付出代价','H02','沈伯气急差点当场放弃，陈砚立下军令状：拍卖落槌前让对方亲口认账。','蓄力压抑','倒计时钩'],
+    ['7','2740','陈砚','第六日 · 旧修表巷','顺着林知夏给的旧地址寻访当年学徒，却遇周明远手下抢先买走旧台账；陈砚用修补痕迹逼问出另一本藏在旧钟摆里的私人笔记。','小挫后智斗扳回一城。','陈砚','发现线索','H02','找到当年学徒留下的私人笔记线索。','稳步推进','悬念钩'],
+    ['8','2830','陈砚','第六日夜 · 沈伯老铺','拆解旧笔记与试听老表，陈砚与沈伯确认“沈七”内侧暗刻与第七拍轻顿暗齿；陈砚借当票规则提前熟悉老表节奏，做好反杀准备。','信息差彻底反转，读者握紧底牌等打脸。','陈砚','解开问题','H02','掌握周明远绝对不知情的双重防伪铁证。','小爽兑现','期待钩'],
+    ['9','2760','陈砚、林知夏','第七日午 · 拍卖行外','周明远突然提前验表环节并撤换原定鉴定师，试图闭门落槌；林知夏果断动用顾问复核权强行把验表改回公开大厅，陈砚卡点步入会场。','临爆前二次加压与队友高光。','林知夏','局部胜利','H02','锁定公开验表台与两位公证员席位，黑账本倒计时仅剩两小时。','悬念拉满','倒计时钩'],
+    ['10','2850','陈砚、林知夏','第七日晚 · 拍卖大厅','周明远抢先投影假契约赢得半场掌声，当众喊话让陈砚签下“验错赔铺”的对赌单；陈砚当场落笔反加一条——若机芯另有原主暗刻，周明远须当众签赊账确认单。','大爆前拉满弓弦，把期待感推到最高点。','陈砚','主动选择','H02','全场寂静聚焦验表台，公证员拿起放大镜走向怀表。','悬念拉满','反转钩']
+  ].map(r=>make('logs',r));
+  p.clues=[
+    ['H01','老裁缝的改码衣角','1','3','3','','第 1 章混混衣领与老裁缝残衣同一批线。','第 3 章公证验货当众拆穿，首单清账。','第 2 章借寸目测形锁死暗补。','3','第 3 章公证处，陈砚报出三处暗补针脚并请公证员拆线验真。','店主当众结清工钱，陈砚获得“寸目测形”并触发偏头痛代价。','情绪期待'],
+    ['H02','孤品怀表的沈七暗齿','5','11','12','11','第 5 章沈伯押下缺针铜表；第 8 章确认游丝内侧“沈七”暗刻与第七拍轻顿。','第 11 章公开验表绝杀周明远，收回老铺与署名。','第 6 章遭压制，第 8 章挖出暗齿，第 10 章反向立下对赌单。','','','','情绪期待'],
+    ['H03','黑账本里的陈父名字','1','28','30','15','第 1 章开篇账本封面缺了一角焦痕，第 11 章末将翻出陈父旧账页。','撬动第一卷大高潮，追查五年前典当行失火与陈父失踪真相。','待第 11 章尾首次正式亮出名字。','','','','悬念谜团']
+  ].map(r=>make('clues',r));
+  return p;
+}
+
+function sampleAiDraft(){
+  return [
+    '拍卖大厅内的空气仿佛凝固了，令人窒息的沉默笼罩着每一个角落。周明远站在聚光灯下，嘴角微微上扬，眼底闪过一丝不易察觉的得意与嘲讽。他深吸了一口气，缓缓说道：“陈老板，既然你坚持要验，那就别怪我没提醒你，这可是三十年口碑的老字号契约，毋庸置疑是真的。”',
+    '与此同时，台下的藏家们议论纷纷，心中五味杂陈。殊不知，陈砚早就在昨晚查清了那枚机芯里的全部秘密，此刻他心中暗想，周明远今天注定要栽在这里。不仅如此，林知夏也觉得既紧张又期待，她感到一阵莫名的欣慰。',
+    '陈砚没有急着反驳，他眼神骤然一冷，宛如一柄出鞘的利剑。他缓缓走上验表台，轻轻拿起那枚铜壳怀表，动作行云流水，仿佛置身于无人的静室之中。他对着公证员说道：“请您把放大镜对准游丝夹板内侧，再听一下满弦后的第七拍。”周明远浑身一震，瞳孔骤缩，脸上露出了无比震惊的神色，整个人倒吸一口凉气，心中满是绝望，因为他怎么也想不到陈砚竟然连他都不知道的细节都看得一清二楚，这一场精心布置的局就这样在众人面前土崩瓦解了，全场瞬间爆发出雷鸣般的掌声，所有人都在赞叹陈砚的神奇手段，周明远只能灰溜溜地在赊账确认单上签下了自己的名字。',
+    '随着最后一笔落下，陈砚低头看着手里重新发烫的黑皮账本。这一刻，他终于明白，真正的公道从来不会缺席，迟到的账单终究会被清算。或许，这就是典当行存在的意义，而这一切，才刚刚开始。'
+  ].join('\n\n');
+}
+
+function growthID(r){return JSON.stringify([r.role,r.axis,r.topic])}
+function rowID(t,r){
+  if(t==='growth')return JSON.stringify([growthID(r),r.ch]);
+  if(t==='logs'||t==='volumes')return r.ch;
+  if(t==='clues')return r.code;
+  return '';
+}
+
+function growthAt(p,n){
+  const map=new Map();
+  for(const g of p.growth){
+    if(+g.ch>=n)continue;
+    const id=growthID(g),old=map.get(id);
+    if(!old||+g.ch>+old.ch)map.set(id,g);
+  }
+  return [...map.values()].sort((x,y)=>+y.ch-+x.ch);
+}
+
+const arcTitle=g=>g.role+' · '+g.axis+' · '+g.topic;
+const arcText=g=>'第 '+g.ch+' 章　'+arcTitle(g)+'〔'+g.step+'〕'+g.action+'　'+g.result+'（'+g.src+'）';
+function arcDue(g,n){return !!g.due&&+g.due<=n}
+function dueList(a){return a.lines.filter(g=>arcDue(g,a.n)).map(g=>arcTitle(g)+' · '+(+g.due===a.n?'本章检验':'第 '+g.due+' 章复查未更新')+'　'+g.future)}
+
+function archiveInfo(p,m,n){
+  const vols=p.volumes.filter(v=>+v.ch<n).sort((a,b)=>+b.ch-+a.ch),keys=tokens(m.keys);
+  const chosen=vols.filter((v,i)=>i===0||keys.some(k=>Object.values(v).some(x=>x.includes(k)))).slice(0,5);
+  return [
+    '【卷末交接 · 仅作者】',
+    '可回查 '+vols.length+' 卷，列最近一卷及关键词命中的旧卷，最多五卷。其余在卷末交接页查找。',
+    ...chosen.map(v=>v.name+'　截至第 '+v.ch+' 章　'+v.tags+'\n已兑现　'+v.closed+'\n未结与后果　'+v.pending+'\n原文　'+v.src+'\n下一步　'+v.future)
+  ];
+}
+
+function compact(lines,limit,info){return lines.length<=limit?lines:[...lines.slice(0,limit),'另有 '+(lines.length-limit)+' 条未列。'+info]}
+
+function genreCard(m,secondary=false){
+  const name=secondary?m.sub:m.main;if(!name||name==='不搭配'||name==='待定')return '';
+  const g=genres.find(v=>v.name===name),heading=(secondary?'副类型':'主类型')+' · '+name;
+  if(!g)return heading+'　请在题材备注填写读者期待和交付方式。';
+  return [
+    heading+'　'+g.goal,
+    '核心爽感循环　'+g.coreLoop,
+    '黄金三章参考　'+g.gold3,
+    '能力　'+g.skill,
+    '情感　'+g.emotion,
+    '常见毒点避坑　'+g.poison,
+    '需核实　'+g.check,
+    secondary?'副线任务　具体改变哪一次选择或代价？':'主线任务　让读者看见一次本类型的具体回报。试排参考（不作本书事实）'+openingPlan.get(name).join(' → ')
+  ].join('\n');
+}
+
+function genrePlan(m){return [genreCard(m),genreCard(m,true),m.genreNote?'本书题材约定　'+m.genreNote:''].filter(Boolean)}
+
+function paceData(p,a){
+  const goal=+p.meta.goal,size=+p.meta.target,plan=Math.ceil(goal/size),recorded=a.logs.filter(l=>+l.words>0).length,avg=recorded?a.words/recorded:0;
+  return {plan,recorded,avg,projected:Math.round(avg*plan),need:avg?Math.ceil(goal/avg):plan,complete:recorded===a.n-1};
+}
+
+function milestoneData(p,a){
+  const pf=platforms.find(x=>x.name===p.meta.platform)||platforms[0];
+  const doneCh=Math.max(0,a.n-1);
+  const items=pf.marks.map(m=>{
+    const reached=doneCh>=m.chs||(a.words>0&&a.words>=m.words);
+    const chLeft=Math.max(0,m.chs-doneCh);
+    const wordLeft=Math.max(0,m.words-a.words);
+    return {...m,reached,chLeft,wordLeft};
+  });
+  const nextMark=items.find(x=>!x.reached)||null;
+  return {platform:pf.name,note:pf.note,items,nextMark,doneCh,words:a.words};
+}
+
 const countKeys=['seen','start','three','ten'];
 const countLabels=['看到入口','开始第 1 章','到达第 3 章','到达第 10 章'];
 const yesCompare='已确认两组可比';
+
 function checkTrial(t){
   if(t.first.trim()&&t.first.trim()===t.second.trim())throw Error('两版文字完全相同，请先写出要试的区别。');
   if(t.basis===yesCompare&&!t.source.trim())throw Error('请记录试读入口、分组方式与观察时长，再确认两组可比。');
@@ -206,9 +699,11 @@ function checkTrial(t){
     });
   }
 }
+
 function ratio(x,y){return x===''||y===''||+y===0?null:+x/+y}
 function rates(t,g){const [s,o,h,l]=countKeys.map(k=>t[g+k]);return [ratio(o,s),ratio(h,o),ratio(l,h),ratio(l,o),ratio(l,s)]}
 const fmtPct=x=>x===null?'—':(100*x).toFixed(1)+'%';
+
 function trialSummary(t){
   const a=rates(t,'a'),b=rates(t,'b'),both=t.basis===yesCompare;
   const labels=['入口 → 1 章','1 → 3 章','3 → 10 章','1 → 10 章','入口 → 10 章'];
@@ -224,28 +719,21 @@ function trialSummary(t){
     labels.map((s,i)=>'<tr><td>'+s+'</td><td>'+fmtPct(a[i])+'</td><td>'+fmtPct(b[i])+'</td><td>'+cell(a[i],b[i])+'</td></tr>').join('')+
     '</tbody></table></div><p class="hint">'+msg+'</p>';
 }
+
 function sampleText(t,g){
   if(!['a','b'].includes(g))throw Error('请选择 A 或 B。');
   const v=g==='a'?t.first:t.second;
   if(!v.trim())throw Error('请先填写该版试读文字。');
   return [t.front,v,t.tail].map(x=>x.trim()).filter(Boolean).join('\n\n');
 }
-function saveTrialText(t,g){
-  const body=sampleText(t,g);
-  const blob=new Blob(['\uFEFF'+body],{type:'text/plain;charset=utf-8'});
-  const link=document.createElement('a');link.href=URL.createObjectURL(blob);
-  link.download='试读稿-'+Date.now()+'.txt';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
-  notify('已请求下载 '+g.toUpperCase()+' 稿，请在自己的记录中标明版本。');
-}
-function trialBox(){
-  return '<section><h3>对照一处修改</h3><p>保留一份原稿，只改书名、简介、首屏或某一场戏。把共同文字分在改动前后。保存后可分别下载纯文本给试读者。下载内容只有共用前文、所选版本和共用后文。</p><p class="hint">两组分别跟踪同来源、同观察时长、已能读到相同章节的人。只计按顺序到达的去重人数。未知留空，零人填 0。单组也能用。不要填读者身份信息。记录仅保存在项目中，不进入写作资料。</p><details><summary>看一个反例 · 以下为虚构演算</summary>'+
-    trialSummary({basis:yesCompare,aseen:'100',astart:'60',athree:'48',aten:'36',bseen:'100',bstart:'80',bthree:'40',bten:'28'})+
-    '<p>两批各 100 人。B 多 20 人开读，到第十章反而少 8 人。复读 B 的简介，先查它有没有许下正文未提供的体验。</p></details></section>';
-}
+
+const tokens=v=>String(v??'').trim().split(/[\s，、,；;]+/u).filter(Boolean);
+const permitted=(r,pov)=>{const w=tokens(r.who);return w.includes('全员')||w.includes(pov)};
+
 function reviewWindow(project){
   const n=Number(project.meta.next),from=Math.max(1,n-10);
   const all=project.logs.filter(l=>Number(l.ch)<n).sort((a,b)=>a.ch-b.ch);
-  const rows=all.filter(l=>l.ch>=from), notes=[];
+  const rows=all.filter(l=>l.ch>=from),notes=[];
   const trail=new Map();
   for(const l of all){
     for(const code of new Set(tokens(l.used||''))){
@@ -253,13 +741,31 @@ function reviewWindow(project){
       trail.get(code).push(l);
     }
   }
-  for(const [key,why] of [['gain','回报方式相同，试把其中一次改成付出代价或关系变化'],['actor','关键决定都由同一个人做，看看队友是否有独立选择']]){
+  for(const [key,why] of [
+    ['gain','回报方式相同，试把其中一次改成付出代价或关系变化'],
+    ['actor','关键决定都由同一个人做，看看队友是否有独立选择'],
+    ['hook','章尾钩子完全相同，建议换一种断章手法避免套路疲劳']
+  ]){
     let run=0;
     for(let i=0;i<rows.length;i++){
       const v=rows[i][key],old=rows[i-1];
-      run=!v||v==='未标记'?0:old&&old[key]===v&&Number(old.ch)+1===Number(rows[i].ch)?run+1:1;
+      const skip=!v||v==='未标记'||(key==='hook'&&v==='无明显钩子');
+      run=skip?0:old&&old[key]===v&&Number(old.ch)+1===Number(rows[i].ch)?run+1:1;
       if(run===3)notes.push('第 '+rows[i-2].ch+'–'+rows[i].ch+' 章 · '+v+'。'+why+'。');
     }
+  }
+  // 爆款情绪张力波形诊断（仅对已标记 mood 的连续章节生效，零误报）
+  let depressRun=0,flatRun=0,peakRun=0;
+  for(let i=0;i<rows.length;i++){
+    const cur=rows[i],old=rows[i-1],cont=!!old&&Number(old.ch)+1===Number(cur.ch);
+    const m=cur.mood||'未标记',hk=cur.hook||'未标记';
+    depressRun=m==='蓄力压抑'?(cont?depressRun+1:1):0;
+    if(depressRun===3)notes.push('第 '+rows[i-2].ch+'–'+cur.ch+' 章 · 连续蓄力压抑。存在憋屈劝退风险，下一章请尽快给一次亮底牌或小爽兑现。');
+    const isFlat=(m==='稳步推进'||m==='余韵换气')&&['未标记','余韵收束','无明显钩子'].includes(hk);
+    flatRun=isFlat?(cont?flatRun+1:1):0;
+    if(flatRun===3)notes.push('第 '+rows[i-2].ch+'–'+cur.ch+' 章 · 连续平淡无强钩。追读易下滑，建议提前一场冲突或拉响倒计时/期待钩。');
+    peakRun=m==='大爆高光'?(cont?peakRun+1:1):0;
+    if(peakRun===3)notes.push('第 '+rows[i-2].ch+'–'+cur.ch+' 章 · 连续大爆高光。注意读者情绪过载与战力通胀，建议安排一场带关系变化或代价落地的换气戏。');
   }
   const known=new Map(project.clues.map(c=>[c.code,c]));
   for(const l of rows){
@@ -272,145 +778,1072 @@ function reviewWindow(project){
   }
   return {rows,notes,trail,from,n};
 }
-function reviewBox(project){
-  const {n,from,notes,rows}=reviewWindow(project);
-  if(n===1)return '<section><h3>从第一章开始记录</h3><p>只记当章改变了后续选择的一件事。积累后在这里复查最近十章。</p></section>';
-  const lines=rows.map(l=>'<tr><td>'+esc(l.ch)+'</td><td>'+esc(l.actor||'—')+'</td><td>'+esc(l.gain||'—')+'</td><td>'+esc(l.used||'—')+'</td><td>'+esc(l.consequence||'—')+'</td></tr>');
-  return '<section><h3>最近十章的决定与回报</h3><p class="hint">第 '+from+'–'+(n-1)+' 章，已登记 '+rows.length+' / '+(n-from)+' 章。连续三章相同才提示，缺档不推断。提示只供复读，持续同一视角也可成立。</p>'+
-    (lines.length?'<div style="overflow:auto"><table class="checks"><thead><tr><th>章</th><th>决定者</th><th>回报</th><th>线索</th><th>后果</th></tr></thead><tbody>'+lines.join('')+'</tbody></table></div>':'')+
-    (notes.length?'<div class="notice">'+bullets(notes)+'</div>':'')+'</section>';
-}
+
 function trailDetails(c,trail){
   const links=trail.get(c.code)||[];
   if(!links.length)return '';
   return '<details><summary>查回实际用过的章节 · '+links.length+' 条</summary>'+
-    bullets(links.map(l=>'第 '+l.ch+' 章 · '+(l.actor||'未填决定者')+' · '+(l.consequence||'待确认产生了什么后果')))+'</details>';
+    '<ul>'+links.map(l=>'<li>'+esc('第 '+l.ch+' 章 · '+(l.actor||'未填决定者')+' · '+(l.consequence||'待确认产生了什么后果'))+'</li>').join('')+'</ul></details>';
 }
-function make(type,row){return Object.fromEntries(schema[type].map(([k],i)=>[k,String(row[i]??(type==='logs'&&k==='gain'?'未标记':''))]))}
-const tokens=v=>v.trim().split(/[\s，、,；;]+/u).filter(Boolean);
-const permitted=(r,pov)=>{const w=tokens(r.who);return w.includes('全员')||w.includes(pov)};
-function validate(type,r){
-for(const [k,label,kind,needed] of schema[type]){const v=r[k];if(needed&&!v.trim())throw Error('请填写'+label);if(kind==='num'&&v&&!(type==='growth'&&k==='ch'&&v==='0')&&!(type==='facts'&&['from','to'].includes(k)&&v==='0')&&!/^[1-9]\d{0,8}$/.test(v))throw Error(label+'需为正整数');if(Array.isArray(kind)&&!kind.includes(v))throw Error('不支持的类别')}
-if(type==='meta'&&(tokens(r.pov).length!==1||['读者','全员','作者'].includes(r.pov)))throw Error('请仅填一位视角人物的名字');
-if(type==='meta'&&r.main===r.sub&&r.main!=='自定义')throw Error('主、副类型不能相同。');
-if(type==='meta'&&r.main==='待定'&&r.sub!=='不搭配')throw Error('请先选择主类型。');
-if(type==='trials')checkTrial(r);
-if(type==='growth'&&r.due&&(+r.due<=+r.ch||!r.future))throw Error('检验章要晚于记录章，并填写下次检验内容。');
-if(type==='facts'&&r.to&&+r.to<+r.from)throw Error('失效时间早于生效时间');
-if(type==='clues'){if(+r.lo<+r.plant||+r.hi<+r.lo)throw Error('需满足首埋章 ≤ 窗口开始 ≤ 窗口结束');if(r.paid&&+r.paid<+r.plant)throw Error('回收章不能早于首埋章')}
-}
-function parseProject(raw){
-const x=JSON.parse(raw);if(x?.format==='CN-NOVEL-1'){x.growth??=[];x.volumes??=[];x.meta={main:'待定',sub:'不搭配',genreNote:'',...x.meta}}else if(!['CN-NOVEL-2','CN-NOVEL-3'].includes(x?.format))throw Error('请选择本工作台导出的 JSON');if(x.format!=='CN-NOVEL-3')x.trials??=[];if(x.format!=='CN-NOVEL-3'&&Array.isArray(x.logs))x.logs=x.logs.map(l=>({actor:'',gain:'未标记',used:'',consequence:'',...l}));const p=blank();
-for(const t of Object.keys(schema)){
-const rows=t==='meta'?[x[t]]:x[t];if(!Array.isArray(rows))throw Error('缺少'+menus[t]);const seen=new Set();
-const data=rows.map(o=>{const row=make(t,schema[t].map(([k])=>{if(typeof o?.[k]!=='string')throw Error('项目字段损坏');return o[k].trim()}));validate(t,row);
-const id=rowID(t,row);if(id&&seen.has(id))throw Error('重复记录 '+id);seen.add(id);return row});p[t]=t==='meta'?data[0]:data
-}return p}
-function state(c,ch){
-if(c.paid&&+c.paid<ch&&c.proof.trim()&&c.effect.trim())return '已回收';
-if(c.paid&&+c.paid<ch)return '缺回收证据或后果';
-if(+c.plant>=ch)return +c.plant===ch?'本章首埋':'待埋';
-if(+c.hi<ch)return '已逾期';
-if(+c.lo<=ch)return '窗口内';
-if(c.remind&&+c.remind<=ch)return '需提醒';
-return +c.lo<=ch+5?'五章内进入窗口':'跟进中'}
-function analyze(p){
-const n=+p.meta.next,active=p.facts.filter(r=>+r.from<n&&(!r.to||+r.to>=n-1)),logs=p.logs.filter(l=>+l.ch<n).sort((a,b)=>+a.ch-b.ch),err=[],due=[],keys=new Map();
-const words=logs.reduce((sum,l)=>sum+Number(l.words||0),0);
-for(const c of p.clues){const s=state(c,n);if(!['已回收','待埋','跟进中'].includes(s)||(c.remind&&+c.remind<=n&&s==='待埋'))due.push(c.code+' '+c.name+' · '+s+'（'+c.lo+'–'+c.hi+' 章）');if(c.paid&&+c.paid>=n)err.push(c.code+' 实际回收章未早于待写章，当前按未回收处理。回看历史时可忽略。');if(!c.paid&&(c.effect||c.proof))err.push(c.code+' 缺实际回收章。')}
-for(const r of active){const id=r.key+' / '+r.kind;if(!keys.has(id))keys.set(id,[]);const prev=keys.get(id);if(prev.some(a=>a.value!==r.value&&(a.who===r.who||tokens(a.who).includes('全员')||tokens(r.who).includes('全员')||tokens(r.who).some(x=>tokens(a.who).includes(x)))))err.push(id+' 有不同有效值，请核对旧记录的最后有效章及知情者。');prev.push(r)}
-if(n>1&&!logs.some(l=>+l.ch===n-1))err.push('缺上章记录，请先找回上章最后动作。');return {n,active,logs,words,due,lines:growthAt(p,n),err:[...new Set(err)]}}
-function packets(p){
-const a=analyze(p),m=p.meta,ks=tokens(m.keys),match=s=>!ks.length||ks.some(k=>s.includes(k));
-const fact=r=>'〔'+r.kind+'〕'+r.key+' · '+r.value+'（'+r.src+'）';
-const log=l=>'第 '+l.ch+' 章 '+l.time+'　'+l.summary;
-const can=a.active.filter(r=>permitted(r,m.pov)&&(r.kind==='规则'||match(fact(r))));
-const prev=a.logs.filter(l=>permitted(l,m.pov)&&(+l.ch===a.n-1||match(log(l)))).slice(-3);
-const growth=a.lines.filter(g=>permitted(g,m.pov)&&match(arcText(g)));
-const writer=['《'+m.name+'》第 '+a.n+' 章 · '+m.pov+' 视角 · 计划 '+m.target+' 字',m.style,'','【本次允许的推进】',m.task||'尚未指定，不要擅自推进。','','【视角可用记录】',...compact(can.sort((x,y)=>(y.kind==='规则')-(x.kind==='规则')||+y.from-+x.from).map(fact),32,'按词筛选并回事实页核查。'),!can.length?'暂无。请回原文确认。':'','【视角可用的成长证据】',...compact(growth.map(arcText),12,'请按人物或具体问题重新筛选。'),'','【最近亲历，最多三条】',...prev.map(log),a.n>1&&!prev.some(l=>+l.ch===a.n-1)?'上章无此视角的可用摘要，请另核转场。':'','仅使用有依据的资料。保留怀疑与误信的语气，遇到矛盾先指出，不虚构证据。'].join('\n');
-const editor=['【仅供作者核稿，含未公开资料】',m.secret,...genrePlan(m),'筛选词 '+(m.keys||'不限')+'。写作区保留可见规则和可见上章，核稿区按词调取旧卷。记录过多时保留部分条目并提示。','','【到期与疑点】',...a.due,...a.err,...dueList(a),...reviewWindow(p).notes,'','【人物当前变化与下次检验】',...compact(a.lines.map(g=>arcText(g)+' ｜ '+g.future),28,'请回人物成长页看完整记录。'),'',...archiveInfo(p,m,a.n),'','【当前有效状态】',...compact(a.active.map(r=>fact(r)+' ｜ 可用 '+(r.who||'仅作者')+' ｜ '+r.note),60,'请回事实与知情页查全部。'),'','【最近三个章摘】',...a.logs.slice(-3).map(l=>log(l)+' ｜ '+l.note),'','【待核线索，含计划】',...compact(p.clues.filter(c=>state(c,a.n)!=='已回收').sort((x,y)=>+x.lo-+y.lo).map(c=>c.code+' '+c.name+' · '+state(c,a.n)+' · 首埋 '+c.plant+' · 回收 '+c.lo+'–'+c.hi+'\n'+c.visible+' → '+c.use+'\n'+c.history),24,'请回伏笔页查其余计划。')].join('\n');
-return {writer,editor}}
 
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function validate(type,r){
+  for(const [k,label,kind,needed] of schema[type]){
+    const v=r[k];
+    if(needed&&!v.trim())throw Error('请填写'+label);
+    if(kind==='num'&&v&&!(type==='growth'&&k==='ch'&&v==='0')&&!(type==='facts'&&['from','to'].includes(k)&&v==='0')&&!/^[1-9]\d{0,8}$/.test(v))throw Error(label+'需为正整数');
+    if(Array.isArray(kind)&&!kind.includes(v))throw Error('不支持的类别');
+  }
+  if(type==='meta'&&(tokens(r.pov).length!==1||['读者','全员','作者'].includes(r.pov)))throw Error('请仅填一位视角人物的名字');
+  if(type==='meta'&&r.main===r.sub&&r.main!=='自定义')throw Error('主、副类型不能相同。');
+  if(type==='meta'&&r.main==='待定'&&r.sub!=='不搭配')throw Error('请先选择主类型。');
+  if(type==='trials')checkTrial(r);
+  if(type==='growth'&&r.due&&(+r.due<=+r.ch||!r.future))throw Error('检验章要晚于记录章，并填写下次检验内容。');
+  if(type==='facts'&&r.to&&+r.to<+r.from)throw Error('失效时间早于生效时间');
+  if(type==='clues'){
+    if(+r.lo<+r.plant||+r.hi<+r.lo)throw Error('需满足首埋章 ≤ 窗口开始 ≤ 窗口结束');
+    if(r.paid&&+r.paid<+r.plant)throw Error('回收章不能早于首埋章');
+  }
+}
+
+function parseProject(raw){
+  const x=JSON.parse(raw);
+  if(x?.format==='CN-NOVEL-1'){
+    x.growth??=[];x.volumes??=[];
+    x.meta={main:'待定',sub:'不搭配',genreNote:'',...x.meta};
+  }else if(!['CN-NOVEL-2','CN-NOVEL-3','CN-NOVEL-4'].includes(x?.format)){
+    throw Error('请选择本工作台导出的 JSON');
+  }
+  if(x.format==='CN-NOVEL-1'||x.format==='CN-NOVEL-2'){
+    x.trials??=[];
+    if(Array.isArray(x.logs))x.logs=x.logs.map(l=>({actor:'',gain:'未标记',used:'',consequence:'',...l}));
+  }
+  if(x.format!=='CN-NOVEL-4'){
+    x.meta={platform:'通用连载',pitch:'',payoff:'',taboo:'',...x.meta};
+    if(Array.isArray(x.logs))x.logs=x.logs.map(l=>({mood:'未标记',hook:'未标记',...l}));
+    if(Array.isArray(x.clues))x.clues=x.clues.map(c=>({kind:'伏笔线索',...c}));
+  }
+  const p=blank();
+  for(const t of Object.keys(schema)){
+    const rows=t==='meta'?[x[t]]:x[t];
+    if(!Array.isArray(rows))throw Error('缺少'+menus[t]);
+    const seen=new Set();
+    const data=rows.map(o=>{
+      const row=make(t,schema[t].map(([k])=>{
+        if(typeof o?.[k]!=='string')throw Error('项目字段损坏');
+        return o[k].trim();
+      }));
+      validate(t,row);
+      const id=rowID(t,row);
+      if(id&&seen.has(id))throw Error('重复记录 '+id);
+      seen.add(id);
+      return row;
+    });
+    p[t]=t==='meta'?data[0]:data;
+  }
+  return p;
+}
+
+function state(c,ch){
+  if(c.paid&&+c.paid<ch&&c.proof.trim()&&c.effect.trim())return '已回收';
+  if(c.paid&&+c.paid<ch)return '缺回收证据或后果';
+  if(+c.plant>=ch)return +c.plant===ch?'本章首埋':'待埋';
+  if(+c.hi<ch)return '已逾期';
+  if(+c.lo<=ch)return '窗口内';
+  if(c.remind&&+c.remind<=ch)return '需提醒';
+  return +c.lo<=ch+5?'五章内进入窗口':'跟进中';
+}
+
+function analyze(p){
+  const n=+p.meta.next,active=p.facts.filter(r=>+r.from<n&&(!r.to||+r.to>=n-1)),logs=p.logs.filter(l=>+l.ch<n).sort((a,b)=>+a.ch-b.ch),err=[],due=[],keys=new Map();
+  const words=logs.reduce((sum,l)=>sum+Number(l.words||0),0);
+  for(const c of p.clues){
+    const s=state(c,n);
+    const kTag=c.kind&&c.kind!=='伏笔线索'?'〔'+c.kind+'〕':'';
+    if(!['已回收','待埋','跟进中'].includes(s)||(c.remind&&+c.remind<=n&&s==='待埋'))due.push(c.code+' '+kTag+c.name+' · '+s+'（'+c.lo+'–'+c.hi+' 章）');
+    if(c.paid&&+c.paid>=n)err.push(c.code+' 实际回收章未早于待写章，当前按未回收处理。回看历史时可忽略。');
+    if(!c.paid&&(c.effect||c.proof))err.push(c.code+' 缺实际回收章。');
+  }
+  for(const r of active){
+    const id=r.key+' / '+r.kind;
+    if(!keys.has(id))keys.set(id,[]);
+    const prev=keys.get(id);
+    if(prev.some(a=>a.value!==r.value&&(a.who===r.who||tokens(a.who).includes('全员')||tokens(r.who).includes('全员')||tokens(r.who).some(x=>tokens(a.who).includes(x)))))err.push(id+' 有不同有效值，请核对旧记录的最后有效章及知情者。');
+    prev.push(r);
+  }
+  if(n>1&&!logs.some(l=>+l.ch===n-1))err.push('缺上章记录，请先找回上章最后动作。');
+  return {n,active,logs,words,due,lines:growthAt(p,n),err:[...new Set(err)]};
+}
+
+function packets(p){
+  const a=analyze(p),m=p.meta,ks=tokens(m.keys),match=s=>!ks.length||ks.some(k=>s.includes(k));
+  const fact=r=>'〔'+r.kind+'〕'+r.key+' · '+r.value+'（'+r.src+'）';
+  const log=l=>'第 '+l.ch+' 章 '+l.time+'　'+l.summary;
+  const can=a.active.filter(r=>permitted(r,m.pov)&&(r.kind==='规则'||match(fact(r))));
+  const prev=a.logs.filter(l=>permitted(l,m.pov)&&(+l.ch===a.n-1||match(log(l)))).slice(-3);
+  const growth=a.lines.filter(g=>permitted(g,m.pov)&&match(arcText(g)));
+  const writer=[
+    '《'+m.name+'》第 '+a.n+' 章 · '+m.pov+' 视角 · 计划 '+m.target+' 字',
+    m.style,
+    m.taboo?'【写作红线与去 AI 味禁令】'+m.taboo:'',
+    '',
+    '【本次允许的推进】',
+    m.task||'尚未指定，不要擅自推进。',
+    '',
+    '【视角可用记录】',
+    ...compact(can.sort((x,y)=>(y.kind==='规则')-(x.kind==='规则')||+y.from-+x.from).map(fact),32,'按词筛选并回事实页核查。'),
+    !can.length?'暂无。请回原文确认。':'',
+    '【视角可用的成长证据】',
+    ...compact(growth.map(arcText),12,'请按人物或具体问题重新筛选。'),
+    '',
+    '【最近亲历，最多三条】',
+    ...prev.map(log),
+    a.n>1&&!prev.some(l=>+l.ch===a.n-1)?'上章无此视角的可用摘要，请另核转场。':'',
+    '仅使用有依据的资料。保留怀疑与误信的语气，遇到矛盾先指出，不虚构证据。'
+  ].filter((x,i,arr)=>!(x===''&&arr[i-1]==='')).join('\n');
+
+  const ms=milestoneData(p,a);
+  const editor=[
+    '【仅供作者核稿，含未公开资料】',
+    m.secret,
+    m.pitch?'核心卖点　'+m.pitch:'',
+    m.payoff?'爽感循环　'+m.payoff:'',
+    ms.nextMark?'平台卡点（'+ms.platform+'）　距「'+ms.nextMark.label+'」还差 '+ms.nextMark.chLeft+' 章 / 约 '+ms.nextMark.wordLeft+' 字 · '+ms.nextMark.goal:'平台卡点（'+ms.platform+'）　已跨过全部预设卡点，请核对收尾兑现。',
+    ...genrePlan(m),
+    '筛选词 '+(m.keys||'不限')+'。写作区保留可见规则和可见上章，核稿区按词调取旧卷。记录过多时保留部分条目并提示。',
+    '',
+    '【到期与疑点】',
+    ...a.due,...a.err,...dueList(a),...reviewWindow(p).notes,
+    '',
+    '【人物当前变化与下次检验】',
+    ...compact(a.lines.map(g=>arcText(g)+' ｜ '+g.future),28,'请回人物成长页看完整记录。'),
+    '',
+    ...archiveInfo(p,m,a.n),
+    '',
+    '【当前有效状态】',
+    ...compact(a.active.map(r=>fact(r)+' ｜ 可用 '+(r.who||'仅作者')+' ｜ '+r.note),60,'请回事实与知情页查全部。'),
+    '',
+    '【最近三个章摘】',
+    ...a.logs.slice(-3).map(l=>log(l)+(l.mood&&l.mood!=='未标记'?' 〔'+l.mood+' / '+l.hook+'〕':'')+' ｜ '+l.note),
+    '',
+    '【待核伏笔与期待，含计划】',
+    ...compact(p.clues.filter(c=>state(c,a.n)!=='已回收').sort((x,y)=>+x.lo-+y.lo).map(c=>c.code+' 〔'+(c.kind||'伏笔线索')+'〕'+c.name+' · '+state(c,a.n)+' · 首埋 '+c.plant+' · 回收 '+c.lo+'–'+c.hi+'\n'+c.visible+' → '+c.use+'\n'+c.history),24,'请回伏笔与期待页查其余计划。')
+  ].filter(Boolean).join('\n');
+  return {writer,editor};
+}
+
+// ============================================================
+// 离线正文体检与去 AI 味实验室（零依赖、可解释分项扣分）
+// ============================================================
+const aiRules=[
+  {cat:'AI高频套词',weight:4,tip:'用具体动作、物品声响或停顿替代大模型脸谱化描写',terms:[
+    '一丝不易察觉','嘴角微微上扬','嘴角勾起一抹','眼神骤然一冷','瞳孔骤缩','空气仿佛凝固','令人窒息的沉默',
+    '心中五味杂陈','心中涌起一股','深吸了一口气','眼底闪过一丝','浑身一震','倒吸一口凉气','泛起一丝波澜',
+    '仿佛置身于','宛如','命运的齿轮','如同一柄','行云流水','土崩瓦解','雷鸣般的掌声','不由自主地'
+  ]},
+  {cat:'论文/翻译腔',weight:3,tip:'改成口语化因果推进，删去分析报告式过渡词',terms:[
+    '不仅如此','与此同时','然而，事实并非如此','换句话说','总而言之','值得注意的是','毫不夸张地说',
+    '毋庸置疑','显而易见','正因如此','某种程度上','不可否认的是','换言之'
+  ]},
+  {cat:'情绪直白播报',weight:3,tip:'Show don’t Tell：别直接宣读心情，改写人物手势、呼吸或视线变化',terms:[
+    '感到一阵愤怒','心中满是绝望','无比震惊','心里非常紧张','感到十分欣慰','感到一阵莫名的','觉得既紧张又期待',
+    '既心酸又高兴','心中满是愧疚','心里涌上一阵暖流','脸上露出了满意的笑容'
+  ]},
+  {cat:'限知视角越界',weight:4,tip:'检查当前限知视角人物是否有权得知他人内心或未公开真相',terms:[
+    '殊不知','他并不知道','她并不知道','其实早在','心中暗想','暗自冷笑','暗道一声','却不知','心里暗暗'
+  ]}
+];
+
+const preachPatterns=[
+  {label:'这一刻…终于明白',re:/这一刻[，,\s]?[^。！？\n]{0,18}终于明白/},
+  {label:'或许，这就是…',re:/或许[，,\s]?这就是/},
+  {label:'真正的…从来/不是',re:/真正的[^。！？\n]{1,12}(从来|不是|才是|往往)/},
+  {label:'才刚刚开始',re:/(而这一切|一切)[^。！？\n]{0,10}才刚刚开始/},
+  {label:'他/她深知…',re:/[他她我]深知[，,\s]?/},
+  {label:'这不仅仅是一次',re:/这不仅(仅)?是一[次场件]/}
+];
+
+const softAdverbs=['微微','缓缓','轻轻','深深','骤然','猛然','不禁','不由得'];
+
+function countWords(text){
+  const zh=(text.match(/[\u4e00-\u9fff]/g)||[]).length;
+  const en=(text.match(/[A-Za-z0-9]+/g)||[]).length;
+  return zh+en;
+}
+
+function lintDraft(rawText,opts={}){
+  const text=String(rawText??'').replace(/\r\n?/g,'\n').trim();
+  const target=Number(opts.target||3000);
+  const pov=String(opts.pov||'').trim();
+  if(!text)return {empty:true,score:0,words:0,issues:[],hits:[],suggestions:['请先粘贴本章正文草稿再执行体检。']};
+
+  const paras=text.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  const words=countWords(text);
+  const paraLens=paras.map(countWords);
+  const avgPara=paras.length?Math.round(words/paras.length):0;
+  const maxPara=paraLens.length?Math.max(...paraLens):0;
+  const longParas=[];
+  const wallParas=[];
+  paras.forEach((pr,i)=>{
+    const len=paraLens[i];
+    if(len>200)wallParas.push({idx:i+1,len,excerpt:pr.slice(0,36)+'…'});
+    else if(len>140)longParas.push({idx:i+1,len,excerpt:pr.slice(0,36)+'…'});
+  });
+  const shortParaRatio=paras.length?paraLens.filter(n=>n<=55).length/paras.length:0;
+
+  // 对话占比（支持中文双引号、直角引号与英文双引号）
+  const quoteMatches=[...text.matchAll(/[“「]([^”」\n]{1,500})[”」]|"([^"\n]{2,500})"/g)];
+  const dialogueWords=quoteMatches.reduce((s,m)=>s+countWords(m[1]||m[2]||''),0);
+  const dialogueRatio=words?dialogueWords/words:0;
+
+  // 扫描 AI 规则
+  const hits=[];
+  for(const rule of aiRules){
+    for(const term of rule.terms){
+      let pos=0,count=0,sample='';
+      while((pos=text.indexOf(term,pos))!==-1){
+        count++;
+        if(!sample){
+          const lo=Math.max(0,pos-12),hi=Math.min(text.length,pos+term.length+14);
+          sample=(lo>0?'…':'')+text.slice(lo,hi).replace(/\n/g,' ')+(hi<text.length?'…':'');
+        }
+        pos+=term.length;
+      }
+      if(count)hits.push({cat:rule.cat,term,count,weight:rule.weight,tip:rule.tip,sample});
+    }
+  }
+
+  // 章尾说教/强行升华检测（聚焦最后两段）
+  const tailParas=paras.slice(-2).join('\n');
+  const preachHits=[];
+  for(const pat of preachPatterns){
+    const m=tailParas.match(pat.re);
+    if(m)preachHits.push({cat:'章尾说教升华',term:pat.label,count:1,weight:6,tip:'删去结尾说教总结，停在动作、对话、物件变化或悬念钩子上',sample:m[0]});
+  }
+  hits.push(...preachHits);
+
+  // 高频修饰副词密度
+  let advTotal=0;
+  const advMap=[];
+  for(const w of softAdverbs){
+    const c=(text.match(new RegExp(w,'g'))||[]).length;
+    if(c){advTotal+=c;advMap.push([w,c]);}
+  }
+  const advPerK=words?(advTotal*1000)/words:0;
+
+  // 连续同主语起段检测
+  const repeatStarts=[];
+  let run=1,prevLead='';
+  for(let i=0;i<paras.length;i++){
+    const lead=paras[i].replace(/^[“「]/,'').slice(0,2);
+    if(lead&&lead===prevLead&&!/^[“「]/.test(paras[i])){
+      run++;
+      if(run===3)repeatStarts.push({from:i-1,to:i+1,lead});
+    }else{
+      run=1;prevLead=lead;
+    }
+  }
+
+  // 长难句检测（超过 68 字无终结标点）
+  const sentences=text.split(/[。！？!?\n]+/).map(s=>s.trim()).filter(Boolean);
+  const longSentences=sentences.filter(s=>countWords(s)>68).slice(0,5).map(s=>({len:countWords(s),excerpt:s.slice(0,40)+'…'}));
+
+  // 首屏 300 字与章尾 200 字切片
+  const opening=text.slice(0,300);
+  const ending=text.slice(-200);
+  const openingHasDialogue=/[“「][^”」]+[”」]/.test(opening);
+  const openingHasDigitOrAnchor=/[0-9一二三四五六七八九十百千万两半]/.test(opening);
+  const endingHasHook=/[？?！!…—]|[“「][^”」]{2,40}[”」]\s*$/.test(ending.trim())&&preachHits.length===0;
+
+  // 分项透明评分（总分 100）
+  let aiDeduction=0;
+  for(const h of hits)aiDeduction+=Math.min(18,h.count*h.weight);
+  if(advPerK>10)aiDeduction+=Math.min(10,Math.round((advPerK-10)*1.2));
+  aiDeduction=Math.min(48,aiDeduction);
+
+  let readDeduction=0;
+  readDeduction+=Math.min(18,wallParas.length*8+longParas.length*3);
+  readDeduction+=Math.min(8,longSentences.length*3);
+  readDeduction+=Math.min(6,repeatStarts.length*3);
+  if(words>=500&&(dialogueRatio<0.12||dialogueRatio>0.72))readDeduction+=6;
+  readDeduction=Math.min(32,readDeduction);
+
+  let hookDeduction=0;
+  if(preachHits.length)hookDeduction+=8;
+  if(words>=400&&!openingHasDialogue&&!openingHasDigitOrAnchor)hookDeduction+=5;
+  if(words>=400&&!endingHasHook)hookDeduction+=5;
+  if(target>0&&words>0&&(words<target*0.65||words>target*1.45))hookDeduction+=4;
+  hookDeduction=Math.min(20,hookDeduction);
+
+  const score=Math.max(0,100-aiDeduction-readDeduction-hookDeduction);
+  const grade=score>=88?'精良可发':score>=72?'建议轻修':score>=55?'明显 AI 味 / 需精修':'高危劝退 / 务必重写';
+
+  // 汇总可执行修改建议
+  const suggestions=[];
+  const aiCount=hits.filter(h=>h.cat==='AI高频套词'||h.cat==='论文/翻译腔').reduce((s,h)=>s+h.count,0);
+  const tellCount=hits.filter(h=>h.cat==='情绪直白播报').reduce((s,h)=>s+h.count,0);
+  const povCount=hits.filter(h=>h.cat==='限知视角越界').reduce((s,h)=>s+h.count,0);
+  if(aiCount)suggestions.push('删改 '+aiCount+' 处高频 AI 套词/翻译腔（如“'+hits[0].term+'”），换成带具体物件和动作的短句。');
+  if(preachHits.length)suggestions.push('删除章尾说教升华句（“'+preachHits[0].term+'”），把结尾落在突发动作、反问对话或悬念画面上。');
+  if(povCount)suggestions.push('核查 '+povCount+' 处限知视角越界词（当前视角：'+(pov||'未指定')+'），把他人内心改成主角亲眼所见的细节或删去上帝旁白。');
+  if(tellCount)suggestions.push('改写 '+tellCount+' 处情绪直白播报，用肢体阻滞、声音变化或旁观者反应链让读者自己感受。');
+  if(wallParas.length||longParas.length)suggestions.push('拆分 '+(wallParas.length+longParas.length)+' 段移动端过长段落（最长 '+maxPara+' 字），网文正文建议每段控制在 30–120 字。');
+  if(advPerK>10)suggestions.push('虚饰副词密度偏高（每千字 '+advPerK.toFixed(1)+' 次：'+advMap.map(([w,c])=>w+'×'+c).join('、')+'），直接用精准动词替代。');
+  if(longSentences.length)suggestions.push('打散 '+longSentences.length+' 个超过 68 字的长难句，提升手机阅读推进感。');
+  if(words>=500&&dialogueRatio<0.15)suggestions.push('对话占比偏低（'+(dialogueRatio*100).toFixed(1)+'%），容易像说明书，建议把部分背景说明改成带立场的交锋对话。');
+  if(words>=500&&dialogueRatio>0.68)suggestions.push('对话占比过高（'+(dialogueRatio*100).toFixed(1)+'%），注意补足环境锚点、微动作和潜台词停顿。');
+  if(words>=400&&!endingHasHook)suggestions.push('章尾 200 字偏平，检查是否缺少让人想立刻点“下一章”的悬念/期待/情绪钩。');
+  if(target>0&&words<target*0.7)suggestions.push('当前仅 '+words+' 字，明显低于目标 '+target+' 字，请核对是否有场景跳过或过程写得太简略。');
+  if(!suggestions.length)suggestions.push('未检出明显 AI 腔与排版硬伤。下一步请朗读对话并核对爽点兑现与连续性。');
+
+  return {
+    empty:false,score,grade,words,target,
+    breakdown:{ai:48-aiDeduction,read:32-readDeduction,hook:20-hookDeduction},
+    stats:{
+      paragraphs:paras.length,avgPara,maxPara,
+      longParas:longParas.length,wallParas:wallParas.length,
+      shortParaRatio,dialogueRatio,advPerK,advMap
+    },
+    hits,preachHits,wallParas,longParas,longSentences,repeatStarts,
+    opening,ending,openingHasDialogue,openingHasDigitOrAnchor,endingHasHook,
+    suggestions
+  };
+}
+
+// ============================================================
+// AI 六步工业化爆款 Prompt 工厂（严格遵守防剧透铁律）
+// ============================================================
+const promptModes=[
+  {id:'beat',name:'1 · 本章爆款节拍',safe:true,desc:'仅用防剧透视角资料，把本章任务拆成带抑扬曲线、信息差与章尾钩的 3–4 场细纲'},
+  {id:'write',name:'2 · 限知正文执笔',safe:true,desc:'仅用防剧透视角资料，附带去 AI 味硬禁令与移动端节奏要求，直接产出高质量正文'},
+  {id:'polish',name:'3 · 去 AI 味爆款精修',safe:true,desc:'结合当前正文与离线体检报告，精准消除 AI 腔、放大爽点反应链并打磨首尾钩子'},
+  {id:'review',name:'4 · 连续性+毒点双审',safe:false,desc:'作者专用（含未公开核稿资料）：同时查时间/视角/状态穿帮与网文劝退毒点'},
+  {id:'extract',name:'5 · 章后 JSON 档案抽取',safe:false,desc:'作者专用：从定稿中抽取状态变化、章摘、情绪/钩子与伏笔更新，输出可一键导入工作台的 JSON'},
+  {id:'pitch',name:'6 · 开书爆款压测',safe:false,desc:'作者专用：结合主副题材爽感循环与避坑表，输出高概念卖点、黄金三章打法与双版首屏试写'}
+];
+
+function buildPrompt(project,mode,opts={}){
+  const pkg=packets(project);
+  const m=project.meta;
+  const draft=String(opts.draft||'').trim();
+  const report=draft?lintDraft(draft,{target:m.target,pov:m.pov}):null;
+  const gMain=genres.find(g=>g.name===m.main);
+  const gSub=genres.find(g=>g.name===m.sub);
+
+  if(mode==='writer')return pkg.writer;
+  if(mode==='editor')return pkg.editor;
+
+  if(mode==='beat'){
+    return [
+      '你是顶级中文商业网文主编，擅长把单章写成“强追读、强画面、严因果、零注水”的高质量爆款章节。',
+      '请严格只使用下方【视角写作资料】，严禁猜测、虚构或提前透露资料中未提供的未来剧情、隐藏真相或他人私密内心。',
+      '',
+      '【输出任务】为《'+m.name+'》第 '+m.next+' 章生成 3–4 场【爆款场景节拍表（Beat Sheet）】，每场必须写清：',
+      '1. 入场钩与视角锚点（前 100 字用什么具体动作/物件/对话把读者按在座位上）',
+      '2. 冲突升级与压抑/信息差（谁对谁施压、对手或阻力为什么有理、读者握着什么优势信息）',
+      '3. 关键动作与超预期兑现（主角凭什么已证实的本领/线索破局，禁止凭空开挂）',
+      '4. 阶梯反应链（当事者 → 旁观者/队友 → 对手的可见微动作与态度变化，不许低级脸谱化群嘲）',
+      '5. 情绪落点与转场原因（为什么下一场必须立刻发生）',
+      '',
+      '最后单独给出：',
+      '- 本章情绪波形（如：蓄力压抑 → 信息差反击 → 小爽兑现 → 悬念拉满）',
+      '- 两个候选【章尾钩子】（分别注明类型：悬念钩/情绪钩/倒计时钩/反转钩/期待钩，严禁说教升华收尾）',
+      '- 若资料存在会改变决定的硬缺口，先列出缺口再给节拍。',
+      '',
+      '=== 视角写作资料（防剧透） ===',
+      pkg.writer
+    ].join('\n');
+  }
+
+  if(mode==='write'){
+    return [
+      '你是兼具网文爆款节奏感与硬核叙事功底的中文长篇主笔。请执笔《'+m.name+'》第 '+m.next+' 章正文（目标约 '+m.target+' 字，严格保持 '+m.pov+' 视角）。',
+      '',
+      '【硬性铁律】',
+      '1. 视角隔离：只使用下方【视角写作资料】。角色没见过、没听过的事不得写实，他人内心只能通过可观察的动作、停顿、表情和话语推测。严禁使用“殊不知、他并不知道、心中暗想”等越界词。',
+      '2. 边界控制：从上章最后动作自然衔接，写到【本次允许的推进】指定位置立即停笔，绝不越界抢写后续章节，不凭空新增角色、新规则或巧合救场。',
+      '3. 爆款网文节奏：首屏 300 字内必须落入具体动作/冲突/对话，禁止大段世界观说明书；用短段推进（每段尽量 30–120 字，适配手机阅读）；高光兑现后必须写足关键人物的具体反应；章尾落在强钩子或有分量的动作上。',
+      '4. 严禁 AI 味：禁用“一丝不易察觉、嘴角微微上扬、眼神骤然一冷、瞳孔骤缩、空气仿佛凝固、心中五味杂陈、深吸了一口气、不仅如此、与此同时、毋庸置疑、宛如、这一刻他终于明白、而这一切才刚刚开始”等套词与结尾说教升华；少用“微微/缓缓/轻轻”修饰，改用精准动词与实物细节。',
+      '5. 若遇资料矛盾或关键事实缺口，停在分岔处并标明【缺口提示】，不要自行编造。',
+      '',
+      '=== 视角写作资料（防剧透） ===',
+      pkg.writer
+    ].join('\n');
+  }
+
+  if(mode==='polish'){
+    const lintBlock=report&&!report.empty?[
+      '【本地体检已检出问题（评分 '+report.score+'/100 · '+report.grade+'）】',
+      ...report.suggestions.map((s,i)=>(i+1)+'. '+s),
+      report.hits.length?'命中的重点词句：'+report.hits.slice(0,12).map(h=>h.cat+'「'+h.term+'」×'+h.count).join('；'):''
+    ].filter(Boolean).join('\n'):'（尚未粘贴草稿，请将待精修正文贴在下方【待精修正文】处）';
+    return [
+      '你是专注“去 AI 味 + 拉升追读留存”的金牌网文精修编辑。',
+      '请在不改变核心事件、不违背视角隔离、不越过本章边界的前提下，重写/精修下方第 '+m.next+' 章正文。',
+      '',
+      '【精修五件事】',
+      '1. 彻底清除 AI 套词、论文过渡腔、直白情绪播报与章尾说教升华（把“他感到愤怒/震惊”改成手上动作、停顿和反问）。',
+      '2. 压缩首屏进入速度：前 300 字必须见人、见事、见冲突或反常。',
+      '3. 优化移动端阅读呼吸感：打散超过 140 字的段落墙与超长句，拉齐动作与对话的节奏。',
+      '4. 放大爽点/情绪爆点：用“阻滞→爆发→当事者/见证者/对手三层反应”把高潮写透，不许一笔带过。',
+      '5. 打磨章尾最后 150 字：删掉所有感悟总结，收在令人忍不住点下一章的钩子或动作上。',
+      '',
+      lintBlock,
+      '',
+      '=== 视角写作资料（防剧透校验边界） ===',
+      pkg.writer,
+      '',
+      '=== 待精修正文 ===',
+      draft||'[在此粘贴你的本章草稿]'
+    ].join('\n');
+  }
+
+  if(mode==='review'){
+    return [
+      '你是兼任“连续性总审 + 商业爆款主审”的双重编辑。请对照下方【作者核稿资料】与【本章待审正文】，输出严谨、不客套的审稿报告。',
+      '',
+      '【第一部分 · 连续性与设定排雷】',
+      '逐项核对时间耗时、空间位置、物件归属、资金成本、能力边界、知情路径、人物声音和到期伏笔/期待。每项按以下格式输出：',
+      '新稿原句 ｜ 旧证据章场 ｜ 明确矛盾/越界/缺证 ｜ 影响范围 ｜ 最小修复方案',
+      '（严格区分“角色有意撒谎”和“事实穿帮”；无原文依据不得捏造。）',
+      '',
+      '【第二部分 · 爆款留存与毒点排雷】',
+      '1. 首屏 300 字抓人度与预期一致性（有没有走神/设定墙/错许）',
+      '2. 情绪兑现是否透彻（爽点有没有泄气？憋屈有没有超过承受线？反派或配角是否降智？）',
+      '3. 题材毒点核查（重点对照核稿资料中的【常见毒点避坑】与【写作红线】）',
+      '4. 章尾钩子评估：读者读完最后一句后，为什么非点下一章不可？如果不够强，给出 2 个可直接替换的章尾改写。',
+      '5. 给出最终结论：□ 可直接发布　□ 局部微调　□ 需返工重排。',
+      '',
+      '=== 作者核稿资料（含未公开信息，仅审稿使用） ===',
+      pkg.editor,
+      '',
+      '=== 本章待审正文 ===',
+      draft||'[在此粘贴第 '+m.next+' 章正文]'
+    ].join('\n');
+  }
+
+  if(mode==='extract'){
+    const schemaHint=JSON.stringify({
+      facts_close:[{key:'对象·字段',kind:'状态',to:String(Math.max(0,+m.next-1)),reason:'原句依据'}],
+      facts_add:[{from:String(m.next),to:'',kind:'状态',key:'对象·字段',who:m.pov,value:'本章结束后新增或变化的一条事实',src:'第 '+m.next+' 章，场次与短句依据',note:''}],
+      log:{ch:String(m.next),words:String(report?report.words:m.target),who:m.pov,time:'故事日 · 地点',summary:'本章关键选择、代价与结束动作（仅视角可见）',note:'作者私密备忘',actor:m.pov,gain:'本领兑现',used:'H02',consequence:'本章选择如何改变后续局面（仅作者）',mood:'大爆高光',hook:'悬念钩'},
+      growth_add:[{role:m.pov,axis:'能力',topic:'追踪问题',ch:String(m.next),step:'突破',action:'本章怎么做的',result:'可见变化与仍在的代价',src:'第 '+m.next+' 章，具体场次',who:m.pov,future:'下次如何检验',due:''}],
+      clues_update:[{code:'H02',history_append:'第 '+m.next+' 章推进摘要',paid:'',proof:'',effect:'',remind:''}],
+      clues_add:[]
+    },null,2);
+    return [
+      '你是严谨的长篇小说档案管理员。请阅读下方第 '+m.next+' 章定稿，严格提取【已在本章正文真实发生】的状态变化、章节记录、人物成长和伏笔/期待推进。',
+      '',
+      '【抽取铁律】',
+      '1. 只输出一个合法的 JSON 代码块（用 ```json ... ``` 包裹），不要输出任何额外解释。',
+      '2. 绝对忠于正文：没在正文里实际写到的计划、猜测、未来安排不得写入 facts_add 或标为已回收。',
+      '3. 每条变更必须带正文定位/短句依据；若旧状态被本章改写，在 facts_close 中列出旧条目的 key 与 kind（截止章设为 '+(Math.max(0,+m.next-1))+'），在 facts_add 中建新条。',
+      '4. 允许枚举值：',
+      '   - fact.kind: 状态/知情/误信/怀疑/规则/位置/资金/关系/声音',
+      '   - log.gain: 未标记/本领兑现/局部胜利/发现线索/解开问题/付出代价/关系变化/主动选择/休整余韵',
+      '   - log.mood: '+moodLevels.join('/'),
+      '   - log.hook: '+hookTypes.join('/'),
+      '   - growth.axis: 能力/情感/挫折/团队；growth.step: 起点/尝试/受挫/反复/突破/换场验证/兑现',
+      '   - clue.kind: '+clueKinds.join('/'),
+      '5. 无变化的数组留空 []。该 JSON 将直接粘贴进连载工作台“章后增量回填”预览入库。',
+      '',
+      '【JSON 结构模板】',
+      '```json',
+      schemaHint,
+      '```',
+      '',
+      '=== 当前核稿背景（供对照旧 key 与线索编号） ===',
+      pkg.editor,
+      '',
+      '=== 第 '+m.next+' 章定稿正文 ===',
+      draft||'[在此粘贴已定稿的第 '+m.next+' 章正文]'
+    ].join('\n');
+  }
+
+  // mode === 'pitch'
+  return [
+    '你是拥有多部千万级爆款经验的中文网文总编。请基于当前项目定位，为本书做一次【高质量爆款立项与黄金三章压测】。',
+    '',
+    '【当前项目信息】',
+    '书名：'+m.name,
+    '目标平台：'+(m.platform||'通用连载'),
+    '主类型：'+m.main+'　副类型：'+m.sub,
+    '现有卖点：'+(m.pitch||'尚未填写'),
+    '爽感循环：'+(m.payoff||'尚未填写'),
+    '题材约定：'+(m.genreNote||'尚未填写'),
+    '毒点红线：'+(m.taboo||'尚未填写'),
+    gMain?'主类型爆款参考：'+gMain.coreLoop+' ｜ 黄金三章：'+gMain.gold3+' ｜ 毒点：'+gMain.poison:'',
+    gSub?'副类型联动参考：'+gSub.coreLoop+' ｜ 毒点：'+gSub.poison:'',
+    '',
+    '【请输出以下四项可落地方案】',
+    '1. 3 个差异化【书名 + 5 秒一句话卖点 + 150 字平台简介】（必须让读者一眼看懂核心奇观/金手指/关系张力和即时爽感，且不与正文错许）。',
+    '2. 【核心爽感循环设计】：写清“常规困境 → 主角独有解法/信息差 → 阶梯式反应链 → 代价与升级”的 4 步永动机，并给出第一卷（前 30 章）如何换 3 种场景变奏不重复。',
+    '3. 【黄金三章逐章作战图】：第 1 章（首屏 300 字钩子 + 立刻行动）、第 2 章（压力升级 + 规则/底牌显威）、第 3 章（首轮超预期爽爆 + 抛出前 10 章大期待），以及第 10 章首测大高潮落点。',
+    '4. 【A/B 双版首屏试写】（每版 280–350 字，只变开篇切入信息，共享后续剧情），并列出本书最可能翻车的 3 个毒点及前置防火墙。'
+  ].filter(Boolean).join('\n');
+}
+
+// ============================================================
+// 章后 AI JSON 增量解析、校验与批量入库引擎
+// ============================================================
+function extractJsonBlock(raw){
+  const s=String(raw??'').trim();
+  if(!s)throw Error('请先粘贴 AI 抽取的 JSON 内容。');
+  const fenced=s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const body=(fenced?fenced[1]:s).trim();
+  try{return JSON.parse(body);}
+  catch(e){throw Error('JSON 解析失败，请检查括号或引号是否完整：'+e.message);}
+}
+
+function parseDelta(raw,project){
+  const obj=typeof raw==='string'?extractJsonBlock(raw):raw;
+  if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('增量内容必须是 JSON 对象。');
+  const n=+project.meta.next;
+  const ops=[];
+
+  // 1. facts_close
+  if(Array.isArray(obj.facts_close)){
+    for(const item of obj.facts_close){
+      const key=String(item?.key||'').trim(),kind=String(item?.kind||'').trim();
+      const to=String(item?.to??Math.max(0,n-1)).trim();
+      const matchIdx=project.facts.findIndex(f=>f.key===key&&(!kind||f.kind===kind)&&+f.from<n&&(!f.to||+f.to>=n-1));
+      let err='';
+      if(!key)err='缺少 key';
+      else if(matchIdx<0)err='未找到匹配的有效旧事实（可能已截止或名称不同）';
+      else if(!/^(0|[1-9]\d{0,8})$/.test(to)||+to<+project.facts[matchIdx].from)err='截止章不合法或早于生效章';
+      ops.push({
+        id:'op_'+ops.length,kind:'facts_close',ok:!err,err,
+        label:'截止旧事实 · '+key+(kind?'〔'+kind+'〕':'')+' → 至第 '+to+' 章',
+        detail:(matchIdx>=0?'原值：'+project.facts[matchIdx].value:'')+(item?.reason?' ｜ 依据：'+item.reason:''),
+        payload:{matchIdx,key,kind,to}
+      });
+    }
+  }
+
+  // 2. facts_add
+  if(Array.isArray(obj.facts_add)){
+    for(const item of obj.facts_add){
+      const row=make('facts',[
+        item?.from??n,item?.to??'',item?.kind||'状态',item?.key||'',
+        item?.who??project.meta.pov,item?.value||'',item?.src||'第 '+n+' 章',item?.note||''
+      ]);
+      let err='';
+      try{validate('facts',row);}catch(e){err=e.message;}
+      ops.push({
+        id:'op_'+ops.length,kind:'facts_add',ok:!err,err,
+        label:'新增事实 · 〔'+row.kind+'〕'+row.key+'（第 '+row.from+' 章起）',
+        detail:row.value+' ｜ 可用：'+(row.who||'仅作者')+' ｜ 来源：'+row.src,
+        payload:row
+      });
+    }
+  }
+
+  // 3. log (single object or array)
+  const logList=Array.isArray(obj.logs)?obj.logs:(obj.log?[obj.log]:[]);
+  for(const item of logList){
+    if(!item||typeof item!=='object')continue;
+    const row=make('logs',[
+      item.ch??n,item.words??'',item.who??project.meta.pov,item.time??'',
+      item.summary??'',item.note??'',item.actor??'',item.gain||'未标记',
+      item.used??'',item.consequence??'',item.mood||'未标记',item.hook||'未标记'
+    ]);
+    let err='';
+    try{validate('logs',row);}catch(e){err=e.message;}
+    const exists=project.logs.findIndex(l=>l.ch===row.ch);
+    ops.push({
+      id:'op_'+ops.length,kind:'log',ok:!err,err,
+      label:(exists>=0?'覆盖':'新增')+'章节记录 · 第 '+row.ch+' 章（'+(row.words||'未填')+' 字 · '+row.mood+' / '+row.hook+'）',
+      detail:row.summary+(row.consequence?' ｜ 后果：'+row.consequence:''),
+      payload:{row,exists}
+    });
+  }
+
+  // 4. growth_add
+  if(Array.isArray(obj.growth_add)){
+    for(const item of obj.growth_add){
+      const row=make('growth',[
+        item?.role||'',item?.axis||'能力',item?.topic||'',item?.ch??n,
+        item?.step||'尝试',item?.action||'',item?.result||'',item?.src||'第 '+n+' 章',
+        item?.who??project.meta.pov,item?.future||'',item?.due??''
+      ]);
+      let err='';
+      try{validate('growth',row);}catch(e){err=e.message;}
+      const dup=project.growth.some(g=>rowID('growth',g)===rowID('growth',row));
+      if(!err&&dup)err='该人物同问题同章已存在成长记录';
+      ops.push({
+        id:'op_'+ops.length,kind:'growth_add',ok:!err,err,
+        label:'追加人物成长 · '+row.role+' · '+row.axis+' · '+row.topic+'〔'+row.step+'〕',
+        detail:row.action+' → '+row.result,
+        payload:row
+      });
+    }
+  }
+
+  // 5. clues_update
+  if(Array.isArray(obj.clues_update)){
+    for(const item of obj.clues_update){
+      const code=String(item?.code||'').trim();
+      const idx=project.clues.findIndex(c=>c.code===code);
+      let err='',merged=null;
+      if(!code)err='缺少线索编号 code';
+      else if(idx<0)err='未找到线索编号 '+code;
+      else{
+        const old=project.clues[idx];
+        const append=String(item?.history_append||'').trim();
+        merged={
+          ...old,
+          history:append?(old.history?old.history+'；'+append:append):(item?.history!==undefined?String(item.history).trim():old.history),
+          paid:item?.paid?String(item.paid).trim():old.paid,
+          proof:item?.proof?String(item.proof).trim():old.proof,
+          effect:item?.effect?String(item.effect).trim():old.effect,
+          remind:item?.remind?String(item.remind).trim():old.remind,
+          kind:item?.kind?String(item.kind).trim():old.kind
+        };
+        try{validate('clues',merged);}catch(e){err=e.message;}
+      }
+      ops.push({
+        id:'op_'+ops.length,kind:'clues_update',ok:!err,err,
+        label:'更新伏笔/期待 · '+code+(idx>=0?' '+project.clues[idx].name:''),
+        detail:[item?.history_append?'进展：'+item.history_append:'',item?.paid?'回收章：'+item.paid:'',item?.proof?'证据：'+item.proof:'',item?.effect?'后果：'+item.effect:''].filter(Boolean).join(' ｜ ')||'无有效变更字段',
+        payload:{idx,merged}
+      });
+    }
+  }
+
+  // 6. clues_add
+  if(Array.isArray(obj.clues_add)){
+    for(const item of obj.clues_add){
+      const row=make('clues',[
+        item?.code||'',item?.name||'',item?.plant??n,item?.lo??n,item?.hi??(n+10),item?.remind??'',
+        item?.visible||'',item?.use||'',item?.history||'',item?.paid??'',item?.proof||'',item?.effect||'',item?.kind||'伏笔线索'
+      ]);
+      let err='';
+      try{validate('clues',row);}catch(e){err=e.message;}
+      if(!err&&project.clues.some(c=>c.code===row.code))err='线索编号 '+row.code+' 已存在';
+      ops.push({
+        id:'op_'+ops.length,kind:'clues_add',ok:!err,err,
+        label:'新增伏笔/期待 · '+row.code+' 〔'+row.kind+'〕'+row.name,
+        detail:row.visible+' → '+row.use,
+        payload:row
+      });
+    }
+  }
+
+  if(!ops.length)throw Error('JSON 中没有可识别的变更条目（支持 facts_close / facts_add / log / growth_add / clues_update / clues_add）。');
+  return ops;
+}
+
+function applyDelta(project,ops,opts={}){
+  const selectedIds=opts.selectedIds?new Set(opts.selectedIds):null;
+  const clone=parseProject(JSON.stringify(project));
+  let applied=0;
+  for(const op of ops){
+    if(selectedIds&&!selectedIds.has(op.id))continue;
+    if(!op.ok)throw Error('所选条目包含校验错误：'+op.label+'（'+op.err+'）');
+    if(op.kind==='facts_close'){
+      clone.facts[op.payload.matchIdx].to=op.payload.to;
+      applied++;
+    }else if(op.kind==='facts_add'){
+      clone.facts.push(op.payload);
+      applied++;
+    }else if(op.kind==='log'){
+      const i=clone.logs.findIndex(l=>l.ch===op.payload.row.ch);
+      if(i>=0)clone.logs[i]=op.payload.row;
+      else clone.logs.push(op.payload.row);
+      applied++;
+    }else if(op.kind==='growth_add'){
+      clone.growth.push(op.payload);
+      applied++;
+    }else if(op.kind==='clues_update'){
+      clone.clues[op.payload.idx]=op.payload.merged;
+      applied++;
+    }else if(op.kind==='clues_add'){
+      clone.clues.push(op.payload);
+      applied++;
+    }
+  }
+  if(!applied)throw Error('请至少勾选一条有效变更再执行入库。');
+  if(opts.advance){
+    clone.meta.next=String(+clone.meta.next+1);
+    clone.meta.task='';
+    clone.meta.keys='';
+  }
+  // 原子校验整份新项目
+  const verified=parseProject(JSON.stringify(clone));
+  return {project:verified,applied,warnings:analyze(verified).err};
+}
+
+if(typeof module!=='undefined'&&module.exports){
+  module.exports={
+    esc,platforms,platformNames,moodLevels,moodScore,hookTypes,clueKinds,
+    genres,openingPlan,names,schema,menus,make,blank,demo,extraDemo,race,blockbuster,sampleAiDraft,
+    growthID,rowID,growthAt,arcTitle,arcText,arcDue,dueList,archiveInfo,compact,
+    genreCard,genrePlan,paceData,milestoneData,countKeys,countLabels,yesCompare,
+    checkTrial,ratio,rates,fmtPct,trialSummary,sampleText,tokens,permitted,
+    reviewWindow,trailDetails,validate,parseProject,state,analyze,packets,
+    lintDraft,promptModes,buildPrompt,extractJsonBlock,parseDelta,applyDelta
+  };
+}
+const $=id=>document.getElementById(id);
 let p,tab='meta',idx=-1,dirty=false,local=false,changed=false,query='',timer;
+let promptMode='write',draftText='',deltaRaw='',deltaOps=null,deltaAdvance=true;
 const storeKey='longFiction.workbench.202612.v1:'+location.pathname;
 try{const saved=localStorage.getItem(storeKey);if(saved){p=parseProject(saved);local=true;changed=true}}catch{}
 if(!p)p=demo();
-const notify=msg=>{clearTimeout(timer);$('toast').textContent=msg;timer=setTimeout(()=>$('toast').textContent='',4000)};
-function refreshPersistenceLabel(){$('status').textContent=dirty?'有未保存的表单内容':(changed?(local?'已保留在此浏览器，请定期导出 JSON':'当前仅在内存中，请导出 JSON 备份'):(p.meta.name==='下雨要两个人 · 示例'?'示例档案 · 可直接体验或新建项目':'请保留导出的文件，换设备可导入'))}
-function persist(){dirty=false;changed=true;try{localStorage.setItem(storeKey,JSON.stringify(p));local=true}catch{local=false}refreshPersistenceLabel()}
-function field(t,r,[k,title,type,required]){
-const id='f_'+k,v=r[k]??'',label='<span>'+title+(required?' *':'')+'</span>';
-const tag=type==='area'?'<textarea rows="3" id="'+id+'">'+esc(v)+'</textarea>':Array.isArray(type)?'<select id="'+id+'">'+type.map(o=>'<option '+(v===o?'selected':'')+'>'+o+'</option>').join('')+'</select>':'<input id="'+id+'" '+(type==='num'?'inputmode="numeric" ':'')+'value="'+esc(v)+'">';
-return '<label class="'+(type==='area'||(t!=='meta'&&['key','who','time','name'].includes(k))?'full':'')+'">'+label+tag+'</label>'}
-function form(t){
-const item=t==='meta'?p.meta:p[t][idx]||{};
-return '<section id="edit"><h3>'+(t==='meta'?'准备下一章':(idx<0?'新增':'编辑')+'记录')+'</h3><div class="grid">'+schema[t].map(f=>field(t,item,f)).join('')+'</div><div class="actions"><button class="primary" data-action="commit">保存'+(t==='meta'?'项目设置':'记录')+'</button>'+(t!=='meta'&&idx>=0?'<button data-action="cancel">取消编辑</button><button class="warn" data-action="del">删除此条</button>':'')+'<small>* 必填</small></div></section>'}
+const notify=msg=>{clearTimeout(timer);$('toast').textContent=msg;timer=setTimeout(()=>$('toast').textContent='',4200)};
+
+function refreshPersistenceLabel(){
+  $('status').textContent=dirty?'有未保存的表单内容':(changed?(local?'已保留在此浏览器，请定期导出 JSON':'当前仅在内存中，请导出 JSON 备份'):(p.meta.name==='下雨要两个人 · 示例'?'示例档案 · 可直接体验或切换「爆款示例」':'请保留导出的文件，换设备可导入'));
+}
+function persist(){
+  dirty=false;changed=true;
+  try{localStorage.setItem(storeKey,JSON.stringify(p));local=true}catch{local=false}
+  refreshPersistenceLabel();
+}
 function bullets(items){return items.length?'<ul>'+items.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'<p class="hint">当前没有记录需要处理。</p>'}
+
+function genrePreview(){
+  const f=$('genres');if(!f)return;
+  let x=$('f_main')?.value||p.meta.main,y=$('f_sub')?.value||p.meta.sub;
+  const list=[x,y].map(name=>genres.find(g=>g.name===name));
+  f.innerHTML=(x===y&&list[0]?'<p class="notice">主、副类型重复，请换一个或不搭配。</p>':'')+
+    list.map((g,i)=>!g?'':'<article><h3>'+(i?'副类':'主类')+' · '+esc(g.name)+'</h3>'+
+      '<p>'+esc(g.goal)+'</p>'+
+      '<p><b>爽感循环</b>　'+esc(g.coreLoop)+'</p>'+
+      '<p><b>能力</b>　'+esc(g.skill)+'　｜　<b>情感</b>　'+esc(g.emotion)+'</p>'+
+      '<details><summary>黄金三章爆款打法与首屏试排</summary>'+
+        '<p><b>黄金三章</b>　'+esc(g.gold3)+'</p>'+
+        '<p>'+openingPlan.get(g.name).map((v,n)=>['首屏　','回报　','再追　'][n]+esc(v)).join('<br>')+'</p>'+
+      '</details>'+
+      '<details><summary>毒点避坑与试写回查项</summary>'+
+        '<p class="warn"><b>常见毒点</b>　'+esc(g.poison)+'</p>'+
+        '<p>'+esc(g.hook)+'。</p>'+
+        '<p>'+esc(g.loss)+'。'+esc(g.end)+'。</p>'+
+        '<p><b>回查</b>　'+esc(g.check)+'</p>'+
+      '</details></article>').join('')+
+    '<p class="hint">可选单类型，也可让副类型改变主角获胜要付的代价。爽感循环、黄金三章与毒点提示仅进入作者核稿与规划/审稿指令。</p>';
+}
+
+function paceBox(p,a){
+  const d=paceData(p,a),fmt=x=>x.toLocaleString('zh-CN');
+  let t='按每章 '+fmt(+p.meta.target)+' 字，约需 '+fmt(d.plan)+' 章。若每卷 30 章，每三卷一个阶段，约 '+fmt(Math.ceil(d.plan/30))+' 卷、'+fmt(Math.ceil(d.plan/90))+' 个阶段。';
+  let s='已登记字数的章节 '+fmt(d.recorded)+' / '+fmt(a.n-1)+'。';
+  if(d.avg){
+    s+='样本章均 '+fmt(Math.round(d.avg))+' 字。按这个均值写满计划章数，约 '+fmt(d.projected)+' 字。';
+    if(d.projected<+p.meta.goal&&a.words<+p.meta.goal)s+='预计少 '+fmt(+p.meta.goal-d.projected)+' 字，维持章均需约 '+fmt(d.need)+' 章。';
+  }
+  if(!d.complete)s+='早期章节有缺项，估算仅供参考。';
+  else if(d.recorded)s+=a.words>=+p.meta.goal?'已达到目标字数。':'按当前均值还需约 '+fmt(Math.max(0,d.need-d.recorded))+' 章。';
+  return '<section><h3>篇幅估算</h3><p>'+t+'</p><p class="'+(d.avg&&d.projected<+p.meta.goal?'notice':'hint')+'">'+s+'</p><button data-tab="volumes">卷末交接</button></section>';
+}
+
+function milestoneBox(p,a){
+  const ms=milestoneData(p,a),fmt=x=>x.toLocaleString('zh-CN');
+  const cards=ms.items.map(item=>{
+    const isNext=ms.nextMark&&ms.nextMark.id===item.id;
+    const cls=item.reached?'done':isNext?'next':'';
+    const badge=item.reached?'已跨过':isNext?'下一生死卡点':'待推进';
+    const dist=item.reached?'已完成第 '+item.chs+' 章 / '+fmt(item.words)+' 字门槛':'距此卡点约 '+item.chLeft+' 章 / '+fmt(item.wordLeft)+' 字';
+    return '<div class="ms-item '+cls+'"><div class="row split"><strong>'+esc(item.label)+'</strong><span class="tag '+(item.reached?'good':isNext?'hot':'')+'">'+badge+'</span></div><p class="hint">'+esc(dist)+'</p><p>'+esc(item.goal)+'</p></div>';
+  }).join('');
+  return '<section><div class="row split"><h3>商业连载生死卡点</h3><span class="tag">'+esc(ms.platform)+'</span></div><p class="hint">'+esc(ms.note)+'</p><div class="milestones">'+cards+'</div></section>';
+}
+
+function growthBoard(a){
+  const people=new Map();
+  for(const g of a.lines){if(!people.has(g.role))people.set(g.role,[]);people.get(g.role).push(g)}
+  return '<section><div class="row split"><h3>第 '+a.n+' 章之前 · 人物近况</h3><span class="tag">'+people.size+' 人或团队 · '+a.lines.length+' 条变化线</span></div><div class="grid">'+[...people].map(([role,rows])=>'<div class="box"><strong>'+esc(role)+'</strong>'+rows.map(g=>'<p class="hint">'+esc(g.axis+' · '+g.topic+' ｜ '+g.ch+' 章 · '+g.step)+'</p><p>'+esc(g.result)+'</p>'+(arcDue(g,a.n)?'<span class="tag hot">该检验了</span>':'')).join('')+'<button data-character="'+esc(role)+'">查看此人历程</button></div>').join('')+'</div><small>这里展示各条线的最新记录。下方可查历史、追加变化。</small></section>';
+}
+
+function growthRow(r,currentLines){
+  const n=+p.meta.next,latest=currentLines.has(r);
+  const hot=latest&&arcDue(r,n);
+  return {
+    heading:arcTitle(r),
+    tag:'第 '+r.ch+' 章 · '+r.step+' · '+(+r.ch>=n?'尚未到达':latest?hot?'需检验':'当前':'历史'),
+    hot,txt:r.action+'\n→ '+r.result,
+    more:r.src+' · 可用 '+(r.who||'仅作者')+(r.future?' · 作者计划 '+r.future:'')+(r.due?' · 第 '+r.due+' 章检验':'')
+  };
+}
+
+function moodChartSvg(rows){
+  const pts=rows.map(l=>({ch:l.ch,mood:l.mood||'未标记',hook:l.hook||'未标记',val:moodScore[l.mood||'未标记']})).filter(x=>x.val!==null);
+  if(!pts.length)return '<p class="hint">在下方登记章节的「情绪张力位」与「章尾钩子」后，此处将自动绘制近十章追读情绪心电图。</p>';
+  const W=560,H=140,padL=68,padR=24,padT=18,padB=28;
+  const xAt=i=>pts.length===1?(padL+W-padR)/2:padL+(W-padL-padR)*(i/(pts.length-1));
+  const yAt=v=>padT+(H-padT-padB)*(1-(v-1)/5);
+  const grid=[
+    [6,'大爆高光'],[5,'小爽兑现'],[4,'悬念拉满'],[3,'稳步推进'],[2,'余韵换气'],[1,'蓄力压抑']
+  ].map(([v,lbl])=>'<line x1="'+padL+'" y1="'+yAt(v)+'" x2="'+(W-padR)+'" y2="'+yAt(v)+'" stroke="#e1e8e2" stroke-dasharray="3,3"/><text x="'+(padL-6)+'" y="'+(yAt(v)+4)+'" text-anchor="end" font-size="11" fill="#546d66">'+lbl+'</text>').join('');
+  const poly=pts.map((pt,i)=>xAt(i).toFixed(1)+','+yAt(pt.val).toFixed(1)).join(' ');
+  const dots=pts.map((pt,i)=>{
+    const cx=xAt(i).toFixed(1),cy=yAt(pt.val).toFixed(1);
+    const fill=pt.val>=5?'#af5937':pt.val===1?'#4d6b7a':'#1b554a';
+    return '<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="'+fill+'" stroke="#fffefa" stroke-width="2"><title>第 '+esc(pt.ch)+' 章 · '+esc(pt.mood)+' / '+esc(pt.hook)+'</title></circle>'+
+      '<text x="'+cx+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#31524a">第'+esc(pt.ch)+'章</text>';
+  }).join('');
+  return '<div class="chart"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="近十章情绪张力波形图">'+grid+
+    (pts.length>1?'<polyline fill="none" stroke="#1b554a" stroke-width="2.5" points="'+poly+'"/>':'')+dots+'</svg>'+
+    '<p class="hint">理想爆款波形为“有呼吸的锯齿波”：蓄力压抑（低谷）→ 悬念拉满 → 小爽/大爆高光（峰值）→ 余韵换气。避免长平直线或连续三章纯压抑。</p></div>';
+}
+
+function reviewBox(project){
+  const {n,from,notes,rows}=reviewWindow(project);
+  if(n===1)return '<section><h3>从第一章开始记录</h3><p>每章记清决定者、回报、情绪张力位与章尾钩子。积累后在这里自动生成近十章追读情绪心电图与节奏预警。</p></section>';
+  const lines=rows.map(l=>'<tr><td>'+esc(l.ch)+'</td><td>'+esc(l.actor||'—')+'</td><td>'+esc(l.gain||'—')+'</td><td>'+esc(l.mood&&l.mood!=='未标记'?l.mood:'—')+'</td><td>'+esc(l.hook&&l.hook!=='未标记'?l.hook:'—')+'</td><td>'+esc(l.used||'—')+'</td><td>'+esc(l.consequence||'—')+'</td></tr>');
+  return '<section><h3>最近十章的追读节奏与情绪波形</h3><p class="hint">第 '+from+'–'+(n-1)+' 章，已登记 '+rows.length+' / '+(n-from)+' 章。自动检测连续三章同回报、同决定者、同章尾钩、连续憋屈压抑、连续平淡无钩及连续大爆过载。</p>'+
+    moodChartSvg(rows)+
+    (lines.length?'<div style="overflow:auto"><table class="checks"><thead><tr><th>章</th><th>决定者</th><th>回报</th><th>情绪位</th><th>章尾钩</th><th>线索/期待</th><th>后果</th></tr></thead><tbody>'+lines.join('')+'</tbody></table></div>':'')+
+    (notes.length?'<div class="notice">'+bullets(notes)+'</div>':'<p class="okbox">近十章节奏与线索引用未触发连续重复或劝退预警。</p>')+'</section>';
+}
+
+function saveTrialText(t,g){
+  const body=sampleText(t,g);
+  const blob=new Blob(['\uFEFF'+body],{type:'text/plain;charset=utf-8'});
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);
+  link.download='试读稿-'+Date.now()+'.txt';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  notify('已请求下载 '+g.toUpperCase()+' 稿，请在自己的记录中标明版本。');
+}
+
+function trialBox(){
+  return '<section><h3>对照一处修改</h3><p>保留一份原稿，只改书名、简介、首屏或某一场戏。把共同文字分在改动前后。保存后可分别下载纯文本给试读者。下载内容只有共用前文、所选版本和共用后文。</p><p class="hint">两组分别跟踪同来源、同观察时长、已能读到相同章节的人。只计按顺序到达的去重人数。未知留空，零人填 0。单组也能用。不要填读者身份信息。记录仅保存在项目中，不进入写作资料。</p><details><summary>看一个反例 · 以下为虚构演算</summary>'+
+    trialSummary({basis:yesCompare,aseen:'100',astart:'60',athree:'48',aten:'36',bseen:'100',bstart:'80',bthree:'40',bten:'28'})+
+    '<p>两批各 100 人。B 多 20 人开读，到第十章反而少 8 人。复读 B 的简介，先查它有没有许下正文未提供的体验。</p></details></section>';
+}
+
+function field(t,r,[k,title,type,required]){
+  const id='f_'+k,v=r[k]??'',label='<span>'+title+(required?' *':'')+'</span>';
+  const tag=type==='area'?'<textarea rows="3" id="'+id+'">'+esc(v)+'</textarea>':Array.isArray(type)?'<select id="'+id+'">'+type.map(o=>'<option '+(v===o?'selected':'')+'>'+esc(o)+'</option>').join('')+'</select>':'<input id="'+id+'" '+(type==='num'?'inputmode="numeric" ':'')+'value="'+esc(v)+'">';
+  return '<label class="'+(type==='area'||(t!=='meta'&&['key','who','time','name'].includes(k))?'full':'')+'">'+label+tag+'</label>';
+}
+
+function form(t){
+  const item=t==='meta'?p.meta:p[t][idx]||{};
+  return '<section id="edit"><h3>'+(t==='meta'?'准备下一章（含爆款定位）':(idx<0?'新增':'编辑')+'记录')+'</h3><div class="grid">'+schema[t].map(f=>field(t,item,f)).join('')+'</div><div class="actions"><button class="primary" data-action="commit">保存'+(t==='meta'?'项目设置':'记录')+'</button>'+(t!=='meta'&&idx>=0?'<button data-action="cancel">取消编辑</button><button class="warn" data-action="del">删除此条</button>':'')+'<small>* 必填</small></div></section>';
+}
+
 function home(){
-const a=analyze(p),m=p.meta,num=x=>x.toLocaleString('zh-CN'),paid=p.clues.filter(c=>state(c,a.n)==='已回收').length;
-return '<div class="stats">'+[['待写章号',a.n],['已登记字数',a.words],['已收 / 总线索',paid+' / '+p.clues.length],['待看提醒',a.due.length+a.err.length+dueList(a).length]].map(([k,v])=>'<div>'+k+'<b>'+num(v)+'</b></div>').join('')+'</div><div class="meter"><div style="width:'+Math.min(100,a.words*100/+m.goal)+'%"></div></div><p class="hint">目标 '+num(+m.goal)+' 字。仅累计待写章以前、已填字数的章节记录。留空与未登记的章节不计入。'+(m.name==='下雨要两个人 · 示例'?' 当前示例只演示几条记录，没有填入实际书稿字数。':'')+'</p><div class="pair">'+form('meta')+'<div><section><h3>本章需处理</h3>'+bullets([...a.due,...a.err,...dueList(a)])+'<div class="actions end"><button data-tab="clues">查伏笔</button><button data-tab="growth">查成长</button><button data-tab="trials">做试读</button><button class="primary" data-tab="packet">生成资料 →</button></div></section>'+paceBox(p,a)+'<section><h3>本书的题材组合</h3><div id="genres"></div></section><section><h3>每一章的用法</h3><ol><li>写之前填待写章号和视角，写清本章能推进到哪里。保存设置。</li><li>在事实页记录有效状态，在章节页记近期选择与代价。保留原文位置。</li><li>查伏笔窗口后生成资料。正文用左栏，审稿用右栏。检查筛选结果再复制。</li><li>定稿后登记章摘与变化，回填线索实际结果，将待写章手动加一，保存并备份。</li></ol><p class="hint">记录按章末快照计算。第 0 章可用于开书前已知事实。改章号或视角时，原样未改的任务和筛选词自动清空。换视角还会清空未改的声音限制。写作前重新核实。</p></section></div></div>'}
-const help={trials:'先保存样稿，再下载单版 TXT。可暂时留空统计字段。点“查看或编辑”补录结果，原稿和反馈会随项目 JSON 备份。',growth:'每条线固定人物、方向、追踪问题，按发生章追加。建议用“追加变化”带入同一问题。开书前填 0。只用已发生的事实，未来安排放在下次检验。填写检验章号后，到期会提醒，直到同一条线出现更新。',volumes:'每卷一条，填写已完成的最后一章。用名字、物件、伏笔编号标检索词。生成资料会取最近卷和项目筛选词命中的旧卷，全部只进作者区。',facts:'一条只记一个字段。开书前的设定填生效章 0。旧状态持续到第 7 章，第 8 章改变，就把旧条截止章设为 7，另建一条从 8 生效。可用视角写“许禾、邵麦”，或“全员”“读者”。空白仅供作者，来源文字也会提供给相应视角。',logs:'每章一条，记录到章末。视角名须与项目设置相同，多个名字用顿号分隔。多视角章节只填共同亲历的部分，独有信息另存为事实。未写完的章纲放在作者备忘。后四项可选，仅供作者回查。用准确编号如 F02 关联伏笔，并到伏笔页补齐结清证明。',clues:'首次出现前可先登记计划，在证据处标出“拟写”。写完后换成正文位置。实际章号、回收动作和后果三项齐全，且该章已在待写章之前，才计已回收。提醒章到后会持续提醒，可更新到下一次。'};
+  const a=analyze(p),m=p.meta,num=x=>x.toLocaleString('zh-CN'),paid=p.clues.filter(c=>state(c,a.n)==='已回收').length;
+  const alerts=[...a.due,...a.err,...dueList(a),...reviewWindow(p).notes];
+  return '<div class="stats">'+
+    [['待写章号',a.n],['已登记字数',a.words],['已兑 / 总期待线索',paid+' / '+p.clues.length],['待看提醒',alerts.length]].map(([k,v])=>'<div>'+k+'<b>'+num(v)+'</b></div>').join('')+
+    '</div><div class="meter"><div style="width:'+Math.min(100,a.words*100/+m.goal)+'%"></div></div>'+
+    '<p class="hint">目标 '+num(+m.goal)+' 字。仅累计待写章以前、已填字数的章节记录。留空与未登记的章节不计入。'+(m.name==='下雨要两个人 · 示例'?' 当前示例只演示几条记录，没有填入实际书稿字数；点击顶部「爆款示例」可查看带完整十章情绪波形与期待账本的《赊账典当行》。':'')+'</p>'+
+    '<div class="pair">'+form('meta')+'<div>'+
+      '<section><h3>本章需处理</h3>'+bullets(alerts)+
+        '<div class="actions end"><button data-tab="clues">查伏笔与期待</button><button data-tab="growth">查成长</button><button data-tab="draft">正文体检</button><button class="primary" data-tab="packet">AI 协作与资料 →</button></div>'+
+      '</section>'+
+      milestoneBox(p,a)+
+      paceBox(p,a)+
+      '<section><h3>本书的题材组合与爆款打法</h3><div id="genres"></div></section>'+
+      '<section><h3>高质量爆款 AI 六步闭环</h3><ol><li><b>立项与定边界</b>：填好主副题材、一句话卖点、核心爽感循环、毒点红线与本章推进边界并保存。</li><li><b>出爆款节拍</b>：去「AI 协作与资料」复制「1 · 本章爆款节拍」指令（防剧透），先审抑扬曲线和章尾钩。</li><li><b>限知执笔</b>：复制「2 · 限知正文执笔」交给大模型写稿，严格守住视角边界与去 AI 味红线。</li><li><b>本地离线体检</b>：把初稿贴进「正文体检」页，秒扫 AI 腔、段落墙、对话比、视角越界词与首尾钩子。</li><li><b>精修与双审</b>：用「3 · 去 AI 味爆款精修」与「4 · 连续性+毒点双审」迭代至高分定稿。</li><li><b>自动建档推进</b>：用「5 · 章后 JSON 档案抽取」把定稿变化转成 JSON，在工作台勾选审核一键入库并自动进入下一章！</li></ol></section>'+
+    '</div></div>';
+}
+
+const help={
+  trials:'先保存样稿，再下载单版 TXT。可暂时留空统计字段。点“查看或编辑”补录结果，原稿和反馈会随项目 JSON 备份。',
+  growth:'每条线固定人物、方向、追踪问题，按发生章追加。建议用“追加变化”带入同一问题。开书前填 0。只用已发生的事实，未来安排放在下次检验。填写检验章号后，到期会提醒，直到同一条线出现更新。',
+  volumes:'每卷一条，填写已完成的最后一章。用名字、物件、伏笔编号标检索词。生成资料会取最近卷和项目筛选词命中的旧卷，全部只进作者区。',
+  facts:'一条只记一个字段。开书前的设定填生效章 0。旧状态持续到第 7 章，第 8 章改变，就把旧条截止章设为 7，另建一条从 8 生效。可用视角写“许禾、邵麦”，或“全员”“读者”。空白仅供作者。',
+  logs:'每章一条，记录到章末。填写「情绪张力位」与「章尾钩子」即可自动绘制近十章情绪心电图并检测憋屈/平淡/疲劳风险。也可以通过「AI 协作与资料」页的章后 JSON 抽取功能自动回填。',
+  clues:'同时管理推理伏笔与爆款情绪期待（类型可选：伏笔线索 / 情绪期待 / 悬念谜团 / 关系承诺 / 规则限制）。实际章号、回收动作和后果三项齐全，且该章已在待写章之前，才计已回收。'
+};
+
 let shownRows=60;
 function list(t){
-const trail=t==='clues'?reviewWindow(p).trail:null;
-const currentLines=t==='growth'?new Set(growthAt(p,+p.meta.next)):null;
-const data=p[t].map((r,i)=>({r,i})).filter(({r})=>!query||Object.values(r).join(' ').toLowerCase().includes(query.toLowerCase()));
-data.sort((a,b)=>t==='trials'?b.i-a.i:t==='clues'?+a.r.lo-+b.r.lo:t==='facts'?+b.r.from-+a.r.from:+b.r.ch-+a.r.ch);
-$('list').innerHTML='<p class="hint">匹配 '+data.length+' / '+p[t].length+' 条</p>'+data.slice(0,shownRows).map(({r,i})=>{
-let heading,tag,txt,more,hot=false;
-if(t==='trials'){heading=r.name;tag=r.change+' · '+r.verdict;txt=[r.prediction,r.source].filter(Boolean).join('\n');more=[r.facts,r.next].filter(Boolean).join('\n')}
-if(t==='facts'){heading=r.key;tag=r.kind+' · '+r.from+' 章起'+(r.to?'，至 '+r.to+' 章':'');txt=r.value;more='可用 '+(r.who||'仅作者')+' · '+r.src+(r.note?' · 作者注 '+r.note:'')}
-if(t==='growth')({heading,tag,txt,more,hot}=growthRow(r,currentLines));
-if(t==='volumes'){heading=r.name;tag='至第 '+r.ch+' 章'+(+r.ch>=+p.meta.next?' · 尚未到达':'');txt=r.closed+'\n未结　'+r.pending;more=[r.tags,r.src,r.future].filter(Boolean).join(' · ')}
-if(t==='logs'){heading='第 '+r.ch+' 章 · '+r.time;tag=r.words?r.words+' 字':'未填字数';txt=[r.summary,r.actor,r.gain==='未标记'?'':r.gain,r.used,r.consequence].filter(Boolean).join(' · ');more='可用 '+(r.who||'仅作者')+(r.note?' · '+r.note:'')}
-if(t==='clues'){heading=r.code+' · '+r.name;tag=state(r,+p.meta.next);hot=!['已回收','待埋','跟进中'].includes(tag);txt='首埋 '+r.plant+' · 计划 '+r.lo+'–'+r.hi+' 章'+(r.remind?' · 提醒 '+r.remind:'')+'\n'+r.visible+'\n→ '+r.use;more=[r.history,r.paid?'实际第 '+r.paid+' 章':'',r.proof,r.effect].filter(Boolean).join(' · ')}
-return '<article><div class="row"><strong>'+esc(heading)+'</strong><span class="tag '+(hot?'hot':'')+'">'+esc(tag)+'</span></div><p>'+esc(txt)+'</p><p class="hint">'+esc(more)+'</p>'+(trail?trailDetails(r,trail):'')+(t==='trials'?trialSummary(r)+['a','b'].map(g=>(g==='a'?r.first:r.second)?'<button class="mini" data-sample="'+i+'" data-group="'+g+'">下载 '+g.toUpperCase()+' 稿</button>':'').join(''):'')+'<button class="mini" data-edit="'+i+'">查看或编辑</button>'+(t==='growth'?'<button class="mini" data-follow="'+i+'">追加变化</button>':'')+'</article>'
-}).join('')+(data.length>shownRows?'<button data-action="more">再看 60 条 · 剩余 '+(data.length-shownRows)+'</button>':'')}
-function packet(){
-const {writer,editor}=packets(p);
-return '<div class="notice">仅左侧写作资料按视角筛选。右侧作者资料含剧透。项目中手填的本章任务、声音限制和可见来源会原样进入左侧，请先逐项核实。更换章节或视角请返回“本书与进度”。</div><div class="pair">'+[['writer','写作资料 · '+p.meta.pov,writer],['editor','作者核稿 · 含未公开信息',editor]].map(([key,title,s])=>'<section><h3>'+esc(title)+'</h3><p class="hint">第 '+esc(p.meta.next)+' 章　/　约 '+s.length+' 字符</p><textarea class="packet" id="'+key+'" readonly>'+esc(s)+'</textarea><div class="actions"><button class="primary" data-copy="'+key+'">复制本栏</button><button data-export="'+key+'">下载本栏 TXT</button></div></section>').join('')+'</div>'}
-function show(){
-$('title').textContent=p.meta.name+'　/　第 '+p.meta.next+' 章';refreshPersistenceLabel();
-$('nav').innerHTML=Object.entries(menus).map(([t,label])=>'<button data-tab="'+t+'" class="'+(tab===t?'selected':'')+'">'+label+'</button>').join('');
-if(tab==='meta'){$('view').innerHTML=home();genrePreview()}else if(tab==='packet')$('view').innerHTML=packet();else{
-$('view').innerHTML=(tab==='growth'?growthBoard(analyze(p)):'')+(tab==='logs'?reviewBox(p):tab==='trials'?trialBox():'')+'<p class="help">'+help[tab]+'</p><div class="twin">'+form(tab)+'<div><input type="search" placeholder="搜索本页记录" id="match" value="'+esc(query)+'"><div id="list" class="list"></div></div></div>';list(tab)}
+  const trail=t==='clues'?reviewWindow(p).trail:null;
+  const currentLines=t==='growth'?new Set(growthAt(p,+p.meta.next)):null;
+  const data=p[t].map((r,i)=>({r,i})).filter(({r})=>!query||Object.values(r).join(' ').toLowerCase().includes(query.toLowerCase()));
+  data.sort((a,b)=>t==='trials'?b.i-a.i:t==='clues'?+a.r.lo-+b.r.lo:t==='facts'?+b.r.from-+a.r.from:+b.r.ch-+a.r.ch);
+  $('list').innerHTML='<p class="hint">匹配 '+data.length+' / '+p[t].length+' 条</p>'+data.slice(0,shownRows).map(({r,i})=>{
+    let heading,tag,txt,more,hot=false;
+    if(t==='trials'){heading=r.name;tag=r.change+' · '+r.verdict;txt=[r.prediction,r.source].filter(Boolean).join('\n');more=[r.facts,r.next].filter(Boolean).join('\n')}
+    if(t==='facts'){heading=r.key;tag=r.kind+' · '+r.from+' 章起'+(r.to?'，至 '+r.to+' 章':'');txt=r.value;more='可用 '+(r.who||'仅作者')+' · '+r.src+(r.note?' · 作者注 '+r.note:'')}
+    if(t==='growth')({heading,tag,txt,more,hot}=growthRow(r,currentLines));
+    if(t==='volumes'){heading=r.name;tag='至第 '+r.ch+' 章'+(+r.ch>=+p.meta.next?' · 尚未到达':'');txt=r.closed+'\n未结　'+r.pending;more=[r.tags,r.src,r.future].filter(Boolean).join(' · ')}
+    if(t==='logs'){
+      heading='第 '+r.ch+' 章 · '+r.time;
+      tag=(r.words?r.words+' 字':'未填字数')+(r.mood&&r.mood!=='未标记'?' · '+r.mood:'');
+      txt=[r.summary,r.actor,r.gain==='未标记'?'':r.gain,r.hook&&r.hook!=='未标记'?'钩子:'+r.hook:'',r.used,r.consequence].filter(Boolean).join(' · ');
+      more='可用 '+(r.who||'仅作者')+(r.note?' · '+r.note:'');
+    }
+    if(t==='clues'){
+      heading=r.code+' · 〔'+(r.kind||'伏笔线索')+'〕'+r.name;
+      tag=state(r,+p.meta.next);
+      hot=!['已回收','待埋','跟进中'].includes(tag);
+      txt='首埋 '+r.plant+' · 计划 '+r.lo+'–'+r.hi+' 章'+(r.remind?' · 提醒 '+r.remind:'')+'\n'+r.visible+'\n→ '+r.use;
+      more=[r.history,r.paid?'实际第 '+r.paid+' 章':'',r.proof,r.effect].filter(Boolean).join(' · ');
+    }
+    return '<article><div class="row"><strong>'+esc(heading)+'</strong><span class="tag '+(hot?'hot':'')+'">'+esc(tag)+'</span></div><p>'+esc(txt)+'</p><p class="hint">'+esc(more)+'</p>'+(trail?trailDetails(r,trail):'')+(t==='trials'?trialSummary(r)+['a','b'].map(g=>(g==='a'?r.first:r.second)?'<button class="mini" data-sample="'+i+'" data-group="'+g+'">下载 '+g.toUpperCase()+' 稿</button>':'').join(''):'')+'<button class="mini" data-edit="'+i+'">查看或编辑</button>'+(t==='growth'?'<button class="mini" data-follow="'+i+'">追加变化</button>':'')+'</article>';
+  }).join('')+(data.length>shownRows?'<button data-action="more">再看 60 条 · 剩余 '+(data.length-shownRows)+'</button>':'');
 }
+
+function deltaPreviewHtml(){
+  if(!deltaOps)return '';
+  const okCount=deltaOps.filter(o=>o.ok).length;
+  return '<div class="box"><div class="row split"><strong>解析预览：共 '+deltaOps.length+' 条变更（通过校验 '+okCount+' 条）</strong><span class="hint">请逐条核对后再勾选入库</span></div>'+
+    deltaOps.map(op=>'<div class="op-row '+(op.ok?'':'err')+'"><input type="checkbox" data-op="'+esc(op.id)+'" '+(op.ok?'checked':'disabled')+'><div><div class="row"><strong>'+esc(op.label)+'</strong><span class="tag '+(op.ok?'good':'bad')+'">'+(op.ok?'校验通过':'错误：'+esc(op.err))+'</span></div><p class="hint">'+esc(op.detail)+'</p></div></div>').join('')+
+    '<div class="actions end"><label class="inline-check"><input type="checkbox" id="deltaAdvance" '+(deltaAdvance?'checked':'')+'>入库后自动推进到第 '+(+p.meta.next+1)+' 章（清空旧任务与筛选词）</label>'+
+    '<button class="primary" data-action="applyDelta">确认入库已选变更</button><button data-action="clearDelta">清空预览</button></div></div>';
+}
+
+function packet(){
+  const {writer,editor}=packets(p);
+  const curMode=promptModes.find(m=>m.id===promptMode)||promptModes[1];
+  const promptText=buildPrompt(p,curMode.id,{draft:draftText});
+  return '<section><div class="row split"><h3>AI 六步爆款协作指令工厂</h3><span class="tag '+(curMode.safe?'good':'hot')+'">'+(curMode.safe?'防剧透安全 · 可直接发正文助手':'含作者核稿信息 · 仅审稿/归档/规划')+'</span></div>'+
+    '<p class="hint">'+esc(curMode.desc)+(draftText?' ｜ 已自动挂载「正文体检」中的当前草稿（约 '+draftText.length+' 字）':' ｜ 如需精修、双审或章后抽取，可先在「正文体检」粘贴本章正文')+'</p>'+
+    '<div class="pills">'+promptModes.map(m=>'<button data-pmode="'+m.id+'" class="'+(m.id===curMode.id?'selected':'')+'">'+esc(m.name)+'</button>').join('')+'</div>'+
+    '<textarea class="packet" id="promptBox" readonly>'+esc(promptText)+'</textarea>'+
+    '<div class="actions end"><button class="primary" data-copy="promptBox">复制当前指令包</button><button data-export="promptBox">下载指令 TXT</button><button data-tab="draft">前往正文体检粘贴草稿</button></div></section>'+
+    '<section><h3>章后 JSON 增量一键回填</h3><p class="hint">将「5 · 章后 JSON 档案抽取」让 AI 输出的 JSON（可直接带 ```json 代码块）贴在下方，解析校验并人工勾选后批量写入事实、章节记录、人物成长与伏笔。</p>'+
+    '<textarea rows="5" id="deltaInput" placeholder="粘贴 AI 抽取的章后 JSON 增量块...">'+esc(deltaRaw)+'</textarea>'+
+    '<div class="actions end"><button class="primary" data-action="parseDelta">解析并校验增量</button><button data-pmode="extract">切换至第 5 步抽取指令</button></div>'+
+    deltaPreviewHtml()+'</section>'+
+    '<div class="notice">下方保留原始双栏资料：仅左侧写作资料按视角严格筛选，右侧作者核稿资料含剧透。</div>'+
+    '<div class="pair">'+[['writer','写作资料 · '+p.meta.pov,writer],['editor','作者核稿 · 含未公开信息',editor]].map(([key,title,s])=>'<section><h3>'+esc(title)+'</h3><p class="hint">第 '+esc(p.meta.next)+' 章　/　约 '+s.length+' 字符</p><textarea class="packet" id="'+key+'" readonly>'+esc(s)+'</textarea><div class="actions"><button class="primary" data-copy="'+key+'">复制本栏</button><button data-export="'+key+'">下载本栏 TXT</button></div></section>').join('')+'</div>';
+}
+
+function draftLab(){
+  const rep=lintDraft(draftText,{target:p.meta.target,pov:p.meta.pov});
+  const scoreClass=rep.empty?'':rep.score>=85?'good':rep.score>=65?'hot':'bad';
+  let resultHtml='<p class="hint">粘贴 AI 生成或手写的第 '+esc(p.meta.next)+' 章正文，即可离线零依赖完成去 AI 味、手机端段落呼吸感、对话占比、限知视角越界与首尾钩子诊断。点击「载入 AI 味示范病稿」可立刻体验体检效果。</p>';
+  if(!rep.empty){
+    const hitRows=rep.hits.map(h=>'<tr><td><span class="tag '+(h.cat==='限知视角越界'||h.cat==='章尾说教升华'?'bad':'hot')+'">'+esc(h.cat)+'</span></td><td><b>'+esc(h.term)+'</b></td><td>'+h.count+'</td><td>'+esc(h.sample)+'</td><td>'+esc(h.tip)+'</td></tr>').join('');
+    resultHtml='<div class="stats">'+
+      '<div>综合体检分<b class="'+(rep.score<65?'warn':'')+'">'+rep.score+' / 100</b><span class="tag '+scoreClass+'">'+esc(rep.grade)+'</span></div>'+
+      '<div>有效字数<b>'+rep.words.toLocaleString('zh-CN')+'</b><small>目标 '+Number(p.meta.target).toLocaleString('zh-CN')+' 字</small></div>'+
+      '<div>对话占比 / 段均<b>'+(rep.stats.dialogueRatio*100).toFixed(0)+'% / '+rep.stats.avgPara+'字</b><small>最长段 '+rep.stats.maxPara+' 字 · 段落墙 '+rep.stats.wallParas+' 段</small></div>'+
+      '<div>AI 腔与越界命中<b>'+rep.hits.reduce((s,h)=>s+h.count,0)+' 处</b><small>虚饰副词 '+rep.stats.advPerK.toFixed(1)+' / 千字</small></div>'+
+    '</div>'+
+    '<div class="grid">'+
+      '<div class="box"><b>去 AI 味得分：'+rep.breakdown.ai+' / 48</b><div class="meter"><div style="width:'+Math.round(rep.breakdown.ai*100/48)+'%"></div></div></div>'+
+      '<div class="box"><b>移动端可读性：'+rep.breakdown.read+' / 32</b><div class="meter"><div style="width:'+Math.round(rep.breakdown.read*100/32)+'%"></div></div></div>'+
+      '<div class="box"><b>首尾钩子与篇幅：'+rep.breakdown.hook+' / 20</b><div class="meter"><div style="width:'+Math.round(rep.breakdown.hook*100/20)+'%"></div></div></div>'+
+    '</div>'+
+    '<div class="'+(rep.score>=85?'okbox':'notice')+'"><strong>优先修改建议</strong>'+bullets(rep.suggestions)+'</div>'+
+    (rep.hits.length?'<h3>AI 腔 / 情绪播报 / 视角越界命中明细</h3><div style="overflow:auto"><table class="checks"><thead><tr><th>类别</th><th>命中项</th><th>次数</th><th>原句定位</th><th>修改方向</th></tr></thead><tbody>'+hitRows+'</tbody></table></div>':'<p class="okbox">未检出高频 AI 套词、论文过渡腔、直白情绪播报、章尾说教或限知视角越界词。</p>')+
+    ((rep.wallParas.length||rep.longParas.length||rep.longSentences.length||rep.repeatStarts.length)?'<h3>移动端排版与句式预警</h3>'+bullets([
+      ...rep.wallParas.map(x=>'第 '+x.idx+' 段为段落墙（'+x.len+' 字，建议拆分为 2–3 段）：'+x.excerpt),
+      ...rep.longParas.map(x=>'第 '+x.idx+' 段偏长（'+x.len+' 字，建议控制在 120 字内）：'+x.excerpt),
+      ...rep.longSentences.map(x=>'超长句（'+x.len+' 字无句号/问号/叹号）：'+x.excerpt),
+      ...rep.repeatStarts.map(x=>'第 '+x.from+'–'+x.to+' 段连续以「'+x.lead+'」开头，句式偏单调')
+    ]):'')+
+    '<div class="pair"><div><h3>首屏前 300 字检查</h3><p class="hint">进场即见人/见事/见冲突？'+(rep.openingHasDialogue?'已有对话切入':'暂无对话')+' · '+(rep.openingHasDigitOrAnchor?'已有具体数字/时间锚点':'建议补充具体时间/数量锚点')+'</p><div class="slice">'+esc(rep.opening)+'</div></div>'+
+    '<div><h3>章尾后 200 字钩子检查</h3><p class="hint">最后一眼是否够锋利？'+(rep.endingHasHook?'<span class="tag good">具备钩子落点且无说教</span>':'<span class="tag bad">结尾偏平或含说教总结，建议改强钩子</span>')+'</p><div class="slice">'+esc(rep.ending)+'</div></div></div>'+
+    '<div class="actions end"><button class="primary" data-jump-prompt="polish">带体检报告去「3 · 去 AI 味精修」→</button><button data-jump-prompt="review">带草稿去「4 · 连续性+毒点双审」→</button><button data-jump-prompt="extract">定稿去「5 · 章后 JSON 抽取」→</button></div>';
+  }
+  return '<section><h3>第 '+esc(p.meta.next)+' 章正文离线体检实验室（'+esc(p.meta.pov)+' 视角 · 目标 '+esc(p.meta.target)+' 字）</h3>'+
+    '<textarea rows="10" id="draftInput" placeholder="在此粘贴本章正文草稿（完全在本地浏览器检测，不会联网上传）...">'+esc(draftText)+'</textarea>'+
+    '<div class="actions end"><button class="primary" data-action="runLint">开始体检</button><button data-action="demoDraft">载入 AI 味示范病稿</button><button data-action="clearDraft">清空草稿</button></div></section>'+
+    '<section>'+resultHtml+'</section>';
+}
+
+function show(){
+  $('title').textContent=p.meta.name+'　/　第 '+p.meta.next+' 章';refreshPersistenceLabel();
+  $('nav').innerHTML=Object.entries(menus).map(([t,label])=>'<button data-tab="'+t+'" class="'+(tab===t?'selected':'')+'">'+label+'</button>').join('');
+  if(tab==='meta'){$('view').innerHTML=home();genrePreview()}
+  else if(tab==='packet')$('view').innerHTML=packet();
+  else if(tab==='draft')$('view').innerHTML=draftLab();
+  else{
+    $('view').innerHTML=(tab==='growth'?growthBoard(analyze(p)):'')+(tab==='logs'?reviewBox(p):tab==='trials'?trialBox():'')+'<p class="help">'+help[tab]+'</p><div class="twin">'+form(tab)+'<div><input type="search" placeholder="搜索本页记录" id="match" value="'+esc(query)+'"><div id="list" class="list"></div></div></div>';
+    list(tab);
+  }
+}
+
 function allowLoss(){return !dirty||confirm('表单内容尚未保存。确定放弃本次编辑吗？')}
 function go(t,i=-1){if(!allowLoss())return;if(t!==tab){query='';shownRows=60}tab=t;idx=i;dirty=false;show();if(i>=0)$('edit').scrollIntoView({block:'start'});else window.scrollTo(0,0)}
+
 function commit(){
-const r=make(tab,schema[tab].map(([k])=>$('f_'+k).value.trim()));validate(tab,r);
-const key=rowID(tab,r);
-if(key&&p[tab].some((o,i)=>i!==idx&&rowID(tab,o)===key))throw Error('同章同一条线或编号已登记，请编辑原记录。');
-if(tab==='meta'){const moved=r.next!==p.meta.next||r.pov!==p.meta.pov; if(moved&&r.task===p.meta.task)r.task=''; if(r.pov!==p.meta.pov&&r.style===p.meta.style)r.style='';if(moved&&r.keys===p.meta.keys)r.keys='';p.meta=r}else if(idx<0)p[tab].push(r);else p[tab][idx]=r;idx=-1;query='';persist();show();notify(local?'已保存到本浏览器，记得导出备份。':'仅保存在当前页面，请及时导出 JSON。')}
-function switchProject(next){if(!confirm('当前项目会被替换，未保存内容将丢失。确认已有备份并继续吗？'))return;p=next;persist();go('meta');notify('已载入项目')}
-function download(s,ext,label){
-const file=new Blob([s],{type:ext==='json'?'application/json':'text/plain;charset=utf-8'}),a=document.createElement('a');
-const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15);
-a.download=p.meta.name.replace(/[\\/:*?"<>|]/g,'_').slice(0,60)+'-第'+p.meta.next+'章-'+label+'-'+stamp+'.'+ext;
-a.href=URL.createObjectURL(file);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-document.addEventListener('change',e=>{if(['f_main','f_sub'].includes(e.target.id))genrePreview();if(e.target.id.startsWith('f_')){dirty=true;refreshPersistenceLabel()}});
-document.addEventListener('input',e=>{if(e.target.id==='match'){query=e.target.value.trim();shownRows=60;list(tab)}if(e.target.id.startsWith('f_')){dirty=true;refreshPersistenceLabel()}});
-document.addEventListener('click',async e=>{
-const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-try{
-if(d.tab)return go(d.tab);
-if(d.sample!==undefined){if(dirty)throw Error('请先保存或取消正在编辑的记录。');saveTrialText(p.trials[+d.sample],d.group);return}
-if(d.edit!==undefined)return go(tab,+d.edit);
-if(d.character!==undefined){query=d.character;$('match').value=query;list('growth');$('match').scrollIntoView({block:'start'});return}
-if(d.follow!==undefined){if(!allowLoss())return;const old=p.growth[+d.follow];idx=-1;dirty=false;show();for(const k of ['role','axis','topic','who'])$('f_'+k).value=old[k];$('f_step').value='尝试';dirty=true;refreshPersistenceLabel();$('edit').scrollIntoView({block:'start'});return}
-if(d.copy){const field=$(d.copy);try{await navigator.clipboard.writeText(field.value);notify('已复制本栏')}catch{field.focus();field.select();notify('已选中，请按 Ctrl+C 复制。')}return}
-if(d.export){download('\uFEFF'+$(d.export).value,'txt',d.export==='writer'?'写作资料':'作者核稿含剧透');return}
-switch(d.action){
-case 'more':shownRows+=60;list(tab);break;case 'fresh':switchProject(blank());break;
-case 'sample':switchProject(demo());break;case 'race':switchProject(race());break;
-case 'load':$('upload').click();break;
-case 'save':if(dirty)throw Error('请先保存表单，再导出项目。');download(JSON.stringify(p,null,2),'json','项目');changed=false;refreshPersistenceLabel();notify('已请求导出，请确认下载文件。');break;
-case 'commit':commit();break;
-case 'cancel':go(tab);break;
-case 'del':if(idx>=0&&confirm('确认删除这一条记录吗？')){p[tab].splice(idx,1);persist();go(tab)}break;
+  const r=make(tab,schema[tab].map(([k])=>$('f_'+k).value.trim()));validate(tab,r);
+  const key=rowID(tab,r);
+  if(key&&p[tab].some((o,i)=>i!==idx&&rowID(tab,o)===key))throw Error('同章同一条线或编号已登记，请编辑原记录。');
+  if(tab==='meta'){
+    const moved=r.next!==p.meta.next||r.pov!==p.meta.pov;
+    if(moved&&r.task===p.meta.task)r.task='';
+    if(r.pov!==p.meta.pov&&r.style===p.meta.style)r.style='';
+    if(moved&&r.keys===p.meta.keys)r.keys='';
+    p.meta=r;
+  }else if(idx<0)p[tab].push(r);
+  else p[tab][idx]=r;
+  idx=-1;query='';persist();show();
+  notify(local?'已保存到本浏览器，记得导出备份。':'仅保存在当前页面，请及时导出 JSON。');
 }
-}catch(err){alert(err.message)}});
-$('upload').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{switchProject(parseProject((await f.text()).replace(/^\uFEFF/,'')))}catch(err){alert('导入失败，原项目未变。'+err.message)}finally{e.target.value=''}});
+
+function switchProject(next){
+  if(!confirm('当前项目会被替换，未保存内容将丢失。确认已有备份并继续吗？'))return;
+  p=next;deltaRaw='';deltaOps=null;persist();go('meta');notify('已载入项目');
+}
+
+function download(s,ext,label){
+  const file=new Blob([s],{type:ext==='json'?'application/json':'text/plain;charset=utf-8'}),a=document.createElement('a');
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15);
+  a.download=p.meta.name.replace(/[\\/:*?"<>|]/g,'_').slice(0,60)+'-第'+p.meta.next+'章-'+label+'-'+stamp+'.'+ext;
+  a.href=URL.createObjectURL(file);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+
+document.addEventListener('change',e=>{
+  if(['f_main','f_sub'].includes(e.target.id))genrePreview();
+  if(e.target.id==='deltaAdvance')deltaAdvance=!!e.target.checked;
+  if(e.target.id.startsWith('f_')){dirty=true;refreshPersistenceLabel()}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='match'){query=e.target.value.trim();shownRows=60;list(tab)}
+  if(e.target.id==='draftInput'){draftText=e.target.value}
+  if(e.target.id==='deltaInput'){deltaRaw=e.target.value}
+  if(e.target.id.startsWith('f_')){dirty=true;refreshPersistenceLabel()}
+});
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  try{
+    if(d.tab)return go(d.tab);
+    if(d.pmode){promptMode=d.pmode;if(tab!=='packet')return go('packet');show();return}
+    if(d.jumpPrompt){if($('draftInput'))draftText=$('draftInput').value;promptMode=d.jumpPrompt;return go('packet')}
+    if(d.sample!==undefined){if(dirty)throw Error('请先保存或取消正在编辑的记录。');saveTrialText(p.trials[+d.sample],d.group);return}
+    if(d.edit!==undefined)return go(tab,+d.edit);
+    if(d.character!==undefined){query=d.character;$('match').value=query;list('growth');$('match').scrollIntoView({block:'start'});return}
+    if(d.follow!==undefined){if(!allowLoss())return;const old=p.growth[+d.follow];idx=-1;dirty=false;show();for(const k of ['role','axis','topic','who'])$('f_'+k).value=old[k];$('f_step').value='尝试';dirty=true;refreshPersistenceLabel();$('edit').scrollIntoView({block:'start'});return}
+    if(d.copy){const fld=$(d.copy);try{await navigator.clipboard.writeText(fld.value);notify('已复制本栏')}catch{fld.focus();fld.select();notify('已选中，请按 Ctrl+C 复制。')}return}
+    if(d.export){
+      const label=d.export==='writer'?'写作资料':d.export==='editor'?'作者核稿含剧透':'AI指令-'+promptMode;
+      download('\uFEFF'+$(d.export).value,'txt',label);return;
+    }
+    switch(d.action){
+      case 'more':shownRows+=60;list(tab);break;
+      case 'fresh':switchProject(blank());break;
+      case 'hit':switchProject(blockbuster());break;
+      case 'sample':switchProject(demo());break;
+      case 'race':switchProject(race());break;
+      case 'load':$('upload').click();break;
+      case 'save':if(dirty)throw Error('请先保存表单，再导出项目。');download(JSON.stringify(p,null,2),'json','项目');changed=false;refreshPersistenceLabel();notify('已请求导出，请确认下载文件。');break;
+      case 'commit':commit();break;
+      case 'cancel':go(tab);break;
+      case 'del':if(idx>=0&&confirm('确认删除这一条记录吗？')){p[tab].splice(idx,1);persist();go(tab)}break;
+      case 'runLint':if($('draftInput'))draftText=$('draftInput').value;show();notify('已完成本地正文体检');break;
+      case 'demoDraft':draftText=sampleAiDraft();show();notify('已载入 AI 味示范病稿，请查看下方体检报告');break;
+      case 'clearDraft':draftText='';show();notify('已清空草稿');break;
+      case 'parseDelta':
+        if($('deltaInput'))deltaRaw=$('deltaInput').value;
+        deltaOps=parseDelta(deltaRaw,p);show();notify('解析完成：共 '+deltaOps.length+' 条变更，请核对勾选后入库。');break;
+      case 'applyDelta':{
+        if(!deltaOps)throw Error('请先解析 JSON 增量。');
+        const boxes=document.querySelectorAll? [...document.querySelectorAll('input[data-op]')]:[];
+        const selectedIds=boxes.length?boxes.filter(x=>x.checked).map(x=>x.dataset.op):deltaOps.filter(o=>o.ok).map(o=>o.id);
+        const res=applyDelta(p,deltaOps,{selectedIds,advance:deltaAdvance});
+        p=res.project;deltaRaw='';deltaOps=null;persist();show();
+        notify('已成功入库 '+res.applied+' 条记录'+(deltaAdvance?'，并推进到第 '+p.meta.next+' 章':'')+(res.warnings.length?'（另有 '+res.warnings.length+' 条核对提醒）':''));
+        break;
+      }
+      case 'clearDelta':deltaRaw='';deltaOps=null;show();break;
+    }
+  }catch(err){alert(err.message)}
+});
+
+$('upload').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{switchProject(parseProject((await f.text()).replace(/^\uFEFF/,'')))}
+  catch(err){alert('导入失败，原项目未变。'+err.message)}
+  finally{e.target.value=''}
+});
 window.addEventListener('beforeunload',e=>{if(dirty||(!local&&changed)){e.preventDefault();e.returnValue=''}});
 show();</script></body></html>

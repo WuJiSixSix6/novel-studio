@@ -10,7 +10,7 @@ return '<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="'+
 function para(content,before=0,after=0,spacing=330,extra=''){return '<w:p><w:pPr>'+extra+'<w:spacing w:before="'+before+'" w:after="'+after+'" w:line="'+spacing+'" w:lineRule="atLeast"/></w:pPr>'+content+'</w:p>'}
 const W=10066;
 function table(rows){
-const cols=rows[0].length,ratios={2:[.38,.62],3:[.34,.33,.33],4:[.23,.25,.26,.26],5:[.12,.18,.22,.22,.26]}[cols];
+const cols=rows[0].length,ratios={2:[.38,.62],3:[.34,.33,.33],4:[.23,.25,.26,.26],5:[.12,.18,.22,.22,.26],6:[.10,.16,.18,.18,.18,.20]}[cols];
 const widths=ratios.map(r=>Math.floor(W*r));
 const borders=['top','left','bottom','right','insideH','insideV'].map(edge=>'<w:'+edge+' w:val="single" w:sz="4" w:color="CDDBD6"/>').join('');
 const margin=['top','left','bottom','right'].map((m,i)=>'<w:'+m+' w:w="'+(i%2?105:72)+'" w:type="dxa"/>').join('');
