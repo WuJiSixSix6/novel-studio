@@ -1,0 +1,11 @@
+*.json
+*.zip
+*.bundle
+*.log
+~$*
+.env*
+node_modules/
+private/
+drafts/
+.DS_Store
+Thumbs.db
