@@ -34,3 +34,8 @@ console.log('tables',book.split('<table').length-1,'sources',book.split('href="h
 vm.runInContext(fs.readFileSync('moretests.js','utf8'),env);
 vm.runInContext(fs.readFileSync('revision-tests.js','utf8'),env);
 assert(book.includes('三粒米都分了我两粒'));assert(book.includes('拿两秒钟'));assert(book.includes('请留一条过道'));
+assert.equal((fs.readFileSync('templates.md','utf8').match(/^## \d\d｜/gm)||[]).length,18);
+assert.equal(book.match(/href="https[^"]+"/g).length,25);
+assert(!page.includes('/*SCRIPT*/'));
+assert.equal((book.match(/<section id="p/g)||[]).length,30);
+console.log('Kit / 30 sections, 18 forms, working internal links');

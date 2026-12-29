@@ -20,6 +20,7 @@ const genres=[{"name":"玄幻成长","id":"1_1_257","tag":"玄幻脑洞","num":"
 const openingPlan=new Map([["玄幻成长",["先看清三斤去了哪里","换一个承重点，救下擂台边的人","桥还坏着，谁来赔"]],["东方仙侠",["断剑送回一个本来回不来的人","看见新旧剑痕指向两个方向","要不要修掉唯一能指路的裂口"]],["都市异能",["先让伞发出只有借用者听过的感谢","用实物证据纠正交错的伞","怎样征得当事人同意再查下一件"]],["都市职场与日常",["两只碗的尾声有长短","让观众听出两家屋檐","谁愿意付第二份工钱"]],["轻悬疑推理",["一张票找不到对应的椅子","新旧图叠合排除座椅被偷","是谁还在买这个座号"]],["科幻生存",["把仅有的灯调去种植舱","让作物过关，也错过校准时间","下一次用电由谁决定"]],["游戏竞技",["故意落后换取优先权","按同一人分段算清十一秒损失","闻溪还听不听队长的"]],["现代甜恋",["两人合拆各自最贵的花墙","给新人让出通道，各出一半损耗","谁先找到散场后再见一面的理由"]],["现言奇想",["第一次客气之后日程短一小时","两人试着各说一次真话，确认扣时条件","哪句真心话说了反而想收回"]],["种田经营",["同一块地被三家认领","画日照图，谈妥怎么共用一季","大家都要种最赚钱的那一种怎么办"]],["年代生活",["只够拍一张，两家人同时进门","两家人坐上一条长凳，各得一张裁切后的相片","负责冲洗的妹妹为什么没在合照里"]],["快穿单元",["接一份散伙前的最后订单","交货成功，两个人还是选择散伙","下个委托还该用团圆衡量吗"]],["架空古言",["两份散伙文书同时摆上婚书旁的桌","查清彼此都给对方留下退路","谁来对耽误的订单负责"]],["无限流与规则闯关",["最后一个人的脚印能留下","换队尾试验，找到回去的第一条路","谁肯留下来给下一队画图"]]]);
 const names=genres.map(g=>g.name);
 const schema={
+trials:[["name","这轮试读的名称与版本","text",1],["change","本轮唯一变量",["书名","简介","首屏","章节场景","其他"]],["prediction","预测、反例和不愿牺牲的部分","area"],["front","共用前文，会导出","area"],["first","A 稿，会导出","area"],["second","B 稿，会导出","area"],["tail","共用后文，会导出","area"],["source","来源、分组方式、可读章数与时长","area"],["basis","统计口径",["分别记录","已确认两组可比"]],["aseen","A · 入口人数"],["astart","A · 开读人数"],["athree","A · 到第 3 章"],["aten","A · 到第 10 章"],["bseen","B · 入口人数"],["bstart","B · 开读人数"],["bthree","B · 到第 3 章"],["bten","B · 到第 10 章"],["facts","跳读句、隔天复述和反例，匿名摘要","area"],["verdict","处理结果",["待验证","保留原稿","采用改稿","继续取样","暂不比较"]],["next","依据、回退版本与下一步","area"]],
 meta:[['name','书名','text',1],['next','待写章号','num',1],['pov','当前视角名','text',1],['goal','计划总字数','num',1],['target','本章目标字数','num',1],['keys','筛选词，空格分隔，匹配任一项'],['main','主类型',['待定',...names,'自定义']],['sub','副类型',['不搭配',...names,'自定义']],['genreNote','题材约定与本书独有规则，仅作者可见','area'],['style','已公开的写作限制与人物声音','area'],['task','本章任务与允许写到的边界','area'],['secret','作者备忘，只进入作者区','area']],
 growth:[['role','人物或团队','text',1],['axis','成长方向',['能力','情感','挫折','团队']],['topic','追踪问题','text',1],['ch','发生章','num',1],['step','阶段',['起点','尝试','受挫','反复','突破','换场验证','兑现']],['action','当时怎么做，和以前有什么区别','area',1],['result','可见变化、能力边界或仍在的代价','area',1],['src','证据章场，勿含未来信息','text',1],['who','可用视角，留空仅作者'],['future','下次怎么检验，仅作者可见','area'],['due','检验章号','num']],
 volumes:[['name','卷名','text',1],['ch','结束章','num',1],['tags','检索词'],['closed','已经兑现的结果','area',1],['pending','还欠的承诺、未消失的挫折','area',1],['src','重点回读的原文章场','area',1],['future','下卷任务与计划，仅作者可见','area']],
@@ -27,8 +28,8 @@ facts:[['from','生效章','num',1],['to','最后有效章','num'],['kind','类�
 logs:[['ch','已完成章号','num',1],['words','本章字数','num'],['who','可用视角，留空仅作者'],['time','故事日及地点'],['summary','选择、代价、结束动作，按视角归纳','area',1],['note','私密变化、待核项、版本','area'],['actor','作关键决定的人'],['gain','本章回报',['未标记','本领兑现','局部胜利','发现线索','解开问题','付出代价','关系变化','主动选择','休整余韵']],['used','用过的伏笔编号，空格分隔'],['consequence','选择带来的后果，仅作者可见','area']],
 clues:[['code','唯一编号','text',1],['name','线索或承诺','text',1],['plant','首埋章','num',1],['lo','回收窗口开始','num',1],['hi','窗口结束','num',1],['remind','下次提醒章','num'],['visible','首埋证据与读者所见','area',1],['use','预计由谁用，改变什么','area',1],['history','依赖、变奏及改期记录','area'],['paid','实际回收章','num'],['proof','回收正文定位和具体动作','area'],['effect','回收后的真实后果','area']]
 };
-const menus={meta:'本书与进度',facts:'事实与知情',logs:'章节记录',growth:'人物成长',volumes:'卷末交接',clues:'伏笔与承诺',packet:'生成资料'};
-const blank=()=>({format:'CN-NOVEL-3',meta:{name:'未命名长篇',next:'1',pov:'主角',goal:'1080000',target:'3000',main:'待定',sub:'不搭配',genreNote:'',keys:'',style:'',task:'',secret:''},growth:[],volumes:[],facts:[],logs:[],clues:[]});
+const menus={meta:'本书与进度',facts:'事实与知情',logs:'章节记录',growth:'人物成长',volumes:'卷末交接',clues:'伏笔与承诺',packet:'生成资料',trials:'试读与复盘'};
+const blank=()=>({format:'CN-NOVEL-3',meta:{name:'未命名长篇',next:'1',pov:'主角',goal:'1080000',target:'3000',main:'待定',sub:'不搭配',genreNote:'',keys:'',style:'',task:'',secret:''},trials:[],growth:[],volumes:[],facts:[],logs:[],clues:[]});
 function demo(){
 const p=blank();Object.assign(p.meta,{name:'下雨要两个人 · 示例',next:'174',pov:'许禾',style:'许禾第一人称。先看手边物件，再想到价钱。别人没说过的事不能断定。',task:'演示排练刚停。询问邵麦愿不愿意接可选的双人加演。收到三下拒接后不替她补响，扣碗并让陶简按正场核算。停在演出前，钱还未付。',secret:'示例只选取部分记录，模拟已写到第 173 章。第 180 章姐姐会以观众身份回来，暂不透露。'});
 p.facts=[
@@ -188,6 +189,59 @@ function attachRaceHistory(p){
   return p;
 }
 // 只对已登记并处在当前时间点之前的条目作描述性检查。
+// A、B 各用同一批次内的去重人数，零有意义，空白代表缺失。
+const countKeys=['seen','start','three','ten'];
+const countLabels=['看到入口','开始第 1 章','到达第 3 章','到达第 10 章'];
+const yesCompare='已确认两组可比';
+function checkTrial(t){
+  if(t.first.trim()&&t.first.trim()===t.second.trim())throw Error('两版文字完全相同，请先写出要试的区别。');
+  if(t.basis===yesCompare&&!t.source.trim())throw Error('请记录试读入口、分组方式与观察时长，再确认两组可比。');
+  for(const g of ['a','b']){
+    let last=Infinity;
+    countKeys.forEach((key,i)=>{
+      const val=t[g+key];if(val==='')return;
+      if(!/^(0|[1-9]\d{0,11})$/.test(val))throw Error('人数请填非负整数，数据缺失请留空。');
+      if(+val>last)throw Error(g.toUpperCase()+' 组“'+countLabels[i]+'”人数高于前一项，请核对同批去重人数。');
+      last=+val;
+    });
+  }
+}
+function ratio(x,y){return x===''||y===''||+y===0?null:+x/+y}
+function rates(t,g){const [s,o,h,l]=countKeys.map(k=>t[g+k]);return [ratio(o,s),ratio(h,o),ratio(l,h),ratio(l,o),ratio(l,s)]}
+const fmtPct=x=>x===null?'—':(100*x).toFixed(1)+'%';
+function trialSummary(t){
+  const a=rates(t,'a'),b=rates(t,'b'),both=t.basis===yesCompare;
+  const labels=['入口 → 1 章','1 → 3 章','3 → 10 章','1 → 10 章','入口 → 10 章'];
+  let msg='尚未确认分组与观察口径。两列只作独立记录。';
+  if(both){
+    msg='观察差异需结合跳读位置和复述。小样本不自动推荐赢家。';
+    if([a[0],b[0],a[4],b[4]].every(v=>v!==null)&&(b[0]-a[0])*(b[4]-a[4])<0)msg='开读率和从入口到第十章的到达率方向相反。先查入口有无错许，再看具体掉人段落。';
+    else if([a[1],b[1],a[2],b[2]].every(v=>v!==null)&&(b[1]-a[1])*(b[2]-a[2])<0)msg='前三章与后七章的方向相反。把第三章刚得到的回报和第四章第一个行动放在一起复读。';
+  }
+  const cell=(u,v)=>!both||u===null||v===null?'—':((v-u)*100).toFixed(1);
+  const counts=g=>countKeys.map(k=>t[g+k]||'—').join(' / ');
+  return '<div class="hint">入口、1、3、10 章人数<br>A　'+esc(counts('a'))+'<br>B　'+esc(counts('b'))+'</div><div style="overflow:auto"><table class="checks"><thead><tr><th>观察区间</th><th>A</th><th>B</th><th>B 减 A（百分点）</th></tr></thead><tbody>'+
+    labels.map((s,i)=>'<tr><td>'+s+'</td><td>'+fmtPct(a[i])+'</td><td>'+fmtPct(b[i])+'</td><td>'+cell(a[i],b[i])+'</td></tr>').join('')+
+    '</tbody></table></div><p class="hint">'+msg+'</p>';
+}
+function sampleText(t,g){
+  if(!['a','b'].includes(g))throw Error('请选择 A 或 B。');
+  const v=g==='a'?t.first:t.second;
+  if(!v.trim())throw Error('请先填写该版试读文字。');
+  return [t.front,v,t.tail].map(x=>x.trim()).filter(Boolean).join('\n\n');
+}
+function saveTrialText(t,g){
+  const body=sampleText(t,g);
+  const blob=new Blob(['\uFEFF'+body],{type:'text/plain;charset=utf-8'});
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);
+  link.download='试读稿-'+Date.now()+'.txt';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  notify('已请求下载 '+g.toUpperCase()+' 稿，请在自己的记录中标明版本。');
+}
+function trialBox(){
+  return '<section><h3>对照一处修改</h3><p>保留一份原稿，只改书名、简介、首屏或某一场戏。把共同文字分在改动前后。保存后可分别下载纯文本给试读者。下载内容只有共用前文、所选版本和共用后文。</p><p class="hint">两组分别跟踪同来源、同观察时长、已能读到相同章节的人。只计按顺序到达的去重人数。未知留空，零人填 0。单组也能用。不要填读者身份信息。记录仅保存在项目中，不进入写作资料。</p><details><summary>看一个反例 · 以下为虚构演算</summary>'+
+    trialSummary({basis:yesCompare,aseen:'100',astart:'60',athree:'48',aten:'36',bseen:'100',bstart:'80',bthree:'40',bten:'28'})+
+    '<p>两批各 100 人。B 多 20 人开读，到第十章反而少 8 人。复读 B 的简介，先查它有没有许下正文未提供的体验。</p></details></section>';
+}
 function reviewWindow(project){
   const n=Number(project.meta.next),from=Math.max(1,n-10);
   const all=project.logs.filter(l=>Number(l.ch)<n).sort((a,b)=>a.ch-b.ch);
@@ -240,12 +294,13 @@ for(const [k,label,kind,needed] of schema[type]){const v=r[k];if(needed&&!v.trim
 if(type==='meta'&&(tokens(r.pov).length!==1||['读者','全员','作者'].includes(r.pov)))throw Error('请仅填一位视角人物的名字');
 if(type==='meta'&&r.main===r.sub&&r.main!=='自定义')throw Error('主、副类型不能相同。');
 if(type==='meta'&&r.main==='待定'&&r.sub!=='不搭配')throw Error('请先选择主类型。');
+if(type==='trials')checkTrial(r);
 if(type==='growth'&&r.due&&(+r.due<=+r.ch||!r.future))throw Error('检验章要晚于记录章，并填写下次检验内容。');
 if(type==='facts'&&r.to&&+r.to<+r.from)throw Error('失效时间早于生效时间');
 if(type==='clues'){if(+r.lo<+r.plant||+r.hi<+r.lo)throw Error('需满足首埋章 ≤ 窗口开始 ≤ 窗口结束');if(r.paid&&+r.paid<+r.plant)throw Error('回收章不能早于首埋章')}
 }
 function parseProject(raw){
-const x=JSON.parse(raw);if(x?.format==='CN-NOVEL-1'){x.growth??=[];x.volumes??=[];x.meta={main:'待定',sub:'不搭配',genreNote:'',...x.meta}}else if(!['CN-NOVEL-2','CN-NOVEL-3'].includes(x?.format))throw Error('请选择本工作台导出的 JSON');if(x.format!=='CN-NOVEL-3'&&Array.isArray(x.logs))x.logs=x.logs.map(l=>({actor:'',gain:'未标记',used:'',consequence:'',...l}));const p=blank();
+const x=JSON.parse(raw);if(x?.format==='CN-NOVEL-1'){x.growth??=[];x.volumes??=[];x.meta={main:'待定',sub:'不搭配',genreNote:'',...x.meta}}else if(!['CN-NOVEL-2','CN-NOVEL-3'].includes(x?.format))throw Error('请选择本工作台导出的 JSON');if(x.format!=='CN-NOVEL-3')x.trials??=[];if(x.format!=='CN-NOVEL-3'&&Array.isArray(x.logs))x.logs=x.logs.map(l=>({actor:'',gain:'未标记',used:'',consequence:'',...l}));const p=blank();
 for(const t of Object.keys(schema)){
 const rows=t==='meta'?[x[t]]:x[t];if(!Array.isArray(rows))throw Error('缺少'+menus[t]);const seen=new Set();
 const data=rows.map(o=>{const row=make(t,schema[t].map(([k])=>{if(typeof o?.[k]!=='string')throw Error('项目字段损坏');return o[k].trim()}));validate(t,row);
@@ -294,22 +349,23 @@ return '<section id="edit"><h3>'+(t==='meta'?'准备下一章':(idx<0?'新增':'
 function bullets(items){return items.length?'<ul>'+items.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'<p class="hint">当前没有记录需要处理。</p>'}
 function home(){
 const a=analyze(p),m=p.meta,num=x=>x.toLocaleString('zh-CN'),paid=p.clues.filter(c=>state(c,a.n)==='已回收').length;
-return '<div class="stats">'+[['待写章号',a.n],['已登记字数',a.words],['已收 / 总线索',paid+' / '+p.clues.length],['待看提醒',a.due.length+a.err.length+dueList(a).length]].map(([k,v])=>'<div>'+k+'<b>'+num(v)+'</b></div>').join('')+'</div><div class="meter"><div style="width:'+Math.min(100,a.words*100/+m.goal)+'%"></div></div><p class="hint">目标 '+num(+m.goal)+' 字。仅累计待写章以前、已填字数的章节记录。留空与未登记的章节不计入。'+(m.name==='下雨要两个人 · 示例'?' 当前示例只演示几条记录，没有填入实际书稿字数。':'')+'</p><div class="pair">'+form('meta')+'<div><section><h3>本章需处理</h3>'+bullets([...a.due,...a.err,...dueList(a)])+'<div class="actions end"><button data-tab="clues">查伏笔</button><button data-tab="growth">查成长</button><button class="primary" data-tab="packet">生成资料 →</button></div></section>'+paceBox(p,a)+'<section><h3>本书的题材组合</h3><div id="genres"></div></section><section><h3>每一章的用法</h3><ol><li>写之前填待写章号和视角，写清本章能推进到哪里。保存设置。</li><li>在事实页记录有效状态，在章节页记近期选择与代价。保留原文位置。</li><li>查伏笔窗口后生成资料。正文用左栏，审稿用右栏。检查筛选结果再复制。</li><li>定稿后登记章摘与变化，回填线索实际结果，将待写章手动加一，保存并备份。</li></ol><p class="hint">记录按章末快照计算。第 0 章可用于开书前已知事实。改章号或视角时，原样未改的任务和筛选词自动清空。换视角还会清空未改的声音限制。写作前重新核实。</p></section></div></div>'}
-const help={growth:'每条线固定人物、方向、追踪问题，按发生章追加。建议用“追加变化”带入同一问题。开书前填 0。只用已发生的事实，未来安排放在下次检验。填写检验章号后，到期会提醒，直到同一条线出现更新。',volumes:'每卷一条，填写已完成的最后一章。用名字、物件、伏笔编号标检索词。生成资料会取最近卷和项目筛选词命中的旧卷，全部只进作者区。',facts:'一条只记一个字段。开书前的设定填生效章 0。旧状态持续到第 7 章，第 8 章改变，就把旧条截止章设为 7，另建一条从 8 生效。可用视角写“许禾、邵麦”，或“全员”“读者”。空白仅供作者，来源文字也会提供给相应视角。',logs:'每章一条，记录到章末。视角名须与项目设置相同，多个名字用顿号分隔。多视角章节只填共同亲历的部分，独有信息另存为事实。未写完的章纲放在作者备忘。后四项可选，仅供作者回查。用准确编号如 F02 关联伏笔，并到伏笔页补齐结清证明。',clues:'首次出现前可先登记计划，在证据处标出“拟写”。写完后换成正文位置。实际章号、回收动作和后果三项齐全，且该章已在待写章之前，才计已回收。提醒章到后会持续提醒，可更新到下一次。'};
+return '<div class="stats">'+[['待写章号',a.n],['已登记字数',a.words],['已收 / 总线索',paid+' / '+p.clues.length],['待看提醒',a.due.length+a.err.length+dueList(a).length]].map(([k,v])=>'<div>'+k+'<b>'+num(v)+'</b></div>').join('')+'</div><div class="meter"><div style="width:'+Math.min(100,a.words*100/+m.goal)+'%"></div></div><p class="hint">目标 '+num(+m.goal)+' 字。仅累计待写章以前、已填字数的章节记录。留空与未登记的章节不计入。'+(m.name==='下雨要两个人 · 示例'?' 当前示例只演示几条记录，没有填入实际书稿字数。':'')+'</p><div class="pair">'+form('meta')+'<div><section><h3>本章需处理</h3>'+bullets([...a.due,...a.err,...dueList(a)])+'<div class="actions end"><button data-tab="clues">查伏笔</button><button data-tab="growth">查成长</button><button data-tab="trials">做试读</button><button class="primary" data-tab="packet">生成资料 →</button></div></section>'+paceBox(p,a)+'<section><h3>本书的题材组合</h3><div id="genres"></div></section><section><h3>每一章的用法</h3><ol><li>写之前填待写章号和视角，写清本章能推进到哪里。保存设置。</li><li>在事实页记录有效状态，在章节页记近期选择与代价。保留原文位置。</li><li>查伏笔窗口后生成资料。正文用左栏，审稿用右栏。检查筛选结果再复制。</li><li>定稿后登记章摘与变化，回填线索实际结果，将待写章手动加一，保存并备份。</li></ol><p class="hint">记录按章末快照计算。第 0 章可用于开书前已知事实。改章号或视角时，原样未改的任务和筛选词自动清空。换视角还会清空未改的声音限制。写作前重新核实。</p></section></div></div>'}
+const help={trials:'先保存样稿，再下载单版 TXT。可暂时留空统计字段。点“查看或编辑”补录结果，原稿和反馈会随项目 JSON 备份。',growth:'每条线固定人物、方向、追踪问题，按发生章追加。建议用“追加变化”带入同一问题。开书前填 0。只用已发生的事实，未来安排放在下次检验。填写检验章号后，到期会提醒，直到同一条线出现更新。',volumes:'每卷一条，填写已完成的最后一章。用名字、物件、伏笔编号标检索词。生成资料会取最近卷和项目筛选词命中的旧卷，全部只进作者区。',facts:'一条只记一个字段。开书前的设定填生效章 0。旧状态持续到第 7 章，第 8 章改变，就把旧条截止章设为 7，另建一条从 8 生效。可用视角写“许禾、邵麦”，或“全员”“读者”。空白仅供作者，来源文字也会提供给相应视角。',logs:'每章一条，记录到章末。视角名须与项目设置相同，多个名字用顿号分隔。多视角章节只填共同亲历的部分，独有信息另存为事实。未写完的章纲放在作者备忘。后四项可选，仅供作者回查。用准确编号如 F02 关联伏笔，并到伏笔页补齐结清证明。',clues:'首次出现前可先登记计划，在证据处标出“拟写”。写完后换成正文位置。实际章号、回收动作和后果三项齐全，且该章已在待写章之前，才计已回收。提醒章到后会持续提醒，可更新到下一次。'};
 let shownRows=60;
 function list(t){
 const trail=t==='clues'?reviewWindow(p).trail:null;
 const currentLines=t==='growth'?new Set(growthAt(p,+p.meta.next)):null;
 const data=p[t].map((r,i)=>({r,i})).filter(({r})=>!query||Object.values(r).join(' ').toLowerCase().includes(query.toLowerCase()));
-data.sort((a,b)=>t==='clues'?+a.r.lo-+b.r.lo:t==='facts'?+b.r.from-+a.r.from:+b.r.ch-+a.r.ch);
+data.sort((a,b)=>t==='trials'?b.i-a.i:t==='clues'?+a.r.lo-+b.r.lo:t==='facts'?+b.r.from-+a.r.from:+b.r.ch-+a.r.ch);
 $('list').innerHTML='<p class="hint">匹配 '+data.length+' / '+p[t].length+' 条</p>'+data.slice(0,shownRows).map(({r,i})=>{
 let heading,tag,txt,more,hot=false;
+if(t==='trials'){heading=r.name;tag=r.change+' · '+r.verdict;txt=[r.prediction,r.source].filter(Boolean).join('\n');more=[r.facts,r.next].filter(Boolean).join('\n')}
 if(t==='facts'){heading=r.key;tag=r.kind+' · '+r.from+' 章起'+(r.to?'，至 '+r.to+' 章':'');txt=r.value;more='可用 '+(r.who||'仅作者')+' · '+r.src+(r.note?' · 作者注 '+r.note:'')}
 if(t==='growth')({heading,tag,txt,more,hot}=growthRow(r,currentLines));
 if(t==='volumes'){heading=r.name;tag='至第 '+r.ch+' 章'+(+r.ch>=+p.meta.next?' · 尚未到达':'');txt=r.closed+'\n未结　'+r.pending;more=[r.tags,r.src,r.future].filter(Boolean).join(' · ')}
 if(t==='logs'){heading='第 '+r.ch+' 章 · '+r.time;tag=r.words?r.words+' 字':'未填字数';txt=[r.summary,r.actor,r.gain==='未标记'?'':r.gain,r.used,r.consequence].filter(Boolean).join(' · ');more='可用 '+(r.who||'仅作者')+(r.note?' · '+r.note:'')}
 if(t==='clues'){heading=r.code+' · '+r.name;tag=state(r,+p.meta.next);hot=!['已回收','待埋','跟进中'].includes(tag);txt='首埋 '+r.plant+' · 计划 '+r.lo+'–'+r.hi+' 章'+(r.remind?' · 提醒 '+r.remind:'')+'\n'+r.visible+'\n→ '+r.use;more=[r.history,r.paid?'实际第 '+r.paid+' 章':'',r.proof,r.effect].filter(Boolean).join(' · ')}
-return '<article><div class="row"><strong>'+esc(heading)+'</strong><span class="tag '+(hot?'hot':'')+'">'+esc(tag)+'</span></div><p>'+esc(txt)+'</p><p class="hint">'+esc(more)+'</p>'+(trail?trailDetails(r,trail):'')+'<button class="mini" data-edit="'+i+'">查看或编辑</button>'+(t==='growth'?'<button class="mini" data-follow="'+i+'">追加变化</button>':'')+'</article>'
+return '<article><div class="row"><strong>'+esc(heading)+'</strong><span class="tag '+(hot?'hot':'')+'">'+esc(tag)+'</span></div><p>'+esc(txt)+'</p><p class="hint">'+esc(more)+'</p>'+(trail?trailDetails(r,trail):'')+(t==='trials'?trialSummary(r)+['a','b'].map(g=>(g==='a'?r.first:r.second)?'<button class="mini" data-sample="'+i+'" data-group="'+g+'">下载 '+g.toUpperCase()+' 稿</button>':'').join(''):'')+'<button class="mini" data-edit="'+i+'">查看或编辑</button>'+(t==='growth'?'<button class="mini" data-follow="'+i+'">追加变化</button>':'')+'</article>'
 }).join('')+(data.length>shownRows?'<button data-action="more">再看 60 条 · 剩余 '+(data.length-shownRows)+'</button>':'')}
 function packet(){
 const {writer,editor}=packets(p);
@@ -318,7 +374,7 @@ function show(){
 $('title').textContent=p.meta.name+'　/　第 '+p.meta.next+' 章';refreshPersistenceLabel();
 $('nav').innerHTML=Object.entries(menus).map(([t,label])=>'<button data-tab="'+t+'" class="'+(tab===t?'selected':'')+'">'+label+'</button>').join('');
 if(tab==='meta'){$('view').innerHTML=home();genrePreview()}else if(tab==='packet')$('view').innerHTML=packet();else{
-$('view').innerHTML=(tab==='growth'?growthBoard(analyze(p)):'')+(tab==='logs'?reviewBox(p):'')+'<p class="help">'+help[tab]+'</p><div class="twin">'+form(tab)+'<div><input type="search" placeholder="搜索本页记录" id="match" value="'+esc(query)+'"><div id="list" class="list"></div></div></div>';list(tab)}
+$('view').innerHTML=(tab==='growth'?growthBoard(analyze(p)):'')+(tab==='logs'?reviewBox(p):tab==='trials'?trialBox():'')+'<p class="help">'+help[tab]+'</p><div class="twin">'+form(tab)+'<div><input type="search" placeholder="搜索本页记录" id="match" value="'+esc(query)+'"><div id="list" class="list"></div></div></div>';list(tab)}
 }
 function allowLoss(){return !dirty||confirm('表单内容尚未保存。确定放弃本次编辑吗？')}
 function go(t,i=-1){if(!allowLoss())return;if(t!==tab){query='';shownRows=60}tab=t;idx=i;dirty=false;show();if(i>=0)$('edit').scrollIntoView({block:'start'});else window.scrollTo(0,0)}
@@ -339,6 +395,7 @@ document.addEventListener('click',async e=>{
 const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 try{
 if(d.tab)return go(d.tab);
+if(d.sample!==undefined){if(dirty)throw Error('请先保存或取消正在编辑的记录。');saveTrialText(p.trials[+d.sample],d.group);return}
 if(d.edit!==undefined)return go(tab,+d.edit);
 if(d.character!==undefined){query=d.character;$('match').value=query;list('growth');$('match').scrollIntoView({block:'start'});return}
 if(d.follow!==undefined){if(!allowLoss())return;const old=p.growth[+d.follow];idx=-1;dirty=false;show();for(const k of ['role','axis','topic','who'])$('f_'+k).value=old[k];$('f_step').value='尝试';dirty=true;refreshPersistenceLabel();$('edit').scrollIntoView({block:'start'});return}

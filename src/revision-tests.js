@@ -28,3 +28,18 @@ assert.equal(parseProject(JSON.stringify(v2mock)).logs[0].gain,'未标记');
 switchProject(race());go('clues');assert($('list').innerHTML.includes('查回实际用过的章节'));
 go('logs');assert($('view').innerHTML.includes('最近十章'));
 console.log('Round 2 / timeline, repetition, current POV, old imports and race times OK');
+
+const trial=Object.fromEntries(schema.trials.map(([key,,type])=>[key,Array.isArray(type)?type[0]:'']));
+Object.assign(trial,{name:'演示组',source:'同一入口、独立分组、七日',first:'甲稿',second:'乙稿',front:'前文',tail:'后文',prediction:'内部信息',facts:'不得导出',basis:yesCompare,aseen:'100',astart:'60',athree:'48',aten:'36',bseen:'100',bstart:'80',bthree:'40',bten:'28'});
+validate('trials',trial);assert.equal(sampleText(trial,'a'),'前文\n\n甲稿\n\n后文');assert.equal(sampleText(trial,'b'),'前文\n\n乙稿\n\n后文');
+assert.throws(()=>sampleText({...trial,second:''},'b'));
+assert.equal(rates(trial,'a')[4],0.36);assert.equal(rates(trial,'b')[4],0.28);
+assert(trialSummary(trial).includes('方向相反'));assert(trialSummary(trial).includes('-8.0'));
+assert(!trialSummary({...trial,basis:'分别记录'}).includes('-8.0'));
+assert.equal(ratio('0','30'),0);assert.equal(ratio('0','0'),null);assert.equal(ratio('','11'),null);
+for(const obj of [{bstart:'-1'},{aten:'49'},{aend:'',aseen:'0'},{aseen:'',astart:'',athree:'12.5'},{source:''}])assert.throws(()=>validate('trials',{...trial,...obj}));
+switchProject(blank());go('trials');for(const [k,v] of Object.entries(trial))$('f_'+k).value=v;commit();
+assert.equal(parseProject(JSON.stringify(p)).trials[0].next,'');assert($('list').innerHTML.includes('下载 A 稿'));
+assert(!JSON.stringify(packets(p)).includes('不得导出'));
+const legacy=demo();legacy.format='CN-NOVEL-2';delete legacy.trials;assert.deepEqual(parseProject(JSON.stringify(legacy)).trials,[]);
+console.log('Round 3 / trial data, counts, missing values, export separation and project migration OK');
