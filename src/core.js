@@ -4,34 +4,34 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 const platforms=[
   {name:'通用连载',note:'以 3 章、10 章、3 万字、10 万字与 30 万字为主要节奏节点',marks:[
-    {id:'g3',label:'黄金三章',chs:3,words:9000,goal:'确立核心钩子、主角鲜明行动与首轮完整回报，抛出下阶段期待'},
-    {id:'c10',label:'十章初验',chs:10,words:30000,goal:'完成第一轮完整小高潮闭环，校验开读→第10章追读留存'},
-    {id:'k80',label:'第一卷大爆点',chs:30,words:90000,goal:'兑现第一卷总承诺，人物关系或局势发生不可逆升级'},
-    {id:'k300',label:'长线稳推',chs:100,words:300000,goal:'换地图或换解法，避免重复同套路，验证中盘耐写度'}
+    {id:'g3',label:'黄金三章',chs:3,words:9000,by:'chapter',goal:'确立核心钩子、主角鲜明行动与首轮完整回报，抛出下阶段期待'},
+    {id:'c10',label:'十章初验',chs:10,words:30000,by:'chapter',goal:'完成第一轮完整小高潮闭环，校验开读→第10章追读留存'},
+    {id:'k80',label:'第一卷大爆点',chs:30,words:90000,by:'words',goal:'兑现第一卷总承诺，人物关系或局势发生不可逆升级'},
+    {id:'k300',label:'长线稳推',chs:100,words:300000,by:'words',goal:'换地图或换解法，避免重复同套路，验证中盘耐写度'}
   ]},
   {name:'番茄小说（验证与首秀流）',note:'重前 3 章抓人、3 万字验证、8–10 万字首秀与日更情绪节奏',marks:[
-    {id:'g3',label:'黄金三章',chs:3,words:6500,goal:'首屏 300 字见异样/利益冲突，第 3 章必须给到明确爽点或强情绪兑现'},
-    {id:'v1',label:'3 万字首轮验证',chs:14,words:30000,goal:'至少完成两次小高潮，绝不出现连续两章纯设定铺垫或无意义水章'},
-    {id:'v2',label:'8–10 万字首秀/二轮',chs:40,words:90000,goal:'第一卷大高潮爆发 + 格局抬升，稳住完读率与催更互动'},
-    {id:'v3',label:'30 万字长尾稳推',chs:120,words:300000,goal:'核心爽感循环升级换代，群像立住，避免后继乏力'}
+    {id:'g3',label:'黄金三章',chs:3,words:6500,by:'chapter',goal:'首屏 300 字见异样/利益冲突，第 3 章必须给到明确爽点或强情绪兑现'},
+    {id:'v1',label:'3 万字首轮验证',chs:14,words:30000,by:'words',goal:'至少完成两次小高潮，绝不出现连续两章纯设定铺垫或无意义水章'},
+    {id:'v2',label:'8–10 万字首秀/二轮',chs:40,words:90000,by:'words',goal:'第一卷大高潮爆发 + 格局抬升，稳住完读率与催更互动'},
+    {id:'v3',label:'30 万字长尾稳推',chs:120,words:300000,by:'words',goal:'核心爽感循环升级换代，群像立住，避免后继乏力'}
   ]},
   {name:'起点中文网（追读与上架流）',note:'重黄金三章、追读爬榜、20–30 万字上架首订与长线口碑',marks:[
-    {id:'g3',label:'黄金三章',chs:3,words:9000,goal:'世界观靠动作带出，立住金手指/本领边界与主角鲜明性格'},
-    {id:'sign',label:'3 万字签约与初评',chs:10,words:30000,goal:'完成首个小副本/小冲突闭环，建立高期待感与评论区讨论点'},
-    {id:'rec',label:'10 万字试水/智能推',chs:33,words:100000,goal:'保持周二追读峰值，章尾钩子锋利，把情绪债推向高潮'},
-    {id:'vip',label:'20–25 万字上架首订',chs:75,words:220000,goal:'上架前十章密集蓄力，在 VIP 首章精准引爆全书最大前置期待'}
+    {id:'g3',label:'黄金三章',chs:3,words:9000,by:'chapter',goal:'世界观靠动作带出，立住金手指/本领边界与主角鲜明性格'},
+    {id:'sign',label:'3 万字签约与初评',chs:10,words:30000,by:'words',goal:'完成首个小副本/小冲突闭环，建立高期待感与评论区讨论点'},
+    {id:'rec',label:'10 万字试水/智能推',chs:33,words:100000,by:'words',goal:'保持周二追读峰值，章尾钩子锋利，把情绪债推向高潮'},
+    {id:'vip',label:'20–25 万字上架首订',chs:75,words:220000,by:'words',goal:'上架前十章密集蓄力，在 VIP 首章精准引爆全书最大前置期待'}
   ]},
   {name:'晋江文学城（夹子与榜单流）',note:'重人设张力、情感拉扯、入 V 前强转折与高收藏转换',marks:[
-    {id:'g3',label:'前三章定调',chs:3,words:9000,goal:'男女主/核心关系张力落地，让读者一眼记住人设反差与情感钩子'},
-    {id:'c10',label:'前十章养肥与拉扯',chs:10,words:30000,goal:'双向拉扯推进日常改变，兼顾事业/剧情线爽感不空转'},
-    {id:'v',label:'7–9 万字入 V / 夹子',chs:25,words:75000,goal:'情感关系与核心秘密双重推进，在入 V 节点给出高张力转折或掉马'},
-    {id:'mid',label:'20 万字中盘深化',chs:65,words:200000,goal:'避开“在一起就平淡”，转向共同破局与深层羁绊兑现'}
+    {id:'g3',label:'前三章定调',chs:3,words:9000,by:'chapter',goal:'男女主/核心关系张力落地，让读者一眼记住人设反差与情感钩子'},
+    {id:'c10',label:'前十章养肥与拉扯',chs:10,words:30000,by:'chapter',goal:'双向拉扯推进日常改变，兼顾事业/剧情线爽感不空转'},
+    {id:'v',label:'7–9 万字入 V / 夹子',chs:25,words:75000,by:'words',goal:'情感关系与核心秘密双重推进，在入 V 节点给出高张力转折或掉马'},
+    {id:'mid',label:'20 万字中盘深化',chs:65,words:200000,by:'words',goal:'避开“在一起就平淡”，转向共同破局与深层羁绊兑现'}
   ]},
   {name:'七猫/免费长尾流',note:'重直白高概念、快节奏爽点密度与清晰人物立场',marks:[
-    {id:'g3',label:'前三章快切',chs:3,words:6500,goal:'开篇即入核心矛盾，矛盾清脆、立场分明、首轮反击干脆利落'},
-    {id:'c15',label:'3–5 万字留存检验',chs:18,words:40000,goal:'高频小兑现串联中线目标，杜绝憋屈超过两章'},
-    {id:'c40',label:'10 万字中段爆发',chs:40,words:100000,goal:'完成首次身份/实力大阶跃，建立长线追更习惯'},
-    {id:'c120',label:'30 万字稳态连载',chs:120,words:300000,goal:'扩展势力地图与强记忆点配角，维持清晰目标与低阅读门槛'}
+    {id:'g3',label:'前三章快切',chs:3,words:6500,by:'chapter',goal:'开篇即入核心矛盾，矛盾清脆、立场分明、首轮反击干脆利落'},
+    {id:'c15',label:'3–5 万字留存检验',chs:18,words:40000,by:'words',goal:'高频小兑现串联中线目标，杜绝憋屈超过两章'},
+    {id:'c40',label:'10 万字中段爆发',chs:40,words:100000,by:'words',goal:'完成首次身份/实力大阶跃，建立长线追更习惯'},
+    {id:'c120',label:'30 万字稳态连载',chs:120,words:300000,by:'words',goal:'扩展势力地图与强记忆点配角，维持清晰目标与低阅读门槛'}
   ]}
 ];
 const platformNames=platforms.map(x=>x.name);
@@ -536,15 +536,16 @@ function blockbuster(){
     platform:'番茄小说（验证与首秀流）',
     pitch:'旧街典当行不收金银，专收被拖欠的公道与光阴；每替人追回一笔旧账，老板陈砚就能继承对方当年被抢走的一样真本事，但判错一次，代价双倍反噬自身。',
     payoff:'强规则信息差 → 恶人自以为稳赢的傲慢铺垫 → 规则+现实证据双重绝杀 → 当事人/围观者阶梯反应链 → 新账本引出更深主线悬念。',
-    taboo:'禁憋屈超过两章；禁反派无脑自曝犯罪事实；禁跳过现实核证直接靠异能碾压；禁段超 160 字与章尾说教升华。',
-    genreNote:'每次清账必须同时满足“当票规则触发”与“现实可核实证据”两条线；陈砚刚获得的旧技能都有明确时限或使用代价。',
+    taboo:'禁憋屈超过两章；禁反派无脑自曝犯罪事实；禁跳过现实核证直接靠异能碾压；禁段超 160 字、禁“不是…而是…”排比泛滥与章尾说教升华。',
+    genreNote:'每次清账必须同时满足“当票规则触发”与“现实可核实证据”两条线；陈砚每清完一单才能获得原主手艺，绝不提前预支未清账的新本领。',
     style:'陈砚限知第三人称。短句凌厉、克制带冷幽默，看人先看手指茧子和腕表真假。说话留三分余地，绝不主动替读者解释情绪。',
-    task:'第 11 章（十章首测大高潮）。拍卖行公开验表现场，周明远当众质疑老钟表匠的孤品怀表是赝品并亮出伪造的当年转手契约。陈砚不靠吵架，借刚兑现的“听音辨齿”旧本领与第 8 章查到的老修表暗记，引导公证员与全场买主当众核验机芯暗刻，迫使周明远亲手签下“赊账确认单”。停在周明远签字后钟声响起、黑账本翻出下一页写着陈砚父亲名字的一瞬。',
-    secret:'第 11 章末引出陈父旧账（H03），为第一卷 15–30 章做大升级铺垫。林知夏其实早已在暗中查同一份旧失踪案，暂不对陈砚摊牌。'
+    task:'第 11 章（十章首测大高潮）。拍卖行公开验表现场，周明远当众投影伪造的当年转手契约施压。陈砚不靠吵架，先借第 6 章用“寸目测形”识破的协议修补痕拆穿话术，再凭第 8 章实测确认的“沈七”机芯内侧暗刻与第七拍轻顿暗齿，引导公证员与全场买主当众验真，迫使周明远亲手签下“赊账确认单”。停在签字后铜钟响起、黑账本自行翻出下一页写着陈砚父亲名字的一瞬。',
+    secret:'第 11 章末引出陈父旧账（H03），为第一卷 15–30 章做大升级铺垫。林知夏其实早已在暗中查同一份五年前失踪案，暂不对陈砚摊牌。'
   });
   p.facts=[
-    ['0','','规则','赊账当铺·规则','全员','当铺只收当事人自愿押上的“未清旧账”与一件信物。清账必须当面让欠债人承认或留下无可辩驳的事实凭证；每清一笔，掌柜可获得原主全盛期的一项手艺（仅在同类场景生效），判错或越权则双倍反噬掌柜三日五感。','开篇设定；第 1–2 章首单验证。','绝不可临战增加免责条款。'],
-    ['2','','状态','陈砚·已获手艺','陈砚、林知夏','已清第一单，获得老裁缝的“寸目测形”能力：一眼识破织物暗补与衣料年份，连续使用超过十分钟会引发偏头痛。','第 2 章首单清账后兑现。',''],
+    ['0','','规则','赊账当铺·规则','全员','当铺只收当事人自愿押上的“未清旧账”与一件信物。清账必须当面让欠债人承认或留下无可辩驳的事实凭证；每清一笔，掌柜可获得原主全盛期的一项手艺（仅在同类场景生效），判错或越权则双倍反噬掌柜三日五感。','开篇设定；第 1–2 章首单验证。','绝不可临战增加免责条款或未清账先预支手艺。'],
+    ['0','','声音','人物声音·陈砚与搭档','全员','陈砚说话短促带冷幽默，先报价或抛条件再给台阶；林知夏惯用专业流程术语压场，绝不多问私事；周明远礼貌客套中暗藏价码施压，喜用钢笔帽敲桌；沈伯语速慢、话少，紧张时只反复摩挲旧布袋。','第 1–10 章人物声音锚点。','保持四人说话一听就能分清。'],
+    ['2','','状态','陈砚·已获手艺','陈砚、林知夏','已清第一单，获得老裁缝的“寸目测形”能力：一眼识破织物、纸张暗补与年份，连续使用超过十分钟会引发偏头痛。','第 3 章首单清账后兑现。','目前仅拥有此一项异能手艺。'],
     ['5','','状态','陈砚·旧怀表信物','陈砚、老沈','老钟表匠沈伯押下一枚缺了秒针的铜壳怀表，诉求是拿回十五年前被周明远侵占的“听松阁”孤品署名与修表铺契约。','第 5 章夜间登门押当。',''],
     ['6','','误信','周明远·自恃','周明远、读者','周明远以为沈伯早年摔伤耳膜已无法辨音，且当年修表底账已毁，拍卖会上没人能拆穿他调包机芯。','第 6 章林知夏带回的拍卖预览消息。','陈砚在第 8 章才知道对方真调了机芯。'],
     ['8','','知情','孤品怀表·暗记','陈砚、老沈','真正由沈伯亲手装配的机芯在游丝夹板内侧刻有极细的“沈七”二字，且满弦走时每第七拍会轻顿半瞬——这是当年刻意留给防伪用的暗齿。','第 8 章旧学徒日记与试听老表确认。','周明远不知晓此暗齿。'],
@@ -560,18 +561,18 @@ function blockbuster(){
   p.volumes=[];
   p.logs=[
     ['1','2650','陈砚','秋夜 · 旧街典当行','暴雨夜老裁缝捧残衣押当，陈砚验明当铺规则并亮出“收旧账”奇异条款，当场识破冒充债主上门闹事的混混衣料造假。','首屏300字直入规则与冲突。','陈砚','本领兑现','H01','混混撤退，老裁缝正式签下第一张当票。','小爽兑现','悬念钩'],
-    ['2','2780','陈砚','次日午 · 服装档口','陈砚赴约谈判遭店主反咬污蔑，被迫签下二十四小时对赌；凭规则预借“寸目测形”锁死假货暗补位置。','压抑蓄力+亮底牌。','陈砚','发现线索','H01','拿到暗补铁证，约好次日市场公证处当面验货。','蓄力压抑','倒计时钩'],
-    ['3','2920','陈砚、林知夏','次日傍晚 · 市场公证处','公开验货现场，店主嚣张押注十倍赔偿；陈砚精准报出三处暗补针脚，引发围观商户连锁倒戈，店主被迫当众结清拖欠工钱与名声。','黄金三章首轮爽爆+阶梯反应链。','陈砚','本领兑现','H01','首单清账，陈砚永久获得“寸目测形”，却因超用十分钟首次承受偏头痛反噬。','大爆高光','反转钩'],
+    ['2','2780','陈砚','次日午 · 服装档口','陈砚赴约谈判遭店主反咬污蔑，被迫签下二十四小时对赌；用老裁缝当场指认的针脚暗记锁死假货暗补位置。','压抑蓄力+亮底牌。','陈砚','发现线索','H01','拿到暗补铁证，约好次日市场公证处当面验货。','蓄力压抑','倒计时钩'],
+    ['3','2920','陈砚、林知夏','次日傍晚 · 市场公证处','公开验货现场，店主嚣张押注十倍赔偿；陈砚精准报出三处暗补针脚，引发围观商户连锁倒戈，店主被迫当众结清拖欠工钱与名声。','黄金三章首轮爽爆+阶梯反应链。','陈砚','本领兑现','H01','首单清账，陈砚永久获得“寸目测形”，却因连续使用超十分钟首次承受偏头痛反噬。','大爆高光','反转钩'],
     ['4','2640','陈砚、林知夏','第三日 · 典当行','文物顾问林知夏上门查一件流出的旧契约，试探陈砚底细；两人互相递招，达成短期情报互换。','高光后换气+立住女主/搭档双强张力。','林知夏','关系变化','','林知夏留下联络方式，并预告周末拍卖行将现身一件有争议的孤品怀表。','余韵换气','期待钩'],
     ['5','2710','陈砚','第四日夜 · 典当行','老钟表匠沈伯冒雨上门押下缺针铜表，控诉周明远侵占十五年心血与老铺；账本亮起高危反噬警告，陈砚仍拍板接单。','拉起第一轮十章大期待与情绪债。','陈砚','主动选择','H02','接下沈伯旧账，若判错将反噬三日听觉。','悬念拉满','情绪钩'],
     ['6','2690','陈砚、林知夏','第五日 · 拍卖预展','预展厅内周明远当众羞辱沈伯老糊涂，出示看似天衣无缝的旧转手协议；陈砚借“寸目测形”发现协议纸张修补痕迹，却无法仅凭纸张推翻机芯归属。','压抑升级+反派智商在线。','周明远','付出代价','H02','沈伯气急差点当场放弃，陈砚立下军令状：拍卖落槌前让对方亲口认账。','蓄力压抑','倒计时钩'],
     ['7','2740','陈砚','第六日 · 旧修表巷','顺着林知夏给的旧地址寻访当年学徒，却遇周明远手下抢先买走旧台账；陈砚用修补痕迹逼问出另一本藏在旧钟摆里的私人笔记。','小挫后智斗扳回一城。','陈砚','发现线索','H02','找到当年学徒留下的私人笔记线索。','稳步推进','悬念钩'],
-    ['8','2830','陈砚','第六日夜 · 沈伯老铺','拆解旧笔记与试听老表，陈砚与沈伯确认“沈七”内侧暗刻与第七拍轻顿暗齿；陈砚借当票规则提前熟悉老表节奏，做好反杀准备。','信息差彻底反转，读者握紧底牌等打脸。','陈砚','解开问题','H02','掌握周明远绝对不知情的双重防伪铁证。','小爽兑现','期待钩'],
+    ['8','2830','陈砚','第六日夜 · 沈伯老铺','拆解旧笔记与试听老表，陈砚与沈伯确认“沈七”内侧暗刻与第七拍轻顿暗齿，做好当场请公证员验真的准备。','信息差彻底反转，读者握紧底牌等打脸。','陈砚','解开问题','H02','掌握周明远绝对不知情的双重防伪铁证。','小爽兑现','期待钩'],
     ['9','2760','陈砚、林知夏','第七日午 · 拍卖行外','周明远突然提前验表环节并撤换原定鉴定师，试图闭门落槌；林知夏果断动用顾问复核权强行把验表改回公开大厅，陈砚卡点步入会场。','临爆前二次加压与队友高光。','林知夏','局部胜利','H02','锁定公开验表台与两位公证员席位，黑账本倒计时仅剩两小时。','悬念拉满','倒计时钩'],
     ['10','2850','陈砚、林知夏','第七日晚 · 拍卖大厅','周明远抢先投影假契约赢得半场掌声，当众喊话让陈砚签下“验错赔铺”的对赌单；陈砚当场落笔反加一条——若机芯另有原主暗刻，周明远须当众签赊账确认单。','大爆前拉满弓弦，把期待感推到最高点。','陈砚','主动选择','H02','全场寂静聚焦验表台，公证员拿起放大镜走向怀表。','悬念拉满','反转钩']
   ].map(r=>make('logs',r));
   p.clues=[
-    ['H01','老裁缝的改码衣角','1','3','3','','第 1 章混混衣领与老裁缝残衣同一批线。','第 3 章公证验货当众拆穿，首单清账。','第 2 章借寸目测形锁死暗补。','3','第 3 章公证处，陈砚报出三处暗补针脚并请公证员拆线验真。','店主当众结清工钱，陈砚获得“寸目测形”并触发偏头痛代价。','情绪期待'],
+    ['H01','老裁缝的改码衣角','1','3','3','','第 1 章混混衣领与老裁缝残衣同一批线。','第 3 章公证验货当众拆穿，首单清账。','第 2 章靠老裁缝针脚暗记锁死暗补。','3','第 3 章公证处，陈砚报出三处暗补针脚并请公证员拆线验真。','店主当众结清工钱，陈砚获得“寸目测形”并触发偏头痛代价。','情绪期待'],
     ['H02','孤品怀表的沈七暗齿','5','11','12','11','第 5 章沈伯押下缺针铜表；第 8 章确认游丝内侧“沈七”暗刻与第七拍轻顿。','第 11 章公开验表绝杀周明远，收回老铺与署名。','第 6 章遭压制，第 8 章挖出暗齿，第 10 章反向立下对赌单。','','','','情绪期待'],
     ['H03','黑账本里的陈父名字','1','28','30','15','第 1 章开篇账本封面缺了一角焦痕，第 11 章末将翻出陈父旧账页。','撬动第一卷大高潮，追查五年前典当行失火与陈父失踪真相。','待第 11 章尾首次正式亮出名字。','','','','悬念谜团']
   ].map(r=>make('clues',r));
@@ -580,10 +581,10 @@ function blockbuster(){
 
 function sampleAiDraft(){
   return [
-    '拍卖大厅内的空气仿佛凝固了，令人窒息的沉默笼罩着每一个角落。周明远站在聚光灯下，嘴角微微上扬，眼底闪过一丝不易察觉的得意与嘲讽。他深吸了一口气，缓缓说道：“陈老板，既然你坚持要验，那就别怪我没提醒你，这可是三十年口碑的老字号契约，毋庸置疑是真的。”',
-    '与此同时，台下的藏家们议论纷纷，心中五味杂陈。殊不知，陈砚早就在昨晚查清了那枚机芯里的全部秘密，此刻他心中暗想，周明远今天注定要栽在这里。不仅如此，林知夏也觉得既紧张又期待，她感到一阵莫名的欣慰。',
-    '陈砚没有急着反驳，他眼神骤然一冷，宛如一柄出鞘的利剑。他缓缓走上验表台，轻轻拿起那枚铜壳怀表，动作行云流水，仿佛置身于无人的静室之中。他对着公证员说道：“请您把放大镜对准游丝夹板内侧，再听一下满弦后的第七拍。”周明远浑身一震，瞳孔骤缩，脸上露出了无比震惊的神色，整个人倒吸一口凉气，心中满是绝望，因为他怎么也想不到陈砚竟然连他都不知道的细节都看得一清二楚，这一场精心布置的局就这样在众人面前土崩瓦解了，全场瞬间爆发出雷鸣般的掌声，所有人都在赞叹陈砚的神奇手段，周明远只能灰溜溜地在赊账确认单上签下了自己的名字。',
-    '随着最后一笔落下，陈砚低头看着手里重新发烫的黑皮账本。这一刻，他终于明白，真正的公道从来不会缺席，迟到的账单终究会被清算。或许，这就是典当行存在的意义，而这一切，才刚刚开始。'
+    '在这个世界上，公道往往来得太迟。拍卖大厅内的空气仿佛凝固了，令人窒息的沉默笼罩着每一个角落。周明远站在聚光灯下，嘴角微微上扬，眼底闪过一丝不易察觉的得意与嘲讽。他深吸了一口气，缓缓说道：“陈老板，既然你坚持要验，那就别怪我没提醒你，这可是三十年口碑的老字号契约，毋庸置疑是真的。”',
+    '与此同时，台下的藏家们议论纷纷，心中五味杂陈。殊不知，陈砚早就在昨晚查清了那枚机芯里的全部秘密，此刻他心中暗想，周明远今天注定要栽在这里。不仅如此，林知夏也觉得既紧张又期待，她感到一阵莫名的欣慰——这不仅是一场验表，更不是一次普通的较量，而是两代手艺人的尊严之战。',
+    '陈砚没有急着反驳，他眼神骤然一冷，宛如一柄出鞘的利剑。他缓缓走上验表台，轻轻拿起那枚铜壳怀表，动作行云流水，仿佛置身于无人的静室之中，声音不大，却清晰地传遍了整个大厅：“请您把放大镜对准游丝夹板内侧，再听一下满弦后的第七拍。”周明远浑身一震，瞳孔骤缩，脸上露出了无比震惊的神色，整个人倒吸一口凉气，心中满是绝望，因为他怎么也想不到陈砚竟然连他都不知道的细节都看得一清二楚，这一场精心布置的局就这样在众人面前土崩瓦解了，全场瞬间爆发出雷鸣般的掌声，所有人都在赞叹陈砚的神奇手段，周明远只能灰溜溜地在赊账确认单上签下了自己的名字。',
+    '他低头看着手里发烫的黑皮账本。他不是在看一笔旧账，而是在看人心的秤。他明白，真正的公道从来不会缺席。或许，这就是典当行存在的意义，而这一切，才刚刚开始。'
   ].join('\n\n');
 }
 
@@ -648,14 +649,19 @@ function paceData(p,a){
 function milestoneData(p,a){
   const pf=platforms.find(x=>x.name===p.meta.platform)||platforms[0];
   const doneCh=Math.max(0,a.n-1);
+  const recordedWords=a.logs.some(l=>+l.words>0);
   const items=pf.marks.map(m=>{
-    const reached=doneCh>=m.chs||(a.words>0&&a.words>=m.words);
+    // 字数型卡点（如 3 万字验证、首秀、上架）在有实登记字数时严格按字数达标判定；
+    // 章节型卡点（如黄金三章、十章初验）按章节到达判定，无字数示范时标明“按章数估算”。
+    const byWords=m.by==='words'&&recordedWords;
+    const reached=byWords?(a.words>=m.words):(doneCh>=m.chs);
     const chLeft=Math.max(0,m.chs-doneCh);
     const wordLeft=Math.max(0,m.words-a.words);
-    return {...m,reached,chLeft,wordLeft};
+    const estimated=!recordedWords&&doneCh>0;
+    return {...m,reached,byWords,estimated,chLeft,wordLeft};
   });
   const nextMark=items.find(x=>!x.reached)||null;
-  return {platform:pf.name,note:pf.note,items,nextMark,doneCh,words:a.words};
+  return {platform:pf.name,note:pf.note,items,nextMark,doneCh,words:a.words,recordedWords};
 }
 
 const countKeys=['seen','start','three','ten'];
@@ -854,7 +860,12 @@ function packets(p){
   const a=analyze(p),m=p.meta,ks=tokens(m.keys),match=s=>!ks.length||ks.some(k=>s.includes(k));
   const fact=r=>'〔'+r.kind+'〕'+r.key+' · '+r.value+'（'+r.src+'）';
   const log=l=>'第 '+l.ch+' 章 '+l.time+'　'+l.summary;
-  const can=a.active.filter(r=>permitted(r,m.pov)&&(r.kind==='规则'||match(fact(r))));
+  // 当前视角可见的全部有效记录；规则、声音锚点、以及最近 2 章内的新状态默认强制保留，防止筛选词误杀关键连续性前提
+  const visibleAll=a.active.filter(r=>permitted(r,m.pov));
+  const mustKeep=r=>r.kind==='规则'||r.kind==='声音'||(+r.from>=a.n-2&&a.n>2);
+  const can=visibleAll.filter(r=>mustKeep(r)||match(fact(r)));
+  const omitted=visibleAll.filter(r=>!can.includes(r));
+  const priority=r=>r.kind==='规则'?3:r.kind==='声音'?2:1;
   const prev=a.logs.filter(l=>permitted(l,m.pov)&&(+l.ch===a.n-1||match(log(l)))).slice(-3);
   const growth=a.lines.filter(g=>permitted(g,m.pov)&&match(arcText(g)));
   const writer=[
@@ -865,8 +876,8 @@ function packets(p){
     '【本次允许的推进】',
     m.task||'尚未指定，不要擅自推进。',
     '',
-    '【视角可用记录】',
-    ...compact(can.sort((x,y)=>(y.kind==='规则')-(x.kind==='规则')||+y.from-+x.from).map(fact),32,'按词筛选并回事实页核查。'),
+    '【视角可用记录】（纳入 '+can.length+' / '+visibleAll.length+' 条'+(omitted.length?'；另有 '+omitted.length+' 条未命中筛选词已省略':'')+'）',
+    ...compact(can.sort((x,y)=>priority(y)-priority(x)||+y.from-+x.from).map(fact),32,'按词筛选并回事实页核查。'),
     !can.length?'暂无。请回原文确认。':'',
     '【视角可用的成长证据】',
     ...compact(growth.map(arcText),12,'请按人物或具体问题重新筛选。'),
@@ -883,9 +894,9 @@ function packets(p){
     m.secret,
     m.pitch?'核心卖点　'+m.pitch:'',
     m.payoff?'爽感循环　'+m.payoff:'',
-    ms.nextMark?'平台卡点（'+ms.platform+'）　距「'+ms.nextMark.label+'」还差 '+ms.nextMark.chLeft+' 章 / 约 '+ms.nextMark.wordLeft+' 字 · '+ms.nextMark.goal:'平台卡点（'+ms.platform+'）　已跨过全部预设卡点，请核对收尾兑现。',
+    ms.nextMark?'平台卡点（'+ms.platform+'）　距「'+ms.nextMark.label+'」还差 '+(ms.nextMark.byWords?'约 '+ms.nextMark.wordLeft+' 字':ms.nextMark.chLeft+' 章 / 约 '+ms.nextMark.wordLeft+' 字')+' · '+ms.nextMark.goal:'平台卡点（'+ms.platform+'）　已跨过全部预设卡点，请核对收尾兑现。',
     ...genrePlan(m),
-    '筛选词 '+(m.keys||'不限')+'。写作区保留可见规则和可见上章，核稿区按词调取旧卷。记录过多时保留部分条目并提示。',
+    '筛选词 '+(m.keys||'不限')+'。写作区强制保留可见规则、人物声音、最近 2 章状态与可见上章；'+(omitted.length?'本轮被筛选词省略的可见条目：'+omitted.map(r=>r.key).slice(0,12).join('、')+(omitted.length>12?' 等':'')+'。':'当前视角全部可见事实均已纳入。'),
     '',
     '【到期与疑点】',
     ...a.due,...a.err,...dueList(a),...reviewWindow(p).notes,
@@ -904,28 +915,31 @@ function packets(p){
     '【待核伏笔与期待，含计划】',
     ...compact(p.clues.filter(c=>state(c,a.n)!=='已回收').sort((x,y)=>+x.lo-+y.lo).map(c=>c.code+' 〔'+(c.kind||'伏笔线索')+'〕'+c.name+' · '+state(c,a.n)+' · 首埋 '+c.plant+' · 回收 '+c.lo+'–'+c.hi+'\n'+c.visible+' → '+c.use+'\n'+c.history),24,'请回伏笔与期待页查其余计划。')
   ].filter(Boolean).join('\n');
-  return {writer,editor};
+  return {writer,editor,omitted};
 }
 
 // ============================================================
-// 离线正文体检与去 AI 味实验室（零依赖、可解释分项扣分）
+// 离线正文体检与去 AI 味实验室 v2（含新一代大模型指纹 & 越权剧透预检）
 // ============================================================
 const aiRules=[
   {cat:'AI高频套词',weight:4,tip:'用具体动作、物品声响或停顿替代大模型脸谱化描写',terms:[
-    '一丝不易察觉','嘴角微微上扬','嘴角勾起一抹','眼神骤然一冷','瞳孔骤缩','空气仿佛凝固','令人窒息的沉默',
-    '心中五味杂陈','心中涌起一股','深吸了一口气','眼底闪过一丝','浑身一震','倒吸一口凉气','泛起一丝波澜',
-    '仿佛置身于','宛如','命运的齿轮','如同一柄','行云流水','土崩瓦解','雷鸣般的掌声','不由自主地'
+    '一丝不易察觉','嘴角微微上扬','嘴角勾起一抹','嘴角扯出一抹','嘴角泛起一丝','眼神骤然一冷','瞳孔骤缩','眸光微闪','眸色深沉',
+    '空气仿佛凝固','令人窒息的沉默','死一般的寂静','空气中弥漫着','心中五味杂陈','心中涌起一股','心中掀起了惊涛骇浪',
+    '深吸了一口气','缓缓吐出一口浊气','眼底闪过一丝','浑身一震','倒吸一口凉气','泛起一丝波澜','仿佛置身于','宛如',
+    '命运的齿轮','如同一柄','如同实质般','行云流水','土崩瓦解','雷鸣般的掌声','不由自主地','声音不大，却清晰地传遍',
+    '低沉而富有磁性','一字一顿地说道','居高临下地看着','意味深长地','不着痕迹地','不动声色地','令人毛骨悚然'
   ]},
   {cat:'论文/翻译腔',weight:3,tip:'改成口语化因果推进，删去分析报告式过渡词',terms:[
     '不仅如此','与此同时','然而，事实并非如此','换句话说','总而言之','值得注意的是','毫不夸张地说',
-    '毋庸置疑','显而易见','正因如此','某种程度上','不可否认的是','换言之'
+    '毋庸置疑','显而易见','正因如此','某种程度上','不可否认的是','换言之','综上所述','由此可见','事实上','归根结底'
   ]},
   {cat:'情绪直白播报',weight:3,tip:'Show don’t Tell：别直接宣读心情，改写人物手势、呼吸或视线变化',terms:[
     '感到一阵愤怒','心中满是绝望','无比震惊','心里非常紧张','感到十分欣慰','感到一阵莫名的','觉得既紧张又期待',
-    '既心酸又高兴','心中满是愧疚','心里涌上一阵暖流','脸上露出了满意的笑容'
+    '既心酸又高兴','心中满是愧疚','心里涌上一阵暖流','脸上露出了满意的笑容','脸上露出了难以置信的神色','内心充满了',
+    '感到一阵无力','心情复杂到了极点'
   ]},
   {cat:'限知视角越界',weight:4,tip:'检查当前限知视角人物是否有权得知他人内心或未公开真相',terms:[
-    '殊不知','他并不知道','她并不知道','其实早在','心中暗想','暗自冷笑','暗道一声','却不知','心里暗暗'
+    '殊不知','他并不知道','她并不知道','其实早在','心中暗想','暗自冷笑','暗道一声','却不知','心里暗暗','心头冷笑','暗忖道','无人知晓的是'
   ]}
 ];
 
@@ -934,8 +948,23 @@ const preachPatterns=[
   {label:'或许，这就是…',re:/或许[，,\s]?这就是/},
   {label:'真正的…从来/不是',re:/真正的[^。！？\n]{1,12}(从来|不是|才是|往往)/},
   {label:'才刚刚开始',re:/(而这一切|一切)[^。！？\n]{0,10}才刚刚开始/},
-  {label:'他/她深知…',re:/[他她我]深知[，,\s]?/},
+  {label:'他/她深知…',re:/[他她我](深知|明白)[，,\s]?[^。！？\n]{2,20}(从来|终究|才是|意义)/},
   {label:'这不仅仅是一次',re:/这不仅(仅)?是一[次场件]/}
+];
+
+const openingBanPatterns=[
+  {label:'在这个世界上',re:/在这个世界上/},
+  {label:'百/千年前设定科普',re:/(几百|数百|三百|五百|千|万)年前[，,]?/},
+  {label:'自古以来',re:/自古以来/},
+  {label:'大陆/世界分为',re:/(大陆|世界|九州|天下)分为/},
+  {label:'自我介绍履历开头',re:/我叫[^，。]{1,8}[，,]今年[0-9一二三四五六七八九十两]{1,3}岁/},
+  {label:'清晨第一缕阳光',re:/清晨的第一缕阳光/}
+];
+
+const flatEndingPatterns=[
+  /各自(散去|回家|离去|回去休息)[。.]?\s*$/,
+  /(一夜无话|相安无事|就这样结束了|一切恢复了平静)[。.]?\s*$/,
+  /转身(离开|离去|走远)了[。.]?\s*$/
 ];
 
 const softAdverbs=['微微','缓缓','轻轻','深深','骤然','猛然','不禁','不由得'];
@@ -946,11 +975,48 @@ function countWords(text){
   return zh+en;
 }
 
+// 从当前项目非本视角可见的私密事实中提取待核短语，并用本视角公开文本做差集去噪，实现本地 0 成本疑似剧透预警
+function scanPotentialSpoilers(text,project){
+  if(!project||!project.meta||!Array.isArray(project.facts))return [];
+  const n=+project.meta.next,pov=project.meta.pov;
+  const activeFacts=project.facts.filter(r=>+r.from<n&&(!r.to||+r.to>=n-1));
+  const privateFacts=activeFacts.filter(r=>!permitted(r,pov));
+  if(!privateFacts.length)return [];
+  const visibleText=[
+    project.meta.task||'',
+    ...activeFacts.filter(r=>permitted(r,pov)).map(r=>r.key+' '+r.value),
+    ...(project.logs||[]).filter(l=>+l.ch<n&&permitted(l,pov)).map(l=>l.summary)
+  ].join('\n');
+  const alerts=[],seen=new Set();
+  const stop=/^(示例备忘|作者备忘|严禁|不要|知道|觉得|认为|自己|准备|打算|因为|所以|他们|她们|我们|这里|那里|现在|今天|明天|昨天|已经|还是|就是|一个|一份|一次|线索|消息|事情|东西|地方|时候)$/;
+  const splitRe=/[，。、；：！？\s,.!?:;]+|(?:是因为|其实早已|早已在|原来|以为|夹着|藏着|带着|拿着|手里|那份|这份|这个|那个|一种|一件|一个|一些|并且|而且|但是|然而|如果|因为|所以|为了|已经|正在|即将|打算|准备|试图|决定|想要|想要把|发现|查出|知道|隐瞒|暗中|私下|的|着|了|里|中|在|把|被|向|对|给|是|有|将|与|和|及)/;
+  for(const f of privateFacts){
+    const phrases=[];
+    for(const m of f.value.matchAll(/[“「『]([^”」』]{2,12})[”」』]/g))phrases.push(m[1]);
+    for(const seg of f.value.split(splitRe)){
+      const s=seg.trim();
+      if(s.length>=3&&s.length<=10&&!stop.test(s))phrases.push(s);
+      for(const km of s.matchAll(/([\u4e00-\u9fff]{1,4}(?:失踪案|旧案|命案|惨案|秘密|真相|计划|遗嘱|暗杀|背叛|交易|清单|名单|暗记|暗齿|暗刻|底牌|密谋))/g))phrases.push(km[1]);
+    }
+    for(const ph of new Set(phrases)){
+      if(ph.length<3||stop.test(ph)||seen.has(ph))continue;
+      if(visibleText.includes(ph))continue;
+      if(text.includes(ph)){
+        seen.add(ph);
+        alerts.push({phrase:ph,factKey:f.key,who:f.who||'仅作者',src:f.src});
+        break;
+      }
+    }
+  }
+  return alerts;
+}
+
 function lintDraft(rawText,opts={}){
   const text=String(rawText??'').replace(/\r\n?/g,'\n').trim();
-  const target=Number(opts.target||3000);
-  const pov=String(opts.pov||'').trim();
-  if(!text)return {empty:true,score:0,words:0,issues:[],hits:[],suggestions:['请先粘贴本章正文草稿再执行体检。']};
+  const project=opts.project||null;
+  const target=Number(opts.target||(project?.meta?.target)||3000);
+  const pov=String(opts.pov||(project?.meta?.pov)||'').trim();
+  if(!text)return {empty:true,score:0,words:0,issues:[],hits:[],spoilerAlerts:[],suggestions:['请先粘贴本章正文草稿再执行体检。']};
 
   const paras=text.split(/\n+/).map(s=>s.trim()).filter(Boolean);
   const words=countWords(text);
@@ -971,7 +1037,7 @@ function lintDraft(rawText,opts={}){
   const dialogueWords=quoteMatches.reduce((s,m)=>s+countWords(m[1]||m[2]||''),0);
   const dialogueRatio=words?dialogueWords/words:0;
 
-  // 扫描 AI 规则
+  // 1. 扫描 4 大词库规则
   const hits=[];
   for(const rule of aiRules){
     for(const term of rule.terms){
@@ -988,7 +1054,43 @@ function lintDraft(rawText,opts={}){
     }
   }
 
-  // 章尾说教/强行升华检测（聚焦最后两段）
+  // 2. 新一代大模型结构指纹扫描（不是…而是… / 仿佛明喻密度 / 三段排比 / 物主代词冗余）
+  const notButMatches=[...text.matchAll(/不是[^。！？\n]{1,18}[，,]?而是[^。！？\n]{1,18}|与其说[^。！？\n]{1,16}[，,]?不如说/g)];
+  if(notButMatches.length>=2){
+    hits.push({
+      cat:'大模型句式指纹',term:'不是…而是… / 与其说…不如说',count:notButMatches.length,weight:4,
+      tip:'这是大模型写中文最显眼的结构指纹，整章尽量不超过 1 次，直接陈述正面动作',
+      sample:notButMatches[0][0]
+    });
+  }
+  const triadMatches=[...text.matchAll(/没有[^。！？\n]{1,10}[，,、]没有[^。！？\n]{1,10}[，,](只有|唯有)|既不[^。！？\n]{1,10}[，,]?也不[^。！？\n]{1,10}[，,]?更不/g)];
+  if(triadMatches.length>=1){
+    hits.push({
+      cat:'大模型句式指纹',term:'三段式排比套路',count:triadMatches.length,weight:3,
+      tip:'删去工整的三段排比修辞，换成单刀直入的具体画面',
+      sample:triadMatches[0][0]
+    });
+  }
+  const simileMatches=[...text.matchAll(/仿佛|宛如|犹如|宛若/g)];
+  const similePerK=words?(simileMatches.length*1000)/words:0;
+  if(simileMatches.length>=3&&similePerK>4.5){
+    hits.push({
+      cat:'大模型句式指纹',term:'明喻词(仿佛/宛如)过密',count:simileMatches.length,weight:2,
+      tip:'每千字明喻超过 4.5 次会明显塑料化，直接写实景声响与触感',
+      sample:'共出现 '+simileMatches.length+' 次（'+similePerK.toFixed(1)+'/千字）'
+    });
+  }
+  const possessiveMatches=[...text.matchAll(/[他她]的(眼神|目光|声音|手指|嘴角|眉头|脸上|心中|心里|神色|语气)/g)];
+  const possPerK=words?(possessiveMatches.length*1000)/words:0;
+  if(possessiveMatches.length>=4&&possPerK>6){
+    hits.push({
+      cat:'大模型句式指纹',term:'翻译腔物主代词(他的/她的)',count:possessiveMatches.length,weight:2,
+      tip:'中文网文善省主语和“他的/她的”，删去多余代词节奏立刻利落',
+      sample:possessiveMatches[0][0]+' 等共 '+possessiveMatches.length+' 处'
+    });
+  }
+
+  // 3. 章尾说教/强行升华检测（聚焦最后两段）
   const tailParas=paras.slice(-2).join('\n');
   const preachHits=[];
   for(const pat of preachPatterns){
@@ -997,7 +1099,16 @@ function lintDraft(rawText,opts={}){
   }
   hits.push(...preachHits);
 
-  // 高频修饰副词密度
+  // 4. 首屏 300 字百科科普/劝退开头检测
+  const opening=text.slice(0,300);
+  const openingBans=[];
+  for(const pat of openingBanPatterns){
+    const m=opening.match(pat.re);
+    if(m)openingBans.push({cat:'首屏劝退开头',term:pat.label,count:1,weight:5,tip:'砍掉开头百科科普或履历播报，直接切入具体冲突、物件或对话现场',sample:m[0]});
+  }
+  hits.push(...openingBans);
+
+  // 5. 高频修饰副词密度（剔除已在套词里扣过分的重叠次数，防止双重惩罚）
   let advTotal=0;
   const advMap=[];
   for(const w of softAdverbs){
@@ -1006,12 +1117,17 @@ function lintDraft(rawText,opts={}){
   }
   const advPerK=words?(advTotal*1000)/words:0;
 
-  // 连续同主语起段检测
+  // 6. 连续同主语起段检测（同时识别单字人称“他/她/我”与双字人名！）
   const repeatStarts=[];
   let run=1,prevLead='';
+  const leadOf=pr=>{
+    if(/^[“「"]/.test(pr))return '';
+    if(/^[他她我]/.test(pr))return pr[0];
+    return pr.slice(0,2);
+  };
   for(let i=0;i<paras.length;i++){
-    const lead=paras[i].replace(/^[“「]/,'').slice(0,2);
-    if(lead&&lead===prevLead&&!/^[“「]/.test(paras[i])){
+    const lead=leadOf(paras[i]);
+    if(lead&&lead===prevLead){
       run++;
       if(run===3)repeatStarts.push({from:i-1,to:i+1,lead});
     }else{
@@ -1019,16 +1135,22 @@ function lintDraft(rawText,opts={}){
     }
   }
 
-  // 长难句检测（超过 68 字无终结标点）
+  // 7. 长难句检测（超过 68 字无终结标点）
   const sentences=text.split(/[。！？!?\n]+/).map(s=>s.trim()).filter(Boolean);
   const longSentences=sentences.filter(s=>countWords(s)>68).slice(0,5).map(s=>({len:countWords(s),excerpt:s.slice(0,40)+'…'}));
 
-  // 首屏 300 字与章尾 200 字切片
-  const opening=text.slice(0,300);
+  // 8. 首屏 300 字与章尾精准钩子检测（聚焦最后一段 / 最后 100 字）
   const ending=text.slice(-200);
-  const openingHasDialogue=/[“「][^”」]+[”」]/.test(opening);
+  const lastPara=paras[paras.length-1]||'';
+  const last100=lastPara.slice(-100);
+  const openingHasDialogue=/[“「][^”」]+[”」]|"[^"\n]{2,}"/.test(opening);
   const openingHasDigitOrAnchor=/[0-9一二三四五六七八九十百千万两半]/.test(opening);
-  const endingHasHook=/[？?！!…—]|[“「][^”」]{2,40}[”」]\s*$/.test(ending.trim())&&preachHits.length===0;
+  const endingIsFlat=flatEndingPatterns.some(re=>re.test(lastPara));
+  const endingHasStrongCue=/[？?！!…]|[“「][^”」]{2,45}[”」]\s*$|"[^"\n]{2,45}"\s*$|名字|钟声|敲门|响了一声|推开|亮起|倒计时|翻过一页|盯着|停在/.test(last100);
+  const endingHasHook=endingHasStrongCue&&!endingIsFlat&&preachHits.length===0;
+
+  // 9. 本地疑似越权剧透预检（仅在传入 project 时启用）
+  const spoilerAlerts=scanPotentialSpoilers(text,project);
 
   // 分项透明评分（总分 100）
   let aiDeduction=0;
@@ -1045,6 +1167,7 @@ function lintDraft(rawText,opts={}){
 
   let hookDeduction=0;
   if(preachHits.length)hookDeduction+=8;
+  if(openingBans.length)hookDeduction+=6;
   if(words>=400&&!openingHasDialogue&&!openingHasDigitOrAnchor)hookDeduction+=5;
   if(words>=400&&!endingHasHook)hookDeduction+=5;
   if(target>0&&words>0&&(words<target*0.65||words>target*1.45))hookDeduction+=4;
@@ -1056,18 +1179,23 @@ function lintDraft(rawText,opts={}){
   // 汇总可执行修改建议
   const suggestions=[];
   const aiCount=hits.filter(h=>h.cat==='AI高频套词'||h.cat==='论文/翻译腔').reduce((s,h)=>s+h.count,0);
+  const fpCount=hits.filter(h=>h.cat==='大模型句式指纹').length;
   const tellCount=hits.filter(h=>h.cat==='情绪直白播报').reduce((s,h)=>s+h.count,0);
   const povCount=hits.filter(h=>h.cat==='限知视角越界').reduce((s,h)=>s+h.count,0);
+  if(openingBans.length)suggestions.push('砍掉首屏劝退开头（“'+openingBans[0].term+'”），前 300 字直接进现场动作与冲突。');
   if(aiCount)suggestions.push('删改 '+aiCount+' 处高频 AI 套词/翻译腔（如“'+hits[0].term+'”），换成带具体物件和动作的短句。');
+  if(fpCount)suggestions.push('消除 '+fpCount+' 类大模型结构指纹（如“不是…而是…”排比或过密“仿佛”明喻），让句式回归自然口语。');
   if(preachHits.length)suggestions.push('删除章尾说教升华句（“'+preachHits[0].term+'”），把结尾落在突发动作、反问对话或悬念画面上。');
   if(povCount)suggestions.push('核查 '+povCount+' 处限知视角越界词（当前视角：'+(pov||'未指定')+'），把他人内心改成主角亲眼所见的细节或删去上帝旁白。');
+  if(spoilerAlerts.length)suggestions.push('核查 '+spoilerAlerts.length+' 处疑似越权剧透短语（'+spoilerAlerts.map(s=>'「'+s.phrase+'」').join('、')+'），确认当前视角是否有权得知。');
   if(tellCount)suggestions.push('改写 '+tellCount+' 处情绪直白播报，用肢体阻滞、声音变化或旁观者反应链让读者自己感受。');
   if(wallParas.length||longParas.length)suggestions.push('拆分 '+(wallParas.length+longParas.length)+' 段移动端过长段落（最长 '+maxPara+' 字），网文正文建议每段控制在 30–120 字。');
   if(advPerK>10)suggestions.push('虚饰副词密度偏高（每千字 '+advPerK.toFixed(1)+' 次：'+advMap.map(([w,c])=>w+'×'+c).join('、')+'），直接用精准动词替代。');
+  if(repeatStarts.length)suggestions.push('调整 '+repeatStarts.length+' 处连续同主语起段（如连续三段以「'+repeatStarts[0].lead+'」开头），交替物件、声音与对话。');
   if(longSentences.length)suggestions.push('打散 '+longSentences.length+' 个超过 68 字的长难句，提升手机阅读推进感。');
   if(words>=500&&dialogueRatio<0.15)suggestions.push('对话占比偏低（'+(dialogueRatio*100).toFixed(1)+'%），容易像说明书，建议把部分背景说明改成带立场的交锋对话。');
   if(words>=500&&dialogueRatio>0.68)suggestions.push('对话占比过高（'+(dialogueRatio*100).toFixed(1)+'%），注意补足环境锚点、微动作和潜台词停顿。');
-  if(words>=400&&!endingHasHook)suggestions.push('章尾 200 字偏平，检查是否缺少让人想立刻点“下一章”的悬念/期待/情绪钩。');
+  if(words>=400&&!endingHasHook)suggestions.push('最后一段钩子偏弱'+(endingIsFlat?'（检测到泄气收束词）':'')+'，建议收在未完动作、反问对话或悬念画面上。');
   if(target>0&&words<target*0.7)suggestions.push('当前仅 '+words+' 字，明显低于目标 '+target+' 字，请核对是否有场景跳过或过程写得太简略。');
   if(!suggestions.length)suggestions.push('未检出明显 AI 腔与排版硬伤。下一步请朗读对话并核对爽点兑现与连续性。');
 
@@ -1077,31 +1205,68 @@ function lintDraft(rawText,opts={}){
     stats:{
       paragraphs:paras.length,avgPara,maxPara,
       longParas:longParas.length,wallParas:wallParas.length,
-      shortParaRatio,dialogueRatio,advPerK,advMap
+      shortParaRatio,dialogueRatio,advPerK,advMap,similePerK,possPerK
     },
-    hits,preachHits,wallParas,longParas,longSentences,repeatStarts,
-    opening,ending,openingHasDialogue,openingHasDigitOrAnchor,endingHasHook,
+    hits,preachHits,openingBans,spoilerAlerts,wallParas,longParas,longSentences,repeatStarts,
+    opening,ending,openingHasDialogue,openingHasDigitOrAnchor,endingHasHook,endingIsFlat,
     suggestions
   };
 }
 
+function compareDrafts(beforeRep,afterRep){
+  if(!beforeRep||beforeRep.empty||!afterRep||afterRep.empty)return null;
+  const hitCount=r=>r.hits.reduce((s,h)=>s+h.count,0);
+  return {
+    scoreBefore:beforeRep.score,scoreAfter:afterRep.score,scoreDelta:afterRep.score-beforeRep.score,
+    hitsBefore:hitCount(beforeRep),hitsAfter:hitCount(afterRep),hitsDelta:hitCount(afterRep)-hitCount(beforeRep),
+    wallsBefore:beforeRep.wallParas.length,wallsAfter:afterRep.wallParas.length,
+    wordsBefore:beforeRep.words,wordsAfter:afterRep.words
+  };
+}
+
+function lintBatch(chapters,opts={}){
+  const items=chapters.map((ch,i)=>{
+    const rep=lintDraft(ch.text,{...opts,target:ch.target||opts.target});
+    return {name:ch.name||('第 '+(i+1)+' 章'),rep};
+  });
+  const valid=items.filter(x=>!x.rep.empty);
+  const totalWords=valid.reduce((s,x)=>s+x.rep.words,0);
+  const avgScore=valid.length?Math.round(valid.reduce((s,x)=>s+x.rep.score,0)/valid.length):0;
+  // 跨章反复出现的套词/口癖统计
+  const recurring=new Map();
+  for(const {name,rep} of valid){
+    for(const h of rep.hits){
+      const k=h.cat+'｜'+h.term;
+      if(!recurring.has(k))recurring.set(k,{cat:h.cat,term:h.term,total:0,chapters:[]});
+      const rec=recurring.get(k);
+      rec.total+=h.count;
+      rec.chapters.push(name);
+    }
+  }
+  const topRecurring=[...recurring.values()].filter(x=>x.chapters.length>=2||x.total>=3).sort((a,b)=>b.total-a.total).slice(0,10);
+  return {count:valid.length,totalWords,avgScore,items,topRecurring};
+}
+
 // ============================================================
-// AI 六步工业化爆款 Prompt 工厂（严格遵守防剧透铁律）
+// AI 七步工业化爆款 Prompt 工厂（严格遵守防剧透铁律）
 // ============================================================
 const promptModes=[
   {id:'beat',name:'1 · 本章爆款节拍',safe:true,desc:'仅用防剧透视角资料，把本章任务拆成带抑扬曲线、信息差与章尾钩的 3–4 场细纲'},
   {id:'write',name:'2 · 限知正文执笔',safe:true,desc:'仅用防剧透视角资料，附带去 AI 味硬禁令与移动端节奏要求，直接产出高质量正文'},
-  {id:'polish',name:'3 · 去 AI 味爆款精修',safe:true,desc:'结合当前正文与离线体检报告，精准消除 AI 腔、放大爽点反应链并打磨首尾钩子'},
-  {id:'review',name:'4 · 连续性+毒点双审',safe:false,desc:'作者专用（含未公开核稿资料）：同时查时间/视角/状态穿帮与网文劝退毒点'},
-  {id:'extract',name:'5 · 章后 JSON 档案抽取',safe:false,desc:'作者专用：从定稿中抽取状态变化、章摘、情绪/钩子与伏笔更新，输出可一键导入工作台的 JSON'},
-  {id:'pitch',name:'6 · 开书爆款压测',safe:false,desc:'作者专用：结合主副题材爽感循环与避坑表，输出高概念卖点、黄金三章打法与双版首屏试写'}
+  {id:'polish',name:'3 · 去 AI 味爆款精修',safe:true,desc:'结合当前正文与离线体检报告，精准消除 AI 腔、大模型指纹并放大爽点反应链'},
+  {id:'dialogue',name:'4 · 人物声音与对白打磨',safe:true,desc:'防剧透专修对白：消除全员客服腔，让每句台词带立场、潜台词、隐瞒与手上微动作'},
+  {id:'review',name:'5 · 连续性+毒点双审',safe:false,desc:'作者专用（含未公开核稿资料）：同时查时间/视角/状态穿帮与网文劝退毒点'},
+  {id:'extract',name:'6 · 章后 JSON 档案抽取',safe:false,desc:'作者专用：从定稿中抽取状态变化、章摘、情绪/钩子与伏笔更新，输出可一键导入工作台的 JSON'},
+  {id:'pitch',name:'7 · 开书爆款压测',safe:false,desc:'作者专用：结合主副题材爽感循环与避坑表，输出高概念卖点、黄金三章打法与双版首屏试写'}
 ];
 
 function buildPrompt(project,mode,opts={}){
   const pkg=packets(project);
+  const a=analyze(project);
+  const ms=milestoneData(project,a);
   const m=project.meta;
   const draft=String(opts.draft||'').trim();
-  const report=draft?lintDraft(draft,{target:m.target,pov:m.pov}):null;
+  const report=draft?lintDraft(draft,{project,target:m.target,pov:m.pov}):null;
   const gMain=genres.find(g=>g.name===m.main);
   const gSub=genres.find(g=>g.name===m.sub);
 
@@ -1109,14 +1274,16 @@ function buildPrompt(project,mode,opts={}){
   if(mode==='editor')return pkg.editor;
 
   if(mode==='beat'){
+    const stageHint=ms.nextMark&&(ms.nextMark.chLeft<=3||ms.nextMark.wordLeft<=+m.target*2)?'当前临近商业连载节点「'+ms.nextMark.label+'」（'+ms.platform+'），请格外确保冲突干脆、情绪兑现扎实、章尾钩子锋利。':'';
     return [
       '你是顶级中文商业网文主编，擅长把单章写成“强追读、强画面、严因果、零注水”的高质量爆款章节。',
       '请严格只使用下方【视角写作资料】，严禁猜测、虚构或提前透露资料中未提供的未来剧情、隐藏真相或他人私密内心。',
+      stageHint,
       '',
       '【输出任务】为《'+m.name+'》第 '+m.next+' 章生成 3–4 场【爆款场景节拍表（Beat Sheet）】，每场必须写清：',
-      '1. 入场钩与视角锚点（前 100 字用什么具体动作/物件/对话把读者按在座位上）',
+      '1. 入场钩与视角锚点（前 100 字用什么具体动作/物件/对话把读者按在座位上，严禁百科科普开头）',
       '2. 冲突升级与压抑/信息差（谁对谁施压、对手或阻力为什么有理、读者握着什么优势信息）',
-      '3. 关键动作与超预期兑现（主角凭什么已证实的本领/线索破局，禁止凭空开挂）',
+      '3. 关键动作与超预期兑现（主角凭什么已证实的本领/线索破局，禁止凭空开挂或预支未获得能力）',
       '4. 阶梯反应链（当事者 → 旁观者/队友 → 对手的可见微动作与态度变化，不许低级脸谱化群嘲）',
       '5. 情绪落点与转场原因（为什么下一场必须立刻发生）',
       '',
@@ -1127,7 +1294,7 @@ function buildPrompt(project,mode,opts={}){
       '',
       '=== 视角写作资料（防剧透） ===',
       pkg.writer
-    ].join('\n');
+    ].filter((x,i,arr)=>!(x===''&&arr[i-1]==='')).join('\n');
   }
 
   if(mode==='write'){
@@ -1137,9 +1304,10 @@ function buildPrompt(project,mode,opts={}){
       '【硬性铁律】',
       '1. 视角隔离：只使用下方【视角写作资料】。角色没见过、没听过的事不得写实，他人内心只能通过可观察的动作、停顿、表情和话语推测。严禁使用“殊不知、他并不知道、心中暗想”等越界词。',
       '2. 边界控制：从上章最后动作自然衔接，写到【本次允许的推进】指定位置立即停笔，绝不越界抢写后续章节，不凭空新增角色、新规则或巧合救场。',
-      '3. 爆款网文节奏：首屏 300 字内必须落入具体动作/冲突/对话，禁止大段世界观说明书；用短段推进（每段尽量 30–120 字，适配手机阅读）；高光兑现后必须写足关键人物的具体反应；章尾落在强钩子或有分量的动作上。',
-      '4. 严禁 AI 味：禁用“一丝不易察觉、嘴角微微上扬、眼神骤然一冷、瞳孔骤缩、空气仿佛凝固、心中五味杂陈、深吸了一口气、不仅如此、与此同时、毋庸置疑、宛如、这一刻他终于明白、而这一切才刚刚开始”等套词与结尾说教升华；少用“微微/缓缓/轻轻”修饰，改用精准动词与实物细节。',
-      '5. 若遇资料矛盾或关键事实缺口，停在分岔处并标明【缺口提示】，不要自行编造。',
+      '3. 爆款网文节奏：首屏 300 字内必须落入具体动作/冲突/对话，禁止“在这个世界上/百年前”式百科科普；用短段推进（每段尽量 30–120 字，适配手机阅读）；高光兑现按“阻滞→铁证→三层反应”写透；章尾落在强钩子或有分量的动作上。',
+      '4. 严禁 AI 味与大模型结构指纹：禁用“一丝不易察觉、嘴角微微上扬、眼神骤然一冷、瞳孔骤缩、空气仿佛凝固、心中五味杂陈、深吸了一口气、不仅如此、与此同时、毋庸置疑、宛如、这一刻他终于明白、而这一切才刚刚开始”等套词；整章禁用连续“不是…而是…”排比与过多“仿佛”明喻；少用“他的/她的”翻译腔与“微微/缓缓/轻轻”修饰；严禁连续三段以同一个主语开头。',
+      '5. 严格遵守【人物声音】锚点，让不同角色说话一听就能分辨。',
+      '6. 若遇资料矛盾或关键事实缺口，停在分岔处并标明【缺口提示】，不要自行编造。',
       '',
       '=== 视角写作资料（防剧透） ===',
       pkg.writer
@@ -1150,18 +1318,19 @@ function buildPrompt(project,mode,opts={}){
     const lintBlock=report&&!report.empty?[
       '【本地体检已检出问题（评分 '+report.score+'/100 · '+report.grade+'）】',
       ...report.suggestions.map((s,i)=>(i+1)+'. '+s),
-      report.hits.length?'命中的重点词句：'+report.hits.slice(0,12).map(h=>h.cat+'「'+h.term+'」×'+h.count).join('；'):''
+      report.hits.length?'精确命中清单：'+report.hits.slice(0,16).map(h=>h.cat+'「'+h.term+'」×'+h.count+'（例：'+h.sample+'）').join('；'):'',
+      report.wallParas.length?'段落墙位置：'+report.wallParas.map(w=>'第'+w.idx+'段('+w.len+'字)').join('、'):''
     ].filter(Boolean).join('\n'):'（尚未粘贴草稿，请将待精修正文贴在下方【待精修正文】处）';
     return [
       '你是专注“去 AI 味 + 拉升追读留存”的金牌网文精修编辑。',
       '请在不改变核心事件、不违背视角隔离、不越过本章边界的前提下，重写/精修下方第 '+m.next+' 章正文。',
       '',
       '【精修五件事】',
-      '1. 彻底清除 AI 套词、论文过渡腔、直白情绪播报与章尾说教升华（把“他感到愤怒/震惊”改成手上动作、停顿和反问）。',
-      '2. 压缩首屏进入速度：前 300 字必须见人、见事、见冲突或反常。',
-      '3. 优化移动端阅读呼吸感：打散超过 140 字的段落墙与超长句，拉齐动作与对话的节奏。',
-      '4. 放大爽点/情绪爆点：用“阻滞→爆发→当事者/见证者/对手三层反应”把高潮写透，不许一笔带过。',
-      '5. 打磨章尾最后 150 字：删掉所有感悟总结，收在令人忍不住点下一章的钩子或动作上。',
+      '1. 照单清除上方列出的全部 AI 套词、论文腔、大模型句式指纹（不是…而是…/过密仿佛/三段排比）、直白情绪播报与章尾说教升华。',
+      '2. 压缩首屏进入速度：砍掉开头设定铺垫，前 300 字必须见人、见事、见冲突或反常。',
+      '3. 优化移动端阅读呼吸感：打散超过 140 字的段落墙与超长句，打断连续同主语起段。',
+      '4. 放大爽点/情绪爆点：用“阻滞→铁证落地→当事者/见证者/对手三层反应”把高潮写透，不许一笔带过。',
+      '5. 打磨章尾最后 100 字：删掉所有感悟总结和泄气收尾，收在令人忍不住点下一章的钩子或动作上。',
       '',
       lintBlock,
       '',
@@ -1173,12 +1342,35 @@ function buildPrompt(project,mode,opts={}){
     ].join('\n');
   }
 
+  if(mode==='dialogue'){
+    return [
+      '你是专攻“人物声音区分度与潜台词交锋”的中文长篇对白导演。',
+      '请严格依据下方【视角写作资料】（尤其是声音锚点与人物关系），只精修下方正文中的对话、停顿与伴随微动作，不改动核心事件和结局边界，不泄露视角外真相。',
+      '',
+      '【对白升级四条硬标准】',
+      '1. 遮名测试：把对话标签（“XX说”）全遮住，读者依然能从关注点、句长、礼貌度与职业习惯一眼分辨是谁在开口。',
+      '2. 消灭客服腔：删掉“你确定吗？是的，我确定”这类直白问答；让每个人带着自己的算盘、顾忌或隐瞒说话，答非所问、借物施压、反问试探更有张力。',
+      '3. 动作替代形容词：把“他冷笑着说”“她焦急地说”改成手上具体动作（合文件夹、敲笔帽、放回号牌、捏表链）。',
+      '4. 留白与潜台词：关键情绪不直接说透，把最狠或最暖的意思藏在半句停顿和实物交接里。',
+      '',
+      '=== 视角写作资料（防剧透） ===',
+      pkg.writer,
+      '',
+      '=== 待打磨对白的正文 ===',
+      draft||'[在此粘贴你的本章正文]'
+    ].join('\n');
+  }
+
   if(mode==='review'){
+    const spoilerHint=report&&report.spoilerAlerts&&report.spoilerAlerts.length
+      ?'\n【本地已标出的疑似越权剧透预警（请重点复核）】\n'+report.spoilerAlerts.map(s=>'- 正文出现「'+s.phrase+'」，对应私有事实：'+s.factKey+'（可用：'+s.who+'）').join('\n')
+      :'';
     return [
       '你是兼任“连续性总审 + 商业爆款主审”的双重编辑。请对照下方【作者核稿资料】与【本章待审正文】，输出严谨、不客套的审稿报告。',
+      spoilerHint,
       '',
       '【第一部分 · 连续性与设定排雷】',
-      '逐项核对时间耗时、空间位置、物件归属、资金成本、能力边界、知情路径、人物声音和到期伏笔/期待。每项按以下格式输出：',
+      '逐项核对时间耗时、空间位置、物件归属、资金成本、能力边界（绝不可预支未获得能力）、知情路径、人物声音和到期伏笔/期待。每项按以下格式输出：',
       '新稿原句 ｜ 旧证据章场 ｜ 明确矛盾/越界/缺证 ｜ 影响范围 ｜ 最小修复方案',
       '（严格区分“角色有意撒谎”和“事实穿帮”；无原文依据不得捏造。）',
       '',
@@ -1194,12 +1386,12 @@ function buildPrompt(project,mode,opts={}){
       '',
       '=== 本章待审正文 ===',
       draft||'[在此粘贴第 '+m.next+' 章正文]'
-    ].join('\n');
+    ].filter((x,i,arr)=>!(x===''&&arr[i-1]==='')).join('\n');
   }
 
   if(mode==='extract'){
     const schemaHint=JSON.stringify({
-      facts_close:[{key:'对象·字段',kind:'状态',to:String(Math.max(0,+m.next-1)),reason:'原句依据'}],
+      facts_close:[{key:'对象·字段',kind:'状态',who:m.pov,to:String(Math.max(0,+m.next-1)),reason:'原句依据'}],
       facts_add:[{from:String(m.next),to:'',kind:'状态',key:'对象·字段',who:m.pov,value:'本章结束后新增或变化的一条事实',src:'第 '+m.next+' 章，场次与短句依据',note:''}],
       log:{ch:String(m.next),words:String(report?report.words:m.target),who:m.pov,time:'故事日 · 地点',summary:'本章关键选择、代价与结束动作（仅视角可见）',note:'作者私密备忘',actor:m.pov,gain:'本领兑现',used:'H02',consequence:'本章选择如何改变后续局面（仅作者）',mood:'大爆高光',hook:'悬念钩'},
       growth_add:[{role:m.pov,axis:'能力',topic:'追踪问题',ch:String(m.next),step:'突破',action:'本章怎么做的',result:'可见变化与仍在的代价',src:'第 '+m.next+' 章，具体场次',who:m.pov,future:'下次如何检验',due:''}],
@@ -1212,7 +1404,7 @@ function buildPrompt(project,mode,opts={}){
       '【抽取铁律】',
       '1. 只输出一个合法的 JSON 代码块（用 ```json ... ``` 包裹），不要输出任何额外解释。',
       '2. 绝对忠于正文：没在正文里实际写到的计划、猜测、未来安排不得写入 facts_add 或标为已回收。',
-      '3. 每条变更必须带正文定位/短句依据；若旧状态被本章改写，在 facts_close 中列出旧条目的 key 与 kind（截止章设为 '+(Math.max(0,+m.next-1))+'），在 facts_add 中建新条。',
+      '3. 每条变更必须带正文定位/短句依据；若旧状态被本章改写，在 facts_close 中列出旧条目的 key、kind（多视角同名时补 who）与截止章 '+(Math.max(0,+m.next-1))+'，并在 facts_add 中建新条。',
       '4. 允许枚举值：',
       '   - fact.kind: 状态/知情/误信/怀疑/规则/位置/资金/关系/声音',
       '   - log.gain: 未标记/本领兑现/局部胜利/发现线索/解开问题/付出代价/关系变化/主动选择/休整余韵',
@@ -1253,13 +1445,13 @@ function buildPrompt(project,mode,opts={}){
     '【请输出以下四项可落地方案】',
     '1. 3 个差异化【书名 + 5 秒一句话卖点 + 150 字平台简介】（必须让读者一眼看懂核心奇观/金手指/关系张力和即时爽感，且不与正文错许）。',
     '2. 【核心爽感循环设计】：写清“常规困境 → 主角独有解法/信息差 → 阶梯式反应链 → 代价与升级”的 4 步永动机，并给出第一卷（前 30 章）如何换 3 种场景变奏不重复。',
-    '3. 【黄金三章逐章作战图】：第 1 章（首屏 300 字钩子 + 立刻行动）、第 2 章（压力升级 + 规则/底牌显威）、第 3 章（首轮超预期爽爆 + 抛出前 10 章大期待），以及第 10 章首测大高潮落点。',
+    '3. 【黄金三章逐章作战图】：第 1 章（首屏 300 字钩子 + 立刻行动）、第 2 章（压力升级 + 规则/底牌显威）、第 3 章（首轮超预期爽爆 + 抛出前 10 章大期待），以及第 4 章防滑坡与第 10 章首测大高潮落点。',
     '4. 【A/B 双版首屏试写】（每版 280–350 字，只变开篇切入信息，共享后续剧情），并列出本书最可能翻车的 3 个毒点及前置防火墙。'
   ].filter(Boolean).join('\n');
 }
 
 // ============================================================
-// 章后 AI JSON 增量解析、校验与批量入库引擎
+// 章后 AI JSON 增量解析、校验与批量入库引擎（审计加固版）
 // ============================================================
 function extractJsonBlock(raw){
   const s=String(raw??'').trim();
@@ -1275,22 +1467,35 @@ function parseDelta(raw,project){
   if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('增量内容必须是 JSON 对象。');
   const n=+project.meta.next;
   const ops=[];
+  const seenCloseIdx=new Set();
+  const seenLogCh=new Set();
+  const seenGrowthIds=new Set(project.growth.map(g=>rowID('growth',g)));
+  const seenClueCodes=new Set(project.clues.map(c=>c.code));
 
-  // 1. facts_close
+  // 1. facts_close（支持可选 who 精准匹配，防止误关多视角同名事实）
   if(Array.isArray(obj.facts_close)){
     for(const item of obj.facts_close){
-      const key=String(item?.key||'').trim(),kind=String(item?.kind||'').trim();
+      const key=String(item?.key||'').trim(),kind=String(item?.kind||'').trim(),who=String(item?.who||'').trim();
       const to=String(item?.to??Math.max(0,n-1)).trim();
-      const matchIdx=project.facts.findIndex(f=>f.key===key&&(!kind||f.kind===kind)&&+f.from<n&&(!f.to||+f.to>=n-1));
+      const candidates=[];
+      project.facts.forEach((f,i)=>{
+        if(f.key===key&&(!kind||f.kind===kind)&&+f.from<n&&(!f.to||+f.to>=n-1)){
+          if(!who||f.who===who||tokens(f.who).includes(who))candidates.push(i);
+        }
+      });
+      const matchIdx=candidates.length===1?candidates[0]:-1;
       let err='';
       if(!key)err='缺少 key';
-      else if(matchIdx<0)err='未找到匹配的有效旧事实（可能已截止或名称不同）';
+      else if(candidates.length===0)err='未找到匹配的有效旧事实（可能已截止、视角或名称不同）';
+      else if(candidates.length>1)err='命中 '+candidates.length+' 条同名有效事实，请在 JSON 中补填 who（视角名）以精确指定';
+      else if(seenCloseIdx.has(matchIdx))err='本批次重复关闭同一条旧事实';
       else if(!/^(0|[1-9]\d{0,8})$/.test(to)||+to<+project.facts[matchIdx].from)err='截止章不合法或早于生效章';
+      if(!err)seenCloseIdx.add(matchIdx);
       ops.push({
-        id:'op_'+ops.length,kind:'facts_close',ok:!err,err,
-        label:'截止旧事实 · '+key+(kind?'〔'+kind+'〕':'')+' → 至第 '+to+' 章',
+        id:'op_'+ops.length,kind:'facts_close',ok:!err,selected:!err,err,
+        label:'截止旧事实 · '+key+(kind?'〔'+kind+'〕':'')+(who?'('+who+')':'')+' → 至第 '+to+' 章',
         detail:(matchIdx>=0?'原值：'+project.facts[matchIdx].value:'')+(item?.reason?' ｜ 依据：'+item.reason:''),
-        payload:{matchIdx,key,kind,to}
+        payload:{matchIdx,key,kind,who,to}
       });
     }
   }
@@ -1305,7 +1510,7 @@ function parseDelta(raw,project){
       let err='';
       try{validate('facts',row);}catch(e){err=e.message;}
       ops.push({
-        id:'op_'+ops.length,kind:'facts_add',ok:!err,err,
+        id:'op_'+ops.length,kind:'facts_add',ok:!err,selected:!err,err,
         label:'新增事实 · 〔'+row.kind+'〕'+row.key+'（第 '+row.from+' 章起）',
         detail:row.value+' ｜ 可用：'+(row.who||'仅作者')+' ｜ 来源：'+row.src,
         payload:row
@@ -1313,7 +1518,7 @@ function parseDelta(raw,project){
     }
   }
 
-  // 3. log (single object or array)
+  // 3. log (single object or array，含批内同章去重)
   const logList=Array.isArray(obj.logs)?obj.logs:(obj.log?[obj.log]:[]);
   for(const item of logList){
     if(!item||typeof item!=='object')continue;
@@ -1324,16 +1529,18 @@ function parseDelta(raw,project){
     ]);
     let err='';
     try{validate('logs',row);}catch(e){err=e.message;}
+    if(!err&&seenLogCh.has(row.ch))err='本批次重复出现第 '+row.ch+' 章记录';
+    if(!err)seenLogCh.add(row.ch);
     const exists=project.logs.findIndex(l=>l.ch===row.ch);
     ops.push({
-      id:'op_'+ops.length,kind:'log',ok:!err,err,
+      id:'op_'+ops.length,kind:'log',ok:!err,selected:!err,err,
       label:(exists>=0?'覆盖':'新增')+'章节记录 · 第 '+row.ch+' 章（'+(row.words||'未填')+' 字 · '+row.mood+' / '+row.hook+'）',
       detail:row.summary+(row.consequence?' ｜ 后果：'+row.consequence:''),
       payload:{row,exists}
     });
   }
 
-  // 4. growth_add
+  // 4. growth_add（同时检测既有记录与批内重复）
   if(Array.isArray(obj.growth_add)){
     for(const item of obj.growth_add){
       const row=make('growth',[
@@ -1343,10 +1550,11 @@ function parseDelta(raw,project){
       ]);
       let err='';
       try{validate('growth',row);}catch(e){err=e.message;}
-      const dup=project.growth.some(g=>rowID('growth',g)===rowID('growth',row));
-      if(!err&&dup)err='该人物同问题同章已存在成长记录';
+      const gid=rowID('growth',row);
+      if(!err&&seenGrowthIds.has(gid))err='该人物同问题同章已存在（或本批次重复）';
+      if(!err)seenGrowthIds.add(gid);
       ops.push({
-        id:'op_'+ops.length,kind:'growth_add',ok:!err,err,
+        id:'op_'+ops.length,kind:'growth_add',ok:!err,selected:!err,err,
         label:'追加人物成长 · '+row.role+' · '+row.axis+' · '+row.topic+'〔'+row.step+'〕',
         detail:row.action+' → '+row.result,
         payload:row
@@ -1354,38 +1562,39 @@ function parseDelta(raw,project){
     }
   }
 
-  // 5. clues_update
+  // 5. clues_update（保存补丁字段，applyDelta 时实时增量合并，支持同线索多条叠加）
   if(Array.isArray(obj.clues_update)){
+    const shadow=new Map(project.clues.map(c=>[c.code,{...c}]));
     for(const item of obj.clues_update){
       const code=String(item?.code||'').trim();
       const idx=project.clues.findIndex(c=>c.code===code);
-      let err='',merged=null;
+      let err='';
+      const patch={
+        history_append:String(item?.history_append||'').trim(),
+        history:item?.history!==undefined?String(item.history).trim():undefined,
+        paid:item?.paid?String(item.paid).trim():'',
+        proof:item?.proof?String(item.proof).trim():'',
+        effect:item?.effect?String(item.effect).trim():'',
+        remind:item?.remind?String(item.remind).trim():'',
+        kind:item?.kind?String(item.kind).trim():''
+      };
       if(!code)err='缺少线索编号 code';
       else if(idx<0)err='未找到线索编号 '+code;
       else{
-        const old=project.clues[idx];
-        const append=String(item?.history_append||'').trim();
-        merged={
-          ...old,
-          history:append?(old.history?old.history+'；'+append:append):(item?.history!==undefined?String(item.history).trim():old.history),
-          paid:item?.paid?String(item.paid).trim():old.paid,
-          proof:item?.proof?String(item.proof).trim():old.proof,
-          effect:item?.effect?String(item.effect).trim():old.effect,
-          remind:item?.remind?String(item.remind).trim():old.remind,
-          kind:item?.kind?String(item.kind).trim():old.kind
-        };
-        try{validate('clues',merged);}catch(e){err=e.message;}
+        const cur=shadow.get(code);
+        const merged=mergeCluePatch(cur,patch);
+        try{validate('clues',merged);shadow.set(code,merged);}catch(e){err=e.message;}
       }
       ops.push({
-        id:'op_'+ops.length,kind:'clues_update',ok:!err,err,
+        id:'op_'+ops.length,kind:'clues_update',ok:!err,selected:!err,err,
         label:'更新伏笔/期待 · '+code+(idx>=0?' '+project.clues[idx].name:''),
-        detail:[item?.history_append?'进展：'+item.history_append:'',item?.paid?'回收章：'+item.paid:'',item?.proof?'证据：'+item.proof:'',item?.effect?'后果：'+item.effect:''].filter(Boolean).join(' ｜ ')||'无有效变更字段',
-        payload:{idx,merged}
+        detail:[patch.history_append?'进展：'+patch.history_append:'',patch.paid?'回收章：'+patch.paid:'',patch.proof?'证据：'+patch.proof:'',patch.effect?'后果：'+patch.effect:''].filter(Boolean).join(' ｜ ')||'无有效变更字段',
+        payload:{code,patch}
       });
     }
   }
 
-  // 6. clues_add
+  // 6. clues_add（含批内编号去重）
   if(Array.isArray(obj.clues_add)){
     for(const item of obj.clues_add){
       const row=make('clues',[
@@ -1394,9 +1603,10 @@ function parseDelta(raw,project){
       ]);
       let err='';
       try{validate('clues',row);}catch(e){err=e.message;}
-      if(!err&&project.clues.some(c=>c.code===row.code))err='线索编号 '+row.code+' 已存在';
+      if(!err&&seenClueCodes.has(row.code))err='线索编号 '+row.code+' 已存在（或本批次重复）';
+      if(!err)seenClueCodes.add(row.code);
       ops.push({
-        id:'op_'+ops.length,kind:'clues_add',ok:!err,err,
+        id:'op_'+ops.length,kind:'clues_add',ok:!err,selected:!err,err,
         label:'新增伏笔/期待 · '+row.code+' 〔'+row.kind+'〕'+row.name,
         detail:row.visible+' → '+row.use,
         payload:row
@@ -1408,15 +1618,30 @@ function parseDelta(raw,project){
   return ops;
 }
 
+function mergeCluePatch(old,patch){
+  return {
+    ...old,
+    history:patch.history_append?(old.history?old.history+'；'+patch.history_append:patch.history_append):(patch.history!==undefined?patch.history:old.history),
+    paid:patch.paid||old.paid,
+    proof:patch.proof||old.proof,
+    effect:patch.effect||old.effect,
+    remind:patch.remind||old.remind,
+    kind:patch.kind||old.kind
+  };
+}
+
 function applyDelta(project,ops,opts={}){
   const selectedIds=opts.selectedIds?new Set(opts.selectedIds):null;
   const clone=parseProject(JSON.stringify(project));
   let applied=0;
   for(const op of ops){
     if(selectedIds&&!selectedIds.has(op.id))continue;
+    if(!selectedIds&&op.selected===false)continue;
     if(!op.ok)throw Error('所选条目包含校验错误：'+op.label+'（'+op.err+'）');
     if(op.kind==='facts_close'){
-      clone.facts[op.payload.matchIdx].to=op.payload.to;
+      const target=clone.facts[op.payload.matchIdx];
+      if(!target||target.key!==op.payload.key)throw Error('旧事实索引已失效，请重新解析 JSON 增量。');
+      target.to=op.payload.to;
       applied++;
     }else if(op.kind==='facts_add'){
       clone.facts.push(op.payload);
@@ -1430,7 +1655,9 @@ function applyDelta(project,ops,opts={}){
       clone.growth.push(op.payload);
       applied++;
     }else if(op.kind==='clues_update'){
-      clone.clues[op.payload.idx]=op.payload.merged;
+      const ci=clone.clues.findIndex(c=>c.code===op.payload.code);
+      if(ci<0)throw Error('未找到待更新线索 '+op.payload.code+'，请重新解析。');
+      clone.clues[ci]=mergeCluePatch(clone.clues[ci],op.payload.patch);
       applied++;
     }else if(op.kind==='clues_add'){
       clone.clues.push(op.payload);
@@ -1456,6 +1683,7 @@ if(typeof module!=='undefined'&&module.exports){
     genreCard,genrePlan,paceData,milestoneData,countKeys,countLabels,yesCompare,
     checkTrial,ratio,rates,fmtPct,trialSummary,sampleText,tokens,permitted,
     reviewWindow,trailDetails,validate,parseProject,state,analyze,packets,
-    lintDraft,promptModes,buildPrompt,extractJsonBlock,parseDelta,applyDelta
+    lintDraft,compareDrafts,lintBatch,scanPotentialSpoilers,
+    promptModes,buildPrompt,extractJsonBlock,parseDelta,applyDelta
   };
 }

@@ -45,25 +45,52 @@ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'novel-studio-'));
 try{
   const cli=path.resolve('../cli.cjs');
   const run=(...a)=>cp.execFileSync(process.execPath,[cli,...a],{encoding:'utf8'});
+  const runRaw=(...a)=>cp.spawnSync(process.execPath,[cli,...a],{encoding:'utf8'});
   const projPath=path.join(tmp,'hit.json');
-  const draftPath=path.join(tmp,'draft.txt');
+  const draft1=path.join(tmp,'draft1.txt');
+  const draft2=path.join(tmp,'draft2.txt');
   const deltaPath=path.join(tmp,'delta.json');
   run('init',projPath,'--hit');
   const auditJson=JSON.parse(run('audit',projPath,'--json'));
   assert.equal(auditJson.nextChapter,11);
   assert.equal(auditJson.platform,'番茄小说（验证与首秀流）');
+
+  // 7 步指令含 dialogue，均严格防剧透
   const writePrompt=run('prompt',projPath,'write');
   assert(writePrompt.includes('沈七'));assert(!writePrompt.includes('五年前失踪案'));
+  const dlgPrompt=run('prompt',projPath,'dialogue');
+  assert(dlgPrompt.includes('潜台词'));assert(!dlgPrompt.includes('五年前失踪案'));
+
+  // 单章体检 + --min-score 门禁退出码 2 + 多章批量合检
   const core=require('./core.js');
-  fs.writeFileSync(draftPath,core.sampleAiDraft(),'utf8');
-  const checkJson=JSON.parse(run('check',draftPath,'--project',projPath,'--json'));
+  fs.writeFileSync(draft1,core.sampleAiDraft(),'utf8');
+  fs.writeFileSync(draft2,core.sampleAiDraft(),'utf8');
+  const checkJson=JSON.parse(run('check',draft1,'--project',projPath,'--json'));
   assert(checkJson.score<55);assert(checkJson.hits.length>=10);
+  const gated=runRaw('check',draft1,'--project='+projPath,'--min-score=85');
+  assert.equal(gated.status,2,'--min-score gate failure must exit with code 2');
+  const batchJson=JSON.parse(run('check',draft1,draft2,'--project',projPath,'--json'));
+  assert.equal(batchJson.count,2);
+  assert(batchJson.topRecurring.some(r=>r.term==='空气仿佛凝固'));
+
+  // apply 增量回填 + --advance
   fs.writeFileSync(deltaPath,JSON.stringify({log:{ch:'11',words:'2900',who:'陈砚',time:'拍卖厅',summary:'当众验出暗刻完成清账',actor:'陈砚',gain:'本领兑现',used:'H02',consequence:'收回老铺',mood:'大爆高光',hook:'反转钩'}}),'utf8');
   assert(run('apply',projPath,deltaPath,'--advance','--dry-run').includes('dry-run'));
   assert.equal(JSON.parse(fs.readFileSync(projPath,'utf8')).meta.next,'11');
   run('apply',projPath,deltaPath,'--advance');
   assert.equal(JSON.parse(fs.readFileSync(projPath,'utf8')).meta.next,'12');
-  console.log('CLI e2e (init / audit / prompt / check / apply) OK');
+
+  // set 命令支持 --key=value 与空值覆盖，并自动清理过期 task
+  run('set',projPath,'--pov=林知夏','--task=核查档案袋去向');
+  let afterSet=JSON.parse(fs.readFileSync(projPath,'utf8'));
+  assert.equal(afterSet.meta.pov,'林知夏');
+  assert.equal(afterSet.meta.task,'核查档案袋去向');
+  run('set',projPath,'--next=13');
+  afterSet=JSON.parse(fs.readFileSync(projPath,'utf8'));
+  assert.equal(afterSet.meta.next,'13');
+  assert.equal(afterSet.meta.task,'');
+
+  console.log('CLI e2e (init / set / audit / prompt / check+gate+batch / apply) OK');
 }finally{
   fs.rmSync(tmp,{recursive:true,force:true});
 }
