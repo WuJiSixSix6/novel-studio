@@ -10,7 +10,7 @@ let all=body.trim().split('\n').filter(x=>x.trim()),html='',i=0;while(i<all.leng
 let s=all[i];if(s.startsWith('|')){
 let cols=row(s);html+='<div class="table"><table'+(cols.length>4?' class="wide"':'')+'><thead><tr>'+cols.map(x=>'<th>'+rich(x)+'</th>').join('')+'</tr></thead><tbody>';i+=2;
 while(all[i]?.startsWith('|')){const cells=row(all[i++]);if(cells.length!==cols.length)throw Error(s);html+='<tr>'+cells.map(x=>'<td>'+rich(x)+'</td>').join('')+'</tr>'} html+='</tbody></table></div>';continue}
-if(s.startsWith('>')){html+='<blockquote'+(['07','10','22','25'].includes(n)&&!s.startsWith('> 插入')?' class="story"':'')+'>';while(all[i]?.startsWith('>')){const a=all[i++].slice(1).trim(); if(a)html+='<p>'+rich(a)+'</p>'}html+='</blockquote>';continue}
+if(s.startsWith('>')){html+='<blockquote'+(['07','10','22','25','29'].includes(n)&&!s.startsWith('> 插入')?' class="story"':'')+'>';while(all[i]?.startsWith('>')){const a=all[i++].slice(1).trim(); if(a)html+='<p>'+rich(a)+'</p>'}html+='</blockquote>';continue}
 if(/^(- |\d+\. )/.test(s)){let type=s.startsWith('-')?'ul':'ol';html+='<'+type+'>';while(/^(- |\d+\. )/.test(all[i]||''))html+='<li>'+rich(all[i++].replace(/^(- |\d+\. )/,''))+'</li>';html+='</'+type+'>';continue}
 if(s.startsWith('#')){let lvl=s.match(/^#+/)[0].length;html+='<h'+lvl+'>'+rich(s.slice(lvl+1))+'</h'+lvl+'>'}else html+='<p>'+rich(s)+'</p>';i++}
 return html}
