@@ -1,4 +1,4 @@
-﻿const fs=require('fs'),assert=require('assert/strict'),vm=require('vm');
+const fs=require('fs'),assert=require('assert/strict'),vm=require('vm');
 const out='../kit/';
 const page=fs.readFileSync(out+'02-连载工作台.html','utf8'),js=page.match(/<script>([\s\S]*)<\/script>/)[1];
 const elems={},events={},store=new Map();
@@ -32,3 +32,5 @@ new vm.Script(book.match(/<script>([\s\S]*)<\/script>/)[1]);
 console.log('tables',book.split('<table').length-1,'sources',book.split('href="https').length-1,'headings',book.split('<h2>').length-1);
 
 vm.runInContext(fs.readFileSync('moretests.js','utf8'),env);
+vm.runInContext(fs.readFileSync('revision-tests.js','utf8'),env);
+assert(book.includes('三粒米都分了我两粒'));assert(book.includes('拿两秒钟'));assert(book.includes('请留一条过道'));
