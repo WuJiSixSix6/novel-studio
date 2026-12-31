@@ -5,7 +5,7 @@ const before=demo();before.meta.task='';before.meta.next='13';assert(packets(bef
 before.meta.next='75';assert(dueList(analyze(before)).some(s=>s.includes('尊重拒绝')));before.meta.next='76';assert(!dueList(analyze(before)).some(s=>s.includes('尊重拒绝')));assert(packets(before).writer.includes('过去受到的委屈'));
 before.meta.pov='陶简';assert(!packets(before).writer.includes('过去受到的委屈'));
 const vintage=demo();vintage.format='CN-NOVEL-1';for (const k of ['growth','volumes'])delete vintage[k];for (const k of ['main','sub','genreNote'])delete vintage.meta[k];
-const migrated=parseProject(JSON.stringify(vintage));assert.equal(migrated.meta.goal,'540000');assert.equal(migrated.growth.length,0);assert.equal(migrated.clues.length,4);assert.equal(migrated.format,'CN-NOVEL-4');
+const migrated=parseProject(JSON.stringify(vintage));assert.equal(migrated.meta.goal,'540000');assert.equal(migrated.growth.length,0);assert.equal(migrated.clues.length,4);assert.equal(migrated.format,'CN-NOVEL-5');
 assert.equal(genres.length,14);let count=0;for(const primary of genres){for(const secondary of genres){if(primary===secondary)continue;const m={...blank().meta,main:primary.name,sub:secondary.name};validate('meta',m);assert.equal(genrePlan(m).length,2);count++}}
 assert.equal(count,182);console.log('old JSON, 14 main genres, 182 pairings, 2 demos, role and time checks OK');
 const mock=blank();mock.meta.next='181';for(let i=1;i<=180;i++)mock.logs.push(make('logs',[i,'2700','全员','','数据','']));const est=paceData(mock,analyze(mock));assert.equal(est.plan,360);assert.equal(est.need,400);assert.equal(est.projected,972000);

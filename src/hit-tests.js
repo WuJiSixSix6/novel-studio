@@ -6,7 +6,7 @@ for(const k of ['platform','pitch','payoff','taboo'])delete v3.meta[k];
 for(const l of v3.logs){delete l.mood;delete l.hook;}
 for(const c of v3.clues)delete c.kind;
 const mig3=parseProject(JSON.stringify(v3));
-assert.equal(mig3.format,'CN-NOVEL-4');
+assert.equal(mig3.format,'CN-NOVEL-5');
 assert.equal(mig3.meta.platform,'通用连载');
 assert.equal(mig3.logs[0].mood,'未标记');
 assert.equal(mig3.logs[0].hook,'未标记');
@@ -137,8 +137,8 @@ const batch=lintBatch([{name:'ch1',text:sampleAiDraft()},{name:'ch2',text:sample
 assert.equal(batch.count,2);
 assert(batch.topRecurring.some(r=>r.term==='空气仿佛凝固'&&r.chapters.length===2));
 
-// 6. 七步 AI Prompt 工厂 + 绝对防剧透验证（含新增模式 4 对白打磨）
-assert.equal(promptModes.length,7);
+// 6. 九步 AI Prompt 工厂 + 绝对防剧透验证（含对白打磨与幕间推演）
+assert.equal(promptModes.length,9);
 for(const mode of ['beat','write','polish','dialogue']){
   const txt=buildPrompt(hit,mode,{draft:sampleAiDraft()});
   for(const secret of ['五年前失踪案','陈父旧账','暂不对陈砚摊牌']){
@@ -149,12 +149,12 @@ assert(buildPrompt(hit,'beat').includes('当前临近商业连载节点'));
 assert(buildPrompt(hit,'dialogue',{draft:goodDraft}).includes('潜台词'));
 assert(buildPrompt(hit,'dialogue',{draft:goodDraft}).includes('人物声音·陈砚与搭档'));
 const polishTxt=buildPrompt(hit,'polish',{draft:sampleAiDraft()});
-assert(polishTxt.includes('本地体检已检出问题'));
+assert(polishTxt.includes('本地 v3 体检报告'));
 assert(polishTxt.includes('空气仿佛凝固'));
 const reviewTxt=buildPrompt(hit,'review',{draft:edgeDraft});
 assert(reviewTxt.includes('五年前失踪案'));
 assert(reviewTxt.includes('常见毒点避坑'));
-assert(reviewTxt.includes('本地已标出的疑似越权剧透预警'));
+assert(reviewTxt.includes('本地全维疑似越权剧透'));
 const extractTxt=buildPrompt(hit,'extract',{draft:goodDraft});
 assert(extractTxt.includes('"facts_close"'));
 const pitchTxt=buildPrompt(hit,'pitch');
@@ -213,13 +213,13 @@ assert.equal(dupBatchOps[1].ok,false,'intra-batch duplicate clue code must be re
 switchProject(blockbuster());
 go('meta');assert($('view').innerHTML.includes('商业连载生死卡点'));assert($('genres').innerHTML.includes('爽感循环'));
 go('logs');assert($('view').innerHTML.includes('<svg'));assert($('view').innerHTML.includes('大爆高光'));
-go('packet');assert($('view').innerHTML.includes('AI 七步爆款协作指令工厂'));assert($('view').innerHTML.includes('章后 JSON 增量一键回填'));
+go('packet');assert($('view').innerHTML.includes('AI 九步爆款协作指令工厂'));assert($('view').innerHTML.includes('章后 JSON 增量一键回填'));
 draftText=sampleAiDraft();saveDraftLocal();
 assert.equal(localStorage.getItem(draftStoreKey),sampleAiDraft());
 baselineReport=lintDraft(sampleAiDraft(),{project:p,target:p.meta.target,pov:p.meta.pov});
 draftText=edgeDraft;go('draft');
 assert($('view').innerHTML.includes('精修前后对比'));
-assert($('view').innerHTML.includes('疑似限知越界 / 剧透预检'));
+assert($('view').innerHTML.includes('全维疑似限知越界 / 剧透 / 禁写预检'));
 assert($('view').innerHTML.includes('4 · 人物声音与对白打磨'));
 
 console.log('Round 4+5 / audit fixes, anti-AI v2, spoiler pre-check, 7-step prompts & hardened delta OK');
